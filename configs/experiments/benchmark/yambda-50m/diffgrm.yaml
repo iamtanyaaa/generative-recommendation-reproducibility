@@ -1,0 +1,69 @@
+version: 1
+dataset: yambda-50m
+model: diffgrm
+status: heuristic_unmeasured
+source_config: configs/experiments/reproduction/diffgrm_beauty_fp32_sids.yaml
+max_history: 100
+parameters:
+  learning_rate: 0.001
+  global_batch_size: 1024
+  dropout: 0.1
+  label_smoothing: 0.05
+  sid_positions: 4
+  codebook_size: 256
+  sid_offset: 3
+  pca_dim: 128
+  beam_size: 256
+architecture:
+  n_embd: 256
+  encoder_n_layer: 1
+  decoder_n_layer: 4
+  n_head: 4
+  n_inner: 1024
+  ocn: legacy
+  masking_strategy: guided
+  guided_select: least
+  guided_conf_metric: msp
+  share_decoder_output_embedding: true
+runtime:
+  micro_batch_cap: 64
+  evaluation_batch_size: 8
+budget:
+  effective_passes: 5
+  max_updates: 150000
+rationale: 'Large listening cohort with a long-tailed 276259-item catalog. Retain history 100, batch 1024
+  and guided OCN; use LR 0.001 and smoothing 0.05 to avoid further flattening rare-code predictions. Audio
+  is already 128-D: retain 4x256 OPQ with 32-D subspaces, 256-D decoder and beam 256.'
+features:
+  source: shared_author_audio_vectors
+  input_dim: 128
+  fit_scope: train_items_only
+  missing_content: fit_catalog_mean
+  status: validate_at_training_start
+  column: normalized_embed
+  dtype: float32
+tokenizer:
+  algorithm: opq
+  fit_scope: train_items_only
+  input_dim: 128
+  collision_policy: preserve_native_item_scores_or_mark_ambiguous_generated_tuples_invalid
+  pca_dim: 128
+  opq_iterations: 20
+  kmeans_iterations: 25
+  max_train_items: 100000
+  normalize_after_projection: true
+  codebook_size: 256
+  semantic_positions: 4
+  selection: fixed_training_budget
+  subvector_dim: 32
+  input_projection: pca
+  whiten: true
+batch_layout:
+  history_unit: interactions
+  history_tokens_per_item: 1
+  target_tokens: 0
+  encoder_extra_tokens: 0
+  supervision: next_item
+  native_binding: next_item_prefixes
+  decoder_tokens: 4
+recipe: temporal_dataset_review_v3

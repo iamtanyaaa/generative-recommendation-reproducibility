@@ -1,0 +1,73 @@
+version: 1
+dataset: yelp
+model: maskgr
+status: heuristic_unmeasured
+source_config: configs/experiments/reproduction/maskgr_author_beauty_4gpu.yaml
+max_history: 20
+parameters:
+  learning_rate: 0.001
+  global_batch_size: 256
+  weight_decay: 0.001
+  dropout: 0.2
+  sid_positions: 4
+  codebook_size: 256
+  generation_steps: 5
+  beam_size: 50
+architecture:
+  num_positions: 5
+  embedding_dim: 128
+  n_heads: 8
+  feedforward_dim: 3072
+  n_layers: 8
+  max_tokens: 105
+  projection: true
+  loss_reduction: weight_mean
+  beam_score_dtype: float32
+  unmasking_type: top-prob
+  unmasking_temperature: 0.01
+runtime:
+  micro_batch_cap: 32
+  validations_per_pass: 2
+  min_passes_before_stopping: 3.0
+  patience_validations: 12
+budget:
+  effective_passes: 60
+  max_updates: 100000
+rationale: Use disjoint all-token windows of at most 21 businesses (105 SID tokens), batch 256, LR 0.001
+  and dropout 0.2. Retain native GRID/suffix geometry, weight-mean loss and projected top-prob decoding;
+  bind updates to window counts rather than next-item target count.
+features:
+  source: shared_business_text
+  encoder: sentence-transformers/sentence-t5-base
+  revision: fc5d4628481afbbaaacd7af6bb07cf9d3865f781
+  input_dim: 768
+  recipe: business_name_categories_city_state_attributes_v1
+  max_length: 256
+  normalize: true
+  fit_scope: frozen_metadata_only
+  missing_content: fail_if_missing
+  dtype: float32
+tokenizer:
+  algorithm: grid
+  fit_scope: train_items_only
+  input_dim: 768
+  collision_policy: append_native_collision_suffix_reject_vocabulary_overflow
+  semantic_codebooks: 4
+  normalize_residuals: true
+  learning_rate: 0.5
+  batch_size: 2048
+  max_epochs: 100
+  max_updates: 4000
+  codebook_size: 256
+  semantic_positions: 4
+  selection: fixed_training_budget
+  init_buffer_size: 2048
+  precision: float32
+batch_layout:
+  history_unit: interactions
+  history_tokens_per_item: 5
+  target_tokens: 5
+  encoder_extra_tokens: 0
+  supervision: dense_positions
+  native_binding: all_token_windows
+recipe: yelp_temporal_fixed_v1

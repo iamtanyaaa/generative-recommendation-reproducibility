@@ -1,0 +1,625 @@
+{
+  "models": [
+    "eSASRec",
+    "TIGER",
+    "RPG",
+    "SETRec",
+    "DiffGRM",
+    "LLaDA-Rec",
+    "EPIC",
+    "MaskGR"
+  ],
+  "datasets": [
+    "Beauty",
+    "Video Games",
+    "Yelp",
+    "Yambda"
+  ],
+  "baseline": "eSASRec",
+  "records": [
+    {
+      "model": "eSASRec",
+      "dataset": "Beauty",
+      "popularity": {
+        "head": {
+          "recall": 0.11153598900404092,
+          "exposure": 0.583612261806135
+        },
+        "mid": {
+          "recall": 0.04075365414415548,
+          "exposure": 0.34225352112675816
+        },
+        "tail": {
+          "recall": 0.004271737673377018,
+          "exposure": 0.07413421706710904
+        }
+      }
+    },
+    {
+      "model": "EPIC",
+      "dataset": "Beauty",
+      "popularity": {
+        "head": {
+          "recall": 0.10068199566541189,
+          "exposure": 0.5032477216238628
+        },
+        "mid": {
+          "recall": 0.03389710227880853,
+          "exposure": 0.3520463960231968
+        },
+        "tail": {
+          "recall": 0.010166343977819388,
+          "exposure": 0.13756420878210748
+        }
+      },
+      "unique_recall_vs_baseline": 0.02283743669231815
+    },
+    {
+      "model": "DiffGRM",
+      "dataset": "Beauty",
+      "popularity": {
+        "head": {
+          "recall": 0.1070275502867445,
+          "exposure": 0.7131400165700174
+        },
+        "mid": {
+          "recall": 0.019584746827490895,
+          "exposure": 0.23739850869925339
+        },
+        "tail": {
+          "recall": 0.002633181936460625,
+          "exposure": 0.0475559237779615
+        }
+      },
+      "unique_recall_vs_baseline": 0.01614923863979876
+    },
+    {
+      "model": "TIGER",
+      "dataset": "Beauty",
+      "popularity": {
+        "head": {
+          "recall": 0.12674098384516883,
+          "exposure": 0.7425020712510432
+        },
+        "mid": {
+          "recall": 0.02249968589018721,
+          "exposure": 0.2278044739022363
+        },
+        "tail": {
+          "recall": 0.0030614042909124875,
+          "exposure": 0.029693454846727196
+        }
+      },
+      "unique_recall_vs_baseline": 0.019161686172900975
+    },
+    {
+      "model": "SETRec",
+      "dataset": "Beauty",
+      "popularity": {
+        "head": {
+          "recall": 0.11442053143350578,
+          "exposure": 0.7063463131731655
+        },
+        "mid": {
+          "recall": 0.03278259412824057,
+          "exposure": 0.2347141673570825
+        },
+        "tail": {
+          "recall": 0.006625683060109289,
+          "exposure": 0.05893951946975995
+        }
+      },
+      "unique_recall_vs_baseline": 0.017318312893335623
+    },
+    {
+      "model": "LLaDA-Rec",
+      "dataset": "Beauty",
+      "popularity": {
+        "head": {
+          "recall": 0.11467262969311552,
+          "exposure": 0.6377133388566744
+        },
+        "mid": {
+          "recall": 0.026315887441657006,
+          "exposure": 0.28102734051366884
+        },
+        "tail": {
+          "recall": 0.0026423333800382975,
+          "exposure": 0.06994200497100352
+        }
+      },
+      "unique_recall_vs_baseline": 0.019181917792043653
+    },
+    {
+      "model": "MaskGR",
+      "dataset": "Beauty",
+      "popularity": {
+        "head": {
+          "recall": 0.09674815568386927,
+          "exposure": 0.8676884838442439
+        },
+        "mid": {
+          "recall": 0.0073625013378751285,
+          "exposure": 0.09487986743993618
+        },
+        "tail": {
+          "recall": 0.001014240768339129,
+          "exposure": 0.023280861640430528
+        }
+      },
+      "unique_recall_vs_baseline": 0.010988327188279894
+    },
+    {
+      "model": "RPG",
+      "dataset": "Beauty",
+      "popularity": {
+        "head": {
+          "recall": 0.12550942249020486,
+          "exposure": 0.8341673570836806
+        },
+        "mid": {
+          "recall": 0.025596110622495845,
+          "exposure": 0.1420546810273427
+        },
+        "tail": {
+          "recall": 0.0027212242737797224,
+          "exposure": 0.023777961888980903
+        }
+      },
+      "unique_recall_vs_baseline": 0.015760985592250996
+    },
+    {
+      "model": "eSASRec",
+      "dataset": "Video Games",
+      "popularity": {
+        "head": {
+          "recall": 0.15587133788888172,
+          "exposure": 0.49267588814807456
+        },
+        "mid": {
+          "recall": 0.07129707700955594,
+          "exposure": 0.4266693203303716
+        },
+        "tail": {
+          "recall": 0.004472295009850237,
+          "exposure": 0.08065479152154617
+        }
+      }
+    },
+    {
+      "model": "TIGER",
+      "dataset": "Video Games",
+      "popularity": {
+        "head": {
+          "recall": 0.13668146343584936,
+          "exposure": 0.8504527813712626
+        },
+        "mid": {
+          "recall": 0.015404587917235472,
+          "exposure": 0.13321723554582507
+        },
+        "tail": {
+          "recall": 0.0005578613826036507,
+          "exposure": 0.01632998308289365
+        }
+      },
+      "unique_recall_vs_baseline": 0.00999266633612535
+    },
+    {
+      "model": "DiffGRM",
+      "dataset": "Video Games",
+      "popularity": {
+        "head": {
+          "recall": 0.13408285996005292,
+          "exposure": 0.5990347298238604
+        },
+        "mid": {
+          "recall": 0.040214540003747426,
+          "exposure": 0.3153249079510351
+        },
+        "tail": {
+          "recall": 0.0039421673074103115,
+          "exposure": 0.07620658772017257
+        }
+      },
+      "unique_recall_vs_baseline": 0.013012972502663369
+    },
+    {
+      "model": "LLaDA-Rec",
+      "dataset": "Video Games",
+      "popularity": {
+        "head": {
+          "recall": 0.13767746223886576,
+          "exposure": 0.5868245596576774
+        },
+        "mid": {
+          "recall": 0.048070076822184754,
+          "exposure": 0.3266295153746558
+        },
+        "tail": {
+          "recall": 0.0022805373320837234,
+          "exposure": 0.07868444621355529
+        }
+      },
+      "unique_recall_vs_baseline": 0.011937105736771871
+    },
+    {
+      "model": "MaskGR",
+      "dataset": "Video Games",
+      "popularity": {
+        "head": {
+          "recall": 0.13529063529063529,
+          "exposure": 0.8167081301621942
+        },
+        "mid": {
+          "recall": 0.012928611579539067,
+          "exposure": 0.1519255647328083
+        },
+        "tail": {
+          "recall": 0.00011157227652073012,
+          "exposure": 0.028589909443725654
+        }
+      },
+      "unique_recall_vs_baseline": 0.010349558385760385
+    },
+    {
+      "model": "SETRec",
+      "dataset": "Video Games",
+      "popularity": {
+        "head": {
+          "recall": 0.13610812514321285,
+          "exposure": 0.506667330082592
+        },
+        "mid": {
+          "recall": 0.05504496908375492,
+          "exposure": 0.37017613692903906
+        },
+        "tail": {
+          "recall": 0.006211294264659942,
+          "exposure": 0.12315653298835777
+        }
+      },
+      "unique_recall_vs_baseline": 0.012179367447731945
+    },
+    {
+      "model": "RPG",
+      "dataset": "Video Games",
+      "popularity": {
+        "head": {
+          "recall": 0.11748107318282759,
+          "exposure": 0.4899193949646749
+        },
+        "mid": {
+          "recall": 0.047313900264996385,
+          "exposure": 0.3675888148074337
+        },
+        "tail": {
+          "recall": 0.0037043589694546993,
+          "exposure": 0.14249179022788258
+        }
+      },
+      "unique_recall_vs_baseline": 0.010639980983393303
+    },
+    {
+      "model": "EPIC",
+      "dataset": "Video Games",
+      "popularity": {
+        "head": {
+          "recall": 0.12750813189409682,
+          "exposure": 0.4977211662852003
+        },
+        "mid": {
+          "recall": 0.042786878663775785,
+          "exposure": 0.3415862274853162
+        },
+        "tail": {
+          "recall": 0.006444414691837372,
+          "exposure": 0.15020400039804851
+        }
+      },
+      "unique_recall_vs_baseline": 0.013886004207667188
+    },
+    {
+      "model": "MaskGR",
+      "dataset": "Yelp",
+      "popularity": {
+        "head": {
+          "recall": 0.06013301216004207,
+          "exposure": 0.9098831276121214
+        },
+        "mid": {
+          "recall": 0.0017177554138408744,
+          "exposure": 0.059386237729611345
+        },
+        "tail": {
+          "recall": 0.00013932339545583814,
+          "exposure": 0.02752454077169247
+        }
+      },
+      "unique_recall_vs_baseline": 0.010175810399469336
+    },
+    {
+      "model": "LLaDA-Rec",
+      "dataset": "Yelp",
+      "popularity": {
+        "head": {
+          "recall": 0.07982441731668988,
+          "exposure": 0.8762233939159332
+        },
+        "mid": {
+          "recall": 0.00792392607037613,
+          "exposure": 0.108630576343687
+        },
+        "tail": {
+          "recall": 0.00027849138158751713,
+          "exposure": 0.011375012148897717
+        }
+      },
+      "unique_recall_vs_baseline": 0.013224173523404681
+    },
+    {
+      "model": "EPIC",
+      "dataset": "Yelp",
+      "popularity": {
+        "head": {
+          "recall": 0.08000178574941624,
+          "exposure": 0.8264177762660472
+        },
+        "mid": {
+          "recall": 0.009443133289771474,
+          "exposure": 0.14549397414718215
+        },
+        "tail": {
+          "recall": 0.0008131322613755497,
+          "exposure": 0.0238507143551352
+        }
+      },
+      "unique_recall_vs_baseline": 0.013959113237825569
+    },
+    {
+      "model": "DiffGRM",
+      "dataset": "Yelp",
+      "popularity": {
+        "head": {
+          "recall": 0.09177122684072352,
+          "exposure": 0.8269498979494448
+        },
+        "mid": {
+          "recall": 0.009084422764128708,
+          "exposure": 0.14639542229569955
+        },
+        "tail": {
+          "recall": 0.00026751544258847283,
+          "exposure": 0.02168335115171307
+        }
+      },
+      "unique_recall_vs_baseline": 0.01277882490288908
+    },
+    {
+      "model": "eSASRec",
+      "dataset": "Yelp",
+      "popularity": {
+        "head": {
+          "recall": 0.08430677451119341,
+          "exposure": 0.5646904461075252
+        },
+        "mid": {
+          "recall": 0.04246129530980817,
+          "exposure": 0.4223163086791506
+        },
+        "tail": {
+          "recall": 0.0010143587558867763,
+          "exposure": 0.012993245213335747
+        }
+      }
+    },
+    {
+      "model": "SETRec",
+      "dataset": "Yelp",
+      "popularity": {
+        "head": {
+          "recall": 0.09466173265937942,
+          "exposure": 0.6764056273691251
+        },
+        "mid": {
+          "recall": 0.02915896794839945,
+          "exposure": 0.2700396054038275
+        },
+        "tail": {
+          "recall": 0.004039993403284401,
+          "exposure": 0.05355476722713047
+        }
+      },
+      "unique_recall_vs_baseline": 0.01568408801910609
+    },
+    {
+      "model": "TIGER",
+      "dataset": "Yelp",
+      "popularity": {
+        "head": {
+          "recall": 0.06966921475851895,
+          "exposure": 0.9463140246865972
+        },
+        "mid": {
+          "recall": 0.0026630819524470486,
+          "exposure": 0.04716323257847202
+        },
+        "tail": {
+          "recall": 0.00010623018975825882,
+          "exposure": 0.006522742734959893
+        }
+      },
+      "unique_recall_vs_baseline": 0.01134909344676619
+    },
+    {
+      "model": "RPG",
+      "dataset": "Yelp",
+      "popularity": {
+        "head": {
+          "recall": 0.10161791585230219,
+          "exposure": 0.835169841578537
+        },
+        "mid": {
+          "recall": 0.014771950910155152,
+          "exposure": 0.15505880066094246
+        },
+        "tail": {
+          "recall": 0.0002323735511598157,
+          "exposure": 0.00977135776071574
+        }
+      },
+      "unique_recall_vs_baseline": 0.013358878451102925
+    },
+    {
+      "model": "RPG",
+      "dataset": "Yambda",
+      "popularity": {
+        "head": {
+          "recall": 0.030447463331234194,
+          "exposure": 0.117752514210757
+        },
+        "mid": {
+          "recall": 0.021125446539821104,
+          "exposure": 0.09575863576738124
+        },
+        "tail": {
+          "recall": 0.012635055434215973,
+          "exposure": 0.7864888500218661
+        }
+      },
+      "unique_recall_vs_baseline": 0.00910438646562074
+    },
+    {
+      "model": "TIGER",
+      "dataset": "Yambda",
+      "popularity": {
+        "head": {
+          "recall": 0.10639221990534443,
+          "exposure": 0.5920201136860518
+        },
+        "mid": {
+          "recall": 0.07472973890525711,
+          "exposure": 0.2581110625273289
+        },
+        "tail": {
+          "recall": 0.06406937807792387,
+          "exposure": 0.1498469610843919
+        }
+      },
+      "unique_recall_vs_baseline": 0.05094734910174262
+    },
+    {
+      "model": "MaskGR",
+      "dataset": "Yambda",
+      "popularity": {
+        "head": {
+          "recall": 0.06334145164509346,
+          "exposure": 0.7099256668124309
+        },
+        "mid": {
+          "recall": 0.02808173459841082,
+          "exposure": 0.14425010931351318
+        },
+        "tail": {
+          "recall": 0.013306300965116452,
+          "exposure": 0.12192829033668935
+        }
+      },
+      "unique_recall_vs_baseline": 0.018334148328598632
+    },
+    {
+      "model": "SETRec",
+      "dataset": "Yambda",
+      "popularity": {
+        "head": {
+          "recall": 0.08027794400313515,
+          "exposure": 0.5951246174027137
+        },
+        "mid": {
+          "recall": 0.048282294115317634,
+          "exposure": 0.22538259728902718
+        },
+        "tail": {
+          "recall": 0.04110411593184815,
+          "exposure": 0.17949278530826565
+        }
+      },
+      "unique_recall_vs_baseline": 0.031434146992558636
+    },
+    {
+      "model": "EPIC",
+      "dataset": "Yambda",
+      "popularity": {
+        "head": {
+          "recall": 0.08467964486625015,
+          "exposure": 0.48397463926541495
+        },
+        "mid": {
+          "recall": 0.06472487904162672,
+          "exposure": 0.23583296895496514
+        },
+        "tail": {
+          "recall": 0.05883167468644564,
+          "exposure": 0.17262789680804821
+        }
+      },
+      "unique_recall_vs_baseline": 0.040456945077819814
+    },
+    {
+      "model": "LLaDA-Rec",
+      "dataset": "Yambda",
+      "popularity": {
+        "head": {
+          "recall": 0.07774786742834477,
+          "exposure": 0.45725841714035936
+        },
+        "mid": {
+          "recall": 0.06160925123716383,
+          "exposure": 0.21891123742894827
+        },
+        "tail": {
+          "recall": 0.05300652552891922,
+          "exposure": 0.1627459554000902
+        }
+      },
+      "unique_recall_vs_baseline": 0.03919782505972889
+    },
+    {
+      "model": "DiffGRM",
+      "dataset": "Yambda",
+      "popularity": {
+        "head": {
+          "recall": 0.060986095049603006,
+          "exposure": 0.34811980760821937
+        },
+        "mid": {
+          "recall": 0.030265182290442966,
+          "exposure": 0.1393747267162249
+        },
+        "tail": {
+          "recall": 0.0205659172539977,
+          "exposure": 0.11508526453869887
+        }
+      },
+      "unique_recall_vs_baseline": 0.02538043594450937
+    },
+    {
+      "model": "eSASRec",
+      "dataset": "Yambda",
+      "popularity": {
+        "head": {
+          "recall": 0.059108653803736526,
+          "exposure": 0.36171840839527747
+        },
+        "mid": {
+          "recall": 0.06616678426972944,
+          "exposure": 0.3159597726278953
+        },
+        "tail": {
+          "recall": 0.08843762640629685,
+          "exposure": 0.322321818976825
+        }
+      }
+    }
+  ]
+}

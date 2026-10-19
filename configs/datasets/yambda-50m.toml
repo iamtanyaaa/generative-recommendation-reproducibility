@@ -1,0 +1,31 @@
+name = "yambda-50m"
+protocol = "yambda_official"
+timestamp_unit = "s"
+timestamp_origin = "relative"
+user_field = "uid"
+item_field = "item_id"
+time_field = "timestamp"
+interaction = "listen_plus"
+deduplication = "keep"
+k_core = 5
+core_degree = "events"
+cold_users = "drop"
+cold_items = "keep"
+original_users = true
+source_revision = "dd6f3a19eef5866e346c3270e098baa641a44948"
+split_code_revision = "1be89f3cd898aa548c9eec31e0cb9e83b3e90749"
+reference = ["https://arxiv.org/abs/2505.22238", "https://huggingface.co/datasets/yandex/yambda"]
+
+[[sources]]
+path = "multi_event.parquet"
+sha256 = "b92f6c97277a554c8a7d6cfea900eca51639fd53a3e6c4fa58b82e35fd35804d"
+format = "parquet"
+url = "https://huggingface.co/datasets/yandex/yambda/resolve/dd6f3a19eef5866e346c3270e098baa641a44948/flat/50m/multi_event.parquet"
+
+[[sources]]
+path = "embeddings.parquet"
+format = "parquet"
+role = "metadata"
+id_field = "item_id"
+sha256 = "c8959a584257473ab9f5dab7e88b05ea3d03b4daf7c16e9a617e8e216d811c83"
+url = "https://huggingface.co/datasets/yandex/yambda/resolve/dd6f3a19eef5866e346c3270e098baa641a44948/embeddings.parquet"

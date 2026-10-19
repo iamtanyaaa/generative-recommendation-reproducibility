@@ -1,0 +1,70 @@
+# Fixed temporal profile: select duration on validation, then refit once.
+version: 1
+dataset: amazon-2014-beauty
+model: setrec
+status: heuristic_unmeasured
+source_config: configs/experiments/reproduction/setrec_author_toys_4gpu.yaml
+max_history: 50
+parameters:
+  learning_rate: 0.001
+  global_batch_size: 512
+  weight_decay: 0.0
+  alpha: 0.7
+  semantic_queries: 4
+  cf_dim: 64
+  beta: 0.5
+architecture:
+  base_model: google-t5/t5-small
+  revision: df1b051c49625cf57a3d0d8d3863ed4d13564fe4
+  attention_mode: release
+  n_cf: 1
+  projection_layers:
+  - 512
+  - 256
+  - 128
+  projection_dropout: 0.0
+  loss_type: mse
+  n_query: 5
+runtime:
+  micro_batch_cap: 8
+  validations_per_pass: 1
+  min_passes_before_stopping: 10.0
+  patience_validations: 20
+budget:
+  effective_passes: 100
+  max_updates: 60000
+rationale: Use released Toys alpha/LR/query geometry as the available author starting point; fit d64 eSASRec
+  CF features on the supplied Beauty partitions. Beta is fixed at 0.5, never tuned on test.
+features:
+  source: shared_product_text
+  encoder: sentence-transformers/sentence-t5-base
+  revision: fc5d4628481afbbaaacd7af6bb07cf9d3865f781
+  input_dim: 768
+  recipe: product_title_brand_categories_description_v1
+  max_length: 256
+  normalize: true
+  fit_scope: frozen_metadata_only
+  missing_content: fail_if_missing
+  dtype: float32
+cf_training:
+  model: esasrec
+  fit_scope: train_only
+  layers: 1
+  heads: 1
+  dropout: 0.2
+  negatives: 256
+  learning_rate: 0.001
+  effective_passes: 200
+  selection_split: validation
+  max_updates: 40000
+  max_history: 50
+  global_batch_size: 128
+  micro_batch_cap: 8
+batch_layout:
+  history_unit: interactions
+  history_tokens_per_item: 5
+  target_tokens: 0
+  encoder_extra_tokens: 0
+  supervision: next_item
+  native_binding: next_item_prefixes
+  prompt_tokens: resolve_from_pinned_tokenizer

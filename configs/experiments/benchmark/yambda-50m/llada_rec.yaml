@@ -1,0 +1,78 @@
+version: 1
+dataset: yambda-50m
+model: llada_rec
+status: heuristic_unmeasured
+source_config: configs/experiments/reproduction/llada_rec_scientific_h8_w3p5.yaml
+max_history: 50
+parameters:
+  learning_rate: 0.001
+  global_batch_size: 1024
+  weight_decay: 0.005
+  dropout: 0.1
+  history_mask_weight: 2.0
+  sid_positions: 4
+  codebook_size: 256
+  generation_steps: 4
+  beam_size: 50
+architecture:
+  d_model: 256
+  n_layers: 4
+  n_heads: 8
+  n_kv_heads: 8
+  mlp_ratio: 4
+  rope: false
+  temperature: 0.3
+runtime:
+  micro_batch_cap: 32
+  warmup_ratio: 0.1
+budget:
+  effective_passes: 5
+  max_updates: 150000
+rationale: Long repeat-rich listening histories support history 50, batch 1024 and weaker regularization.
+  Retain LR 0.001, dropout 0.1 and history-mask weight 2; use decay 0.005 and 10% warmup. Full windows
+  strengthen history supervision relative to sparse Amazon inputs, so do not increase its weight mechanically.
+  Retain four-layer/eight-head capacity and native 4x256 VQ.
+features:
+  source: shared_author_audio_vectors
+  input_dim: 128
+  fit_scope: train_items_only
+  missing_content: fit_catalog_mean
+  status: validate_at_training_start
+  column: normalized_embed
+  dtype: float32
+tokenizer:
+  algorithm: multihead_vqvae
+  fit_scope: train_items_only
+  input_dim: 128
+  collision_policy: native_last_head_collision_retry_then_verify_catalog_identity
+  learning_rate: 0.001
+  batch_size: 2048
+  max_updates: 50000
+  validation_fraction: 0.05
+  commitment_weight: 0.25
+  latent_dim: 32
+  hidden_dims:
+  - 512
+  - 256
+  weight_decay: 0.0001
+  patience_validations: 20
+  codebook_size: 256
+  semantic_positions: 4
+  selection_split: fitting_catalog_only
+  dropout: 0.0
+  projection_dim: 128
+  whiten: false
+  kmeans_init: true
+  kmeans_iterations: 100
+  quantization_weight: 1.0
+  sinkhorn_epsilon: 0.003
+  sinkhorn_iterations: 10
+  checkpoint_selection: collision
+batch_layout:
+  history_unit: interactions
+  history_tokens_per_item: 4
+  target_tokens: 4
+  encoder_extra_tokens: 0
+  supervision: next_item
+  native_binding: next_item_prefixes
+recipe: temporal_dataset_review_v3

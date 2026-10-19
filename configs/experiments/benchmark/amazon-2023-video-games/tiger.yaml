@@ -1,0 +1,76 @@
+# Fixed temporal profile: validation selects duration; fresh refit scores test once.
+version: 1
+dataset: amazon-2023-video-games
+model: tiger
+status: heuristic_unmeasured
+source_config: configs/experiments/reproduction/tiger_preference_discerning.yaml
+max_history: 50
+parameters:
+  learning_rate: 0.0005
+  global_batch_size: 256
+  weight_decay: 0.035
+  dropout: 0.2
+  sid_positions: 3
+  codebook_size: 256
+  tokenizer_learning_rate: 0.001
+  commitment_weight: 0.25
+  beam_size: 50
+architecture:
+  d_model: 128
+  d_kv: 64
+  d_ff: 1024
+  num_layers: 6
+  num_decoder_layers: 6
+  num_heads: 6
+  feed_forward_proj: relu
+  initialize_codebooks: true
+  n_positions: 201
+runtime:
+  micro_batch_cap: 32
+  validations_per_pass: 1
+  min_passes_before_stopping: 5.0
+  patience_validations: 12
+budget:
+  effective_passes: 60
+  max_updates: 80000
+rationale: Extend history to 50 game interactions (201 encoder tokens); retain Paischer 128-D six-layer
+  decoder, native RQ 3x256 and collision suffix. LR 0.0005 is a starting hypothesis.
+features:
+  source: shared_product_text
+  encoder: sentence-transformers/sentence-t5-base
+  revision: fc5d4628481afbbaaacd7af6bb07cf9d3865f781
+  input_dim: 768
+  recipe: product_title_brand_categories_description_v1
+  max_length: 256
+  normalize: true
+  fit_scope: frozen_metadata_only
+  missing_content: fail_if_missing
+  dtype: float32
+tokenizer:
+  algorithm: rqvae
+  fit_scope: train_items_only
+  input_dim: 768
+  collision_policy: append_native_collision_suffix_reject_suffix_256_or_above
+  batch_size: 2048
+  max_updates: 50000
+  validation_fraction: 0.05
+  latent_dim: 128
+  hidden_dims:
+  - 768
+  - 512
+  - 256
+  weight_decay: 0.1
+  patience_validations: 20
+  codebook_size: 256
+  semantic_positions: 3
+  selection_split: train_item_holdout_only
+  dropout: 0.1
+  standardize: true
+batch_layout:
+  history_unit: interactions
+  history_tokens_per_item: 4
+  target_tokens: 0
+  encoder_extra_tokens: 1
+  supervision: next_item
+  native_binding: next_item_prefixes
+  decoder_tokens: 5

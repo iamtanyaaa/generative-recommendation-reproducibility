@@ -1,0 +1,53 @@
+# Paper sections 4.1/A.1 and Eq. 3 take precedence over conflicting release defaults.
+# Prepared P5 sequences and GRID SIDs are external job inputs.
+reproduction_profile: maskgr_amazon_p5_paper
+seed: 7
+clearml_project: Non-hierarchical SID decoding
+run_name: maskgr_amazon_p5
+max_tokens: 120
+model:
+  num_positions: 5
+  vocab_size: 256
+  embedding_dim: 128
+  n_heads: 8
+  feedforward_dim: 3072
+  n_layers: 8
+  dropout: 0.25
+loss:
+  normalize: false
+  contrastive_tau: 1.0
+  reduction: example_mean
+decoding:
+  num_steps: 5
+  num_candidates: 10
+  max_mask_fraction: 1.0
+  unmasking_type: top-margin
+  unmasking_temperature: 0.01
+  maskout_masking_token_prob_decoding: true
+  unmasking_nums: null
+  # Native beam storage precision; model training still uses float32.
+  beam_score_dtype: float16
+projection: true
+training:
+  batch_size: 8192  # Effective examples per optimizer update.
+  micro_batch_size: 2048
+  drop_last: true
+  max_steps: 700000
+  validation_interval: 5000
+  log_interval: 2000
+  patience: 10
+  max_grad_norm: 1.0
+  optimizer:
+    lr: 0.005
+    weight_decay: 0.001
+    eps: 1.0e-8
+    betas: [0.9, 0.999]
+    amsgrad: false
+  scheduler:
+    warmup_steps: 10000
+    min_ratio: 0.3
+evaluation:
+  metric_semantics: single_target
+  batch_size: 2048
+  topk: [5, 10]
+  selection_metric: recall@10

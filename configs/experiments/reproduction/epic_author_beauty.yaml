@@ -1,0 +1,93 @@
+# Published author EPIC recipe; fixed Beauty2014 SID.
+profile: epic_author_release_v1
+name: epic_beauty_author_seed2024
+seed: 2024
+clearml_project: Non-hierarchical SID decoding
+num_workers: 0
+dataset:
+  format: amazon2014
+  category: Beauty
+  require_paper_counts: true
+  expected_stats:
+    users: 22363
+    items: 12101
+    interactions: 198502
+sid:
+  num_positions: 4
+  codebook_size: 256
+  sha256: f18f40f62e86196e7de4d38006dbd2fd74eef37f6ddbc750bf98412c307e9287
+backbone:
+  max_item_seq_len: 20
+  d_model: 256
+  n_layers: 6
+  n_heads: 4
+  n_kv_heads: 4
+  mlp_ratio: 4
+  dropout_rate: 0.1
+  activation_type: silu
+  bias_for_layer_norm: false
+  block_type: llama
+  init_fn: mitchell
+  layer_norm_type: rms
+  rope: false
+  rope_theta: 500000.0
+  weight_tying: false
+  his_mask_w: 3.5
+  temperature: 0.5
+  gen_steps: 4
+  val_num_beams: 5
+  num_beams: 50
+adapter:
+  hidden_dim: 128
+  candidate_budget: 128
+  recent_k: 8
+  posterior_temperature: 0.1
+  history_temperature: 0.25
+  item_loss_weight: 0.05
+  sid_kernel_weight: 0.05
+  sid_kernel_temperature: 0.1
+  feedback_strength: 0.25
+  feedback_clip: 8.0
+  epsilon: 1.0e-12
+  gate_hidden_dim: 32
+  candidate_chunk_size: 64
+backbone_training:
+  batch_size: 256
+  gradient_accumulation: 2
+  max_updates: 16000
+  max_epochs: 300
+  lr: 0.003
+  weight_decay: 0.05
+  warmup_ratio: 0.1
+  max_grad_norm: 1.0
+  eval_every_epochs: 2
+  patience: 20
+adapter_training:
+  batch_size: 256
+  gradient_accumulation: 2
+  max_updates: 8000
+  max_epochs: 120
+  lr: 0.001
+  weight_decay: 0.01
+  warmup_ratio: 0.05
+  max_grad_norm: 1.0
+  eval_every_epochs: 2
+  patience: 16
+evaluation:
+  topk:
+  - 1
+  - 5
+  - 10
+  batch_size: 20
+  measure_time: true
+  save_predictions: true
+  validation_batch_size: 128
+author_recipe:
+  soft_diffusion_strength: 0.35
+  soft_diffusion_prob: 0.5
+  soft_diffusion_neighbors: 4
+  soft_view_consistency_w: 0.05
+  soft_view_temperature: 1.0
+  subset_resolved_tokens: 3
+  catalog_decode_weight_min: 0.1
+  catalog_decode_weight_max: 0.6

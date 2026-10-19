@@ -1,0 +1,74 @@
+version: 1
+dataset: amazon-2023-video-games
+model: diffgrm
+status: heuristic_unmeasured
+source_config: configs/experiments/reproduction/diffgrm_beauty_fp32_sids.yaml
+max_history: 50
+parameters:
+  learning_rate: 0.003
+  global_batch_size: 1024
+  dropout: 0.1
+  label_smoothing: 0.1
+  sid_positions: 4
+  codebook_size: 256
+  sid_offset: 3
+  pca_dim: 256
+  beam_size: 256
+architecture:
+  n_embd: 256
+  encoder_n_layer: 1
+  decoder_n_layer: 4
+  n_head: 4
+  n_inner: 1024
+  ocn: legacy
+  masking_strategy: guided
+  guided_select: least
+  guided_conf_metric: msp
+  share_decoder_output_embedding: true
+runtime:
+  micro_batch_cap: 64
+  validations_per_pass: 1
+  min_passes_before_stopping: 5.0
+  patience_validations: 12
+budget:
+  effective_passes: 60
+  max_updates: 80000
+rationale: '736827 events but short histories and only 22976 train items: retain history 50, 256-D capacity
+  and guided OCN. Use LR 0.003, the released non-Beauty starting rate, rather than interpolating to 0.005
+  from raw event count. Retain batch 1024, dropout 0.1, smoothing 0.1 and beam 256.'
+features:
+  source: shared_product_text
+  encoder: sentence-transformers/sentence-t5-base
+  revision: fc5d4628481afbbaaacd7af6bb07cf9d3865f781
+  input_dim: 768
+  recipe: product_title_brand_categories_description_v1
+  max_length: 256
+  normalize: true
+  fit_scope: frozen_metadata_only
+  missing_content: fail_if_missing
+  dtype: float32
+tokenizer:
+  algorithm: opq
+  fit_scope: train_items_only
+  input_dim: 768
+  collision_policy: preserve_native_item_scores_or_mark_ambiguous_generated_tuples_invalid
+  pca_dim: 256
+  opq_iterations: 20
+  kmeans_iterations: 25
+  max_train_items: 100000
+  normalize_after_projection: true
+  codebook_size: 256
+  semantic_positions: 4
+  selection: fixed_training_budget
+  subvector_dim: 64
+  input_projection: pca
+  whiten: true
+batch_layout:
+  history_unit: interactions
+  history_tokens_per_item: 1
+  target_tokens: 0
+  encoder_extra_tokens: 0
+  supervision: next_item
+  native_binding: next_item_prefixes
+  decoder_tokens: 4
+recipe: temporal_dataset_review_v3

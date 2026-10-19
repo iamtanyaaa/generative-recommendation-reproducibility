@@ -1,0 +1,31 @@
+{
+  "format": "sidrec_amazon2014_sources_v1",
+  "dataset": "amazon2014_beauty_5core",
+  "verified_on": "2026-10-01",
+  "source": {
+    "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon/datasets.html"
+  },
+  "files": {
+    "reviews": {
+      "filename": "reviews_Beauty_5.json.gz",
+      "size_bytes": 44819276,
+      "sha256": "e5925ec99023f1dc9c7d3dff7ef34cfeacd40d1b981b5525e1e4ba9c8abc18fe"
+    },
+    "metadata": {
+      "filename": "meta_Beauty.json.gz",
+      "size_bytes": 99156148,
+      "sha256": "c7977dc0e0ead14ac7df8c1c6de74da00e4bebfad87a0f0c5763d4c5bc9b53a0"
+    }
+  },
+  "expected_stats": {
+    "users": 22363,
+    "items": 12101,
+    "interactions": 198502,
+    "min_user_interactions": 5,
+    "min_item_interactions": 5,
+    "duplicate_user_item_events": 0,
+    "metadata_records": 259204,
+    "duplicate_metadata_rows": 0,
+    "missing_item_metadata": 0
+  }
+}

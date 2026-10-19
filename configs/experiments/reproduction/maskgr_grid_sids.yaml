@@ -1,0 +1,25 @@
+# GRID computations/settings, single-process execution.
+# MaskGR arXiv:2511.23021v2, section 4.1: FLAN-T5-XXL (4096 dimensions).
+# The exact author SID artifact and encoder revision remain unavailable.
+reproduction_profile: maskgr_grid_flant5xxl_rkmeans4_seed43
+seed: 43
+clearml_project: Non-hierarchical SID decoding
+run_name: maskgr_grid_sids
+encoder:
+  name: google/flan-t5-xxl
+  # Supply the downloaded encoder snapshot with --encoder-dir; no implicit download.
+  max_length: 128
+  batch_size: 8
+  embedding_dim: 4096
+quantization:
+  num_codebooks: 4
+  codebook_size: 256
+  normalize_residuals: true
+  init_buffer_size: 3072
+  batch_size: 2048
+  inference_batch_size: 256
+  learning_rate: 0.5
+  max_steps: 30
+  max_epochs: 10
+  precision: bf16-mixed
+maskgr_vocab_size: 256

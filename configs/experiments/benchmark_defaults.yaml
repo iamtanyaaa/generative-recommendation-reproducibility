@@ -1,0 +1,223 @@
+version: 1
+selection_metric: warm_ndcg@10
+seed: 2024
+search:
+  trials_per_model_dataset: 1
+  strategy: fixed_profile_budget_selection
+  final_seeds:
+  - 2024
+  test_access: explicit_final_evaluation_only
+runtime:
+  world_size: 1
+  gradient_accumulation: auto
+  micro_batch_cap: 32
+  precision: float32
+  warmup_ratio: 0.05
+  validation_every_updates: 1000
+  validations_per_pass: 4
+  min_passes_before_stopping: 1.0
+  patience_validations: 10
+  max_grad_norm: 1.0
+tokenizer_training:
+  fit_scope: train_items_only
+  neural:
+    max_updates: 50000
+    max_epochs: 8000
+    batch_size: 2048
+    validation_fraction: 0.05
+    validate_every_updates: 200
+    patience_validations: 20
+    learning_rate: 0.001
+  checks:
+  - quantization_error
+  - code_usage
+  - collision_rate
+  - mapping_identity
+datasets:
+  amazon-2014-beauty:
+    reference_train_events: 138723
+    history_cap: 50
+    effective_passes: 100
+    max_updates: 40000
+    feature_policy: shared_text
+    overrides:
+      esasrec:
+        dim: 64
+        dropout: 0.2
+        negatives: 256
+    profiles:
+      esasrec: configs/experiments/benchmark/amazon-2014-beauty/esasrec.yaml
+      rpg: configs/experiments/benchmark/amazon-2014-beauty/rpg.yaml
+      diffgrm: configs/experiments/benchmark/amazon-2014-beauty/diffgrm.yaml
+      tiger: configs/experiments/benchmark/amazon-2014-beauty/tiger.yaml
+      llada_rec: configs/experiments/benchmark/amazon-2014-beauty/llada_rec.yaml
+      epic: configs/experiments/benchmark/amazon-2014-beauty/epic.yaml
+      setrec: configs/experiments/benchmark/amazon-2014-beauty/setrec.yaml
+      maskgr: configs/experiments/benchmark/amazon-2014-beauty/maskgr.yaml
+    search:
+      trials_per_model_dataset: 1
+      strategy: fixed_profile_budget_selection
+      final_seeds:
+      - 2024
+      test_access: explicit_final_evaluation_only
+  amazon-2023-video-games:
+    reference_train_events: 736827
+    history_cap: 100
+    effective_passes: 60
+    max_updates: 80000
+    feature_policy: shared_text
+    overrides: {}
+    profiles:
+      esasrec: configs/experiments/benchmark/amazon-2023-video-games/esasrec.yaml
+      rpg: configs/experiments/benchmark/amazon-2023-video-games/rpg.yaml
+      diffgrm: configs/experiments/benchmark/amazon-2023-video-games/diffgrm.yaml
+      tiger: configs/experiments/benchmark/amazon-2023-video-games/tiger.yaml
+      llada_rec: configs/experiments/benchmark/amazon-2023-video-games/llada_rec.yaml
+      epic: configs/experiments/benchmark/amazon-2023-video-games/epic.yaml
+      setrec: configs/experiments/benchmark/amazon-2023-video-games/setrec.yaml
+      maskgr: configs/experiments/benchmark/amazon-2023-video-games/maskgr.yaml
+  yelp:
+    reference_train_events: 2799778
+    history_cap: 50
+    effective_passes: 20
+    max_updates: 100000
+    feature_policy: shared_text
+    overrides: {}
+    profiles:
+      rpg: configs/experiments/benchmark/yelp/rpg.yaml
+      esasrec: configs/experiments/benchmark/yelp/esasrec.yaml
+      diffgrm: configs/experiments/benchmark/yelp/diffgrm.yaml
+      llada_rec: configs/experiments/benchmark/yelp/llada_rec.yaml
+      epic: configs/experiments/benchmark/yelp/epic.yaml
+      maskgr: configs/experiments/benchmark/yelp/maskgr.yaml
+      setrec: configs/experiments/benchmark/yelp/setrec.yaml
+      tiger: configs/experiments/benchmark/yelp/tiger.yaml
+  yambda-50m:
+    search:
+      trials_per_model_dataset: 1
+      strategy: fixed_profile_budget_selection
+      final_seeds:
+      - 2024
+      test_access: explicit_final_evaluation_only
+    reference_train_events: 28524173
+    history_cap: 200
+    effective_passes: 5
+    max_updates: 150000
+    feature_policy: fit_catalog_mean
+    overrides:
+      esasrec:
+        dim: 256
+        dropout: 0.1
+        negatives: 512
+    profiles:
+      rpg: configs/experiments/benchmark/yambda-50m/rpg.yaml
+      esasrec: configs/experiments/benchmark/yambda-50m/esasrec.yaml
+      tiger: configs/experiments/benchmark/yambda-50m/tiger.yaml
+      llada_rec: configs/experiments/benchmark/yambda-50m/llada_rec.yaml
+      diffgrm: configs/experiments/benchmark/yambda-50m/diffgrm.yaml
+      setrec: configs/experiments/benchmark/yambda-50m/setrec.yaml
+      epic: configs/experiments/benchmark/yambda-50m/epic.yaml
+      maskgr: configs/experiments/benchmark/yambda-50m/maskgr.yaml
+models:
+  rpg:
+    source_config: configs/experiments/reproduction/rpg_beauty.yaml
+    defaults:
+      learning_rate: 0.01
+      global_batch_size: 256
+      dropout: 0.5
+      temperature: 0.03
+      sid_positions: 32
+      codebook_size: 256
+      pca_dim: 128
+    integration: prepared_data_and_embedding_import
+  esasrec:
+    source_config: configs/experiments/reproduction/esasrec_author_beauty_d64.yaml
+    defaults:
+      learning_rate: 0.001
+      global_batch_size: 128
+      weight_decay: 0.0
+      dim: 64
+      layers: 1
+      heads: 1
+      dropout: 0.2
+      negatives: 256
+    integration: positionwise_temporal_batches_and_common_validation
+  tiger:
+    source_config: configs/experiments/reproduction/tiger_preference_discerning.yaml
+    defaults:
+      learning_rate: 0.0003
+      global_batch_size: 256
+      weight_decay: 0.035
+      dropout: 0.2
+      sid_positions: 3
+      codebook_size: 256
+      tokenizer_learning_rate: 0.001
+      commitment_weight: 0.25
+      beam_size: 50
+    integration: shared_embedding_rqvae_and_temporal_sid_batches
+  llada_rec:
+    source_config: configs/experiments/reproduction/llada_rec_scientific_h8_w3p5.yaml
+    defaults:
+      learning_rate: 0.003
+      global_batch_size: 1024
+      weight_decay: 0.05
+      dropout: 0.1
+      history_mask_weight: 3.5
+      sid_positions: 4
+      codebook_size: 256
+      generation_steps: 4
+      beam_size: 50
+    integration: train_only_vq_and_temporal_masked_batches
+  diffgrm:
+    source_config: configs/experiments/reproduction/diffgrm_beauty_fp32_sids.yaml
+    defaults:
+      learning_rate: 0.01
+      global_batch_size: 1024
+      dropout: 0.1
+      label_smoothing: 0.1
+      sid_positions: 4
+      codebook_size: 256
+      sid_offset: 3
+      pca_dim: 256
+      beam_size: 256
+    integration: prepared_data_and_legacy_ocn_common_ranking
+  setrec:
+    source_config: configs/experiments/reproduction/setrec_author_toys_4gpu.yaml
+    defaults:
+      learning_rate: 0.001
+      global_batch_size: 512
+      weight_decay: 0.0
+      alpha: 0.7
+      semantic_queries: 4
+      cf_dim: 64
+      beta: 0.5
+    integration: fresh_train_only_cf_features_and_fixed_beta
+  epic:
+    source_config: configs/experiments/reproduction/epic_author_beauty.yaml
+    defaults:
+      learning_rate: 0.001
+      global_batch_size: 512
+      weight_decay: 0.01
+      backbone_learning_rate: 0.003
+      candidate_budget: 128
+      feedback_strength: 0.25
+      item_loss_weight: 0.05
+      sid_kernel_weight: 0.05
+      sid_positions: 4
+      codebook_size: 256
+      generation_steps: 4
+      beam_size: 50
+    integration: temporal_backbone_pretraining_and_adapter_training
+  maskgr:
+    enabled_by_default: true
+    source_config: configs/experiments/reproduction/maskgr_author_beauty_4gpu.yaml
+    defaults:
+      learning_rate: 0.001
+      global_batch_size: 2048
+      weight_decay: 0.001
+      dropout: 0.1
+      sid_positions: 4
+      codebook_size: 256
+      generation_steps: 5
+      beam_size: 50
+    integration: native_grid_temporal_masked_batches_and_item_ranking

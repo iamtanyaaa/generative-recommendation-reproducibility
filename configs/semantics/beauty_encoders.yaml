@@ -1,0 +1,9 @@
+sentence-t5-base:
+  repository: sentence-transformers/sentence-t5-base
+  revision: fc5d4628481afbbaaacd7af6bb07cf9d3865f781
+sentence-t5-xxl:
+  repository: sentence-transformers/sentence-t5-xxl
+  revision: 97f38f2f69860f732f602829da6df76ee5c4c0f9
+t5-small:
+  repository: google-t5/t5-small
+  revision: df1b051c49625cf57a3d0d8d3863ed4d13564fe4

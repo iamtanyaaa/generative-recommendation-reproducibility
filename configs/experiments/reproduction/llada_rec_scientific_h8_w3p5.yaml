@@ -1,0 +1,84 @@
+# Controlled Scientific variant: 8 heads, remaining training settings match author recipe.
+# Launch training on two GPUs: batch size 1024 is per process.
+reproduction_profile: llada_rec_scientific_h8_w3p5
+num_proc: 1
+run_id: llada_rec_scientific_h8_w3p5_seed2024
+rand_seed: 2024
+reproducibility: true
+max_users: 10000000
+train_batch_size: 1024
+eval_batch_size: 1024
+test_batch_size: 20
+lr: 0.003
+weight_decay: 0.05
+warmup_ratio: 0.1
+steps: null
+epochs: 150
+max_grad_norm: 1.0
+eval_interval: 1
+patience: 50
+val_topk:
+- 1
+val_metric: ndcg@1
+topk:
+- 1
+- 5
+- 10
+metrics:
+- ndcg
+- recall
+category: Industrial_and_Scientific
+metadata: sentence
+split: last_out
+kcore: 5core
+tokenizer_name: MultiHeadVQVAE
+max_item_seq_len: 20
+dropout_rate: 0.1
+activation_type: silu
+bias_for_layer_norm: false
+block_type: llama
+d_model: 256
+mlp_ratio: 4
+init_fn: mitchell
+layer_norm_type: rms
+n_heads: 8
+n_kv_heads: 8
+n_layers: 4
+rope: false
+rope_theta: 500000.0
+weight_tying: false
+his_mask_w: 3.5
+gen_steps: 4
+val_num_beams: 1
+num_beams: 50
+temperature: 0.3
+sent_emb_model: sentence-t5-base
+sent_emb_batch_size: 512
+sent_emb_dim: 768
+sent_emb_pca: 128
+vq_n_codebooks: 4
+vq_codebook_size: 256
+vqvae_optimizer: AdamW
+vqvae_hidden_sizes:
+- 512
+- 256
+vqvae_e_dim: 32
+vqvae_dropout: 0.0
+vqvae_lr: 0.001
+vqvae_l2: 1e-4
+vqvae_batch_size: 2048
+vqvae_epoch: 10000
+vqvae_verbose: 50
+vqvae_beta: 0.25
+vqvae_sk_epsilon: 0.003
+vqvae_sk_iters: 10
+vqvae_quant_weight: 1.0
+vqvae_bn: false
+kmeans_init: true
+kmeans_iters: 100
+vqvae_save_method: collision
+model: LLaDARec
+dataset: AmazonReviews2023
+clearml_project: Non-hierarchical SID decoding
+mixed_precision: 'no'
+clearml_upload_selected_checkpoint: true

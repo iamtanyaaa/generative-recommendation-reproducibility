@@ -1,0 +1,893 @@
+[
+  {
+    "dataset": "amazon-2014-beauty",
+    "model": "diffgrm",
+    "checkpoint_sha256": "889a0291c460c3ecc93e7d3fe8bf90b5d7bf6ef966a9a316c6ada647b648e862",
+    "max_history": 50,
+    "parameters": {
+      "learning_rate": 0.01,
+      "global_batch_size": 1024,
+      "dropout": 0.1,
+      "label_smoothing": 0.1,
+      "sid_positions": 4,
+      "codebook_size": 256,
+      "sid_offset": 3,
+      "pca_dim": 256,
+      "beam_size": 256
+    },
+    "architecture": {
+      "n_embd": 128,
+      "encoder_n_layer": 1,
+      "decoder_n_layer": 4,
+      "n_head": 4,
+      "n_inner": 1024,
+      "ocn": "legacy",
+      "masking_strategy": "guided",
+      "guided_select": "least",
+      "guided_conf_metric": "msp",
+      "share_decoder_output_embedding": true
+    }
+  },
+  {
+    "dataset": "amazon-2014-beauty",
+    "model": "epic",
+    "checkpoint_sha256": "47e1eeeda0b53ece3813d2cee516698c6746b931a8ae52786df7a055eeb4c911",
+    "max_history": 20,
+    "parameters": {
+      "learning_rate": 0.003,
+      "global_batch_size": 512,
+      "weight_decay": 0.01,
+      "backbone_learning_rate": 0.003,
+      "candidate_budget": 128,
+      "feedback_strength": 0.25,
+      "item_loss_weight": 0.05,
+      "sid_kernel_weight": 0.05,
+      "sid_positions": 4,
+      "codebook_size": 256,
+      "generation_steps": 4,
+      "beam_size": 50
+    },
+    "architecture": {
+      "d_model": 256,
+      "n_layers": 6,
+      "n_heads": 4,
+      "n_kv_heads": 4,
+      "mlp_ratio": 4,
+      "dropout": 0.1,
+      "history_mask_weight": 3.5,
+      "temperature": 0.5,
+      "adapter_hidden_dim": 128,
+      "recent_k": 8,
+      "posterior_temperature": 0.1,
+      "history_temperature": 0.25,
+      "sid_kernel_temperature": 0.1,
+      "feedback_clip": 8.0,
+      "gate_hidden_dim": 32,
+      "candidate_chunk_size": 64
+    }
+  },
+  {
+    "dataset": "amazon-2014-beauty",
+    "model": "esasrec",
+    "checkpoint_sha256": "407b147eb858eb333cd5eb6d9074a64e16cf28363c5eb919eafd6b974431d6c8",
+    "max_history": 50,
+    "parameters": {
+      "learning_rate": 0.001,
+      "global_batch_size": 128,
+      "weight_decay": 0.0,
+      "dim": 64,
+      "layers": 1,
+      "heads": 1,
+      "dropout": 0.2,
+      "negatives": 256
+    },
+    "architecture": {
+      "ff_multiplier": 4,
+      "betas": [
+        0.9,
+        0.98
+      ]
+    }
+  },
+  {
+    "dataset": "amazon-2014-beauty",
+    "model": "llada_rec",
+    "checkpoint_sha256": "7770e92d950716b1312149b279a8929aa4d117462f9f3260a56d09c5c434d1e6",
+    "max_history": 20,
+    "parameters": {
+      "learning_rate": 0.003,
+      "global_batch_size": 256,
+      "weight_decay": 0.05,
+      "dropout": 0.1,
+      "history_mask_weight": 3.5,
+      "sid_positions": 4,
+      "codebook_size": 256,
+      "generation_steps": 4,
+      "beam_size": 50
+    },
+    "architecture": {
+      "d_model": 256,
+      "n_layers": 4,
+      "n_heads": 8,
+      "n_kv_heads": 8,
+      "mlp_ratio": 4,
+      "rope": false,
+      "temperature": 0.3
+    }
+  },
+  {
+    "dataset": "amazon-2014-beauty",
+    "model": "maskgr",
+    "checkpoint_sha256": "3071f75f1bb8faab84dfb8471b9e0d7ad4453f6e1df8a85ee9d9a18968a3bbb8",
+    "max_history": 20,
+    "parameters": {
+      "learning_rate": 0.001,
+      "global_batch_size": 128,
+      "weight_decay": 0.001,
+      "dropout": 0.25,
+      "sid_positions": 4,
+      "codebook_size": 256,
+      "generation_steps": 5,
+      "beam_size": 50
+    },
+    "architecture": {
+      "num_positions": 5,
+      "embedding_dim": 128,
+      "n_heads": 8,
+      "feedforward_dim": 3072,
+      "n_layers": 8,
+      "max_tokens": 105,
+      "projection": true,
+      "loss_reduction": "weight_mean",
+      "beam_score_dtype": "float32",
+      "unmasking_type": "top-prob",
+      "unmasking_temperature": 0.01
+    }
+  },
+  {
+    "dataset": "amazon-2014-beauty",
+    "model": "rpg",
+    "checkpoint_sha256": "37b03aa62cd69f56f7b838614b65e24ed72b281c78244cbdd72e34c171cf1111",
+    "max_history": 20,
+    "parameters": {
+      "learning_rate": 0.001,
+      "global_batch_size": 256,
+      "dropout": 0.5,
+      "temperature": 0.03,
+      "sid_positions": 64,
+      "codebook_size": 256,
+      "pca_dim": 128
+    },
+    "architecture": {
+      "n_embd": 448,
+      "n_layer": 2,
+      "n_head": 4,
+      "n_inner": 1024
+    }
+  },
+  {
+    "dataset": "amazon-2014-beauty",
+    "model": "setrec",
+    "checkpoint_sha256": "d56ca7289ff3bfd9ed0d4c9450c6ab123268f1461b6ba8990b297c1b2a853db4",
+    "max_history": 50,
+    "parameters": {
+      "learning_rate": 0.001,
+      "global_batch_size": 512,
+      "weight_decay": 0.0,
+      "alpha": 0.7,
+      "semantic_queries": 4,
+      "cf_dim": 64,
+      "beta": 0.5
+    },
+    "architecture": {
+      "base_model": "google-t5/t5-small",
+      "revision": "df1b051c49625cf57a3d0d8d3863ed4d13564fe4",
+      "attention_mode": "release",
+      "n_cf": 1,
+      "projection_layers": [
+        512,
+        256,
+        128
+      ],
+      "projection_dropout": 0.0,
+      "loss_type": "mse",
+      "n_query": 5
+    }
+  },
+  {
+    "dataset": "amazon-2014-beauty",
+    "model": "tiger",
+    "checkpoint_sha256": "124bf7cd62c58689e0d9209b14e88299ea61e8d8ff59837a6bd7e5b5f70d4952",
+    "max_history": 20,
+    "parameters": {
+      "learning_rate": 0.0003,
+      "global_batch_size": 256,
+      "weight_decay": 0.035,
+      "dropout": 0.2,
+      "sid_positions": 3,
+      "codebook_size": 256,
+      "tokenizer_learning_rate": 0.001,
+      "commitment_weight": 0.25,
+      "beam_size": 50
+    },
+    "architecture": {
+      "d_model": 128,
+      "d_kv": 64,
+      "d_ff": 1024,
+      "num_layers": 6,
+      "num_decoder_layers": 6,
+      "num_heads": 6,
+      "feed_forward_proj": "relu",
+      "initialize_codebooks": true,
+      "n_positions": 81
+    }
+  },
+  {
+    "dataset": "amazon-2023-video-games",
+    "model": "diffgrm",
+    "checkpoint_sha256": "7b38eb091e0cdf3ff3434bb01d4481c03da879359c156602582b73817dae1ac6",
+    "max_history": 50,
+    "parameters": {
+      "learning_rate": 0.005,
+      "global_batch_size": 1024,
+      "dropout": 0.1,
+      "label_smoothing": 0.1,
+      "sid_positions": 4,
+      "codebook_size": 256,
+      "sid_offset": 3,
+      "pca_dim": 256,
+      "beam_size": 256
+    },
+    "architecture": {
+      "n_embd": 256,
+      "encoder_n_layer": 1,
+      "decoder_n_layer": 4,
+      "n_head": 4,
+      "n_inner": 1024,
+      "ocn": "legacy",
+      "masking_strategy": "guided",
+      "guided_select": "least",
+      "guided_conf_metric": "msp",
+      "share_decoder_output_embedding": true
+    }
+  },
+  {
+    "dataset": "amazon-2023-video-games",
+    "model": "epic",
+    "checkpoint_sha256": "7b50af98aa4df781aba43d054075e9776f464f7c92cb66b390c39163d40ecac4",
+    "max_history": 20,
+    "parameters": {
+      "learning_rate": 0.0005,
+      "global_batch_size": 256,
+      "weight_decay": 0.01,
+      "backbone_learning_rate": 0.001,
+      "candidate_budget": 128,
+      "feedback_strength": 0.25,
+      "item_loss_weight": 0.05,
+      "sid_kernel_weight": 0.05,
+      "sid_positions": 4,
+      "codebook_size": 256,
+      "generation_steps": 4,
+      "beam_size": 50
+    },
+    "architecture": {
+      "d_model": 256,
+      "n_layers": 6,
+      "n_heads": 4,
+      "n_kv_heads": 4,
+      "mlp_ratio": 4,
+      "dropout": 0.1,
+      "history_mask_weight": 3.5,
+      "temperature": 0.5,
+      "adapter_hidden_dim": 128,
+      "recent_k": 8,
+      "posterior_temperature": 0.1,
+      "history_temperature": 0.25,
+      "sid_kernel_temperature": 0.1,
+      "feedback_clip": 8.0,
+      "gate_hidden_dim": 32,
+      "candidate_chunk_size": 64
+    }
+  },
+  {
+    "dataset": "amazon-2023-video-games",
+    "model": "esasrec",
+    "checkpoint_sha256": "8a4beb6e134782ee38a76094df1a0fc5dd004c4731c93364a9fdfd2480f6916d",
+    "max_history": 50,
+    "parameters": {
+      "learning_rate": 0.001,
+      "global_batch_size": 128,
+      "weight_decay": 0.0,
+      "dim": 128,
+      "layers": 1,
+      "heads": 1,
+      "dropout": 0.2,
+      "negatives": 256
+    },
+    "architecture": {
+      "ff_multiplier": 4,
+      "betas": [
+        0.9,
+        0.98
+      ]
+    }
+  },
+  {
+    "dataset": "amazon-2023-video-games",
+    "model": "llada_rec",
+    "checkpoint_sha256": "9745099c6e224166bed46e050d8509414e98f3821bfc879530ece5e2e57826ed",
+    "max_history": 20,
+    "parameters": {
+      "learning_rate": 0.001,
+      "global_batch_size": 256,
+      "weight_decay": 0.005,
+      "dropout": 0.1,
+      "history_mask_weight": 5.0,
+      "sid_positions": 4,
+      "codebook_size": 256,
+      "generation_steps": 4,
+      "beam_size": 50
+    },
+    "architecture": {
+      "d_model": 256,
+      "n_layers": 6,
+      "n_heads": 8,
+      "n_kv_heads": 8,
+      "mlp_ratio": 4,
+      "rope": false,
+      "temperature": 1.0
+    }
+  },
+  {
+    "dataset": "amazon-2023-video-games",
+    "model": "maskgr",
+    "checkpoint_sha256": "16dc448e6f359f109ac863feb45d5a6e5f82c1ac831313905f30728f95cd18f6",
+    "max_history": 50,
+    "parameters": {
+      "learning_rate": 0.001,
+      "global_batch_size": 128,
+      "weight_decay": 0.001,
+      "dropout": 0.2,
+      "sid_positions": 4,
+      "codebook_size": 256,
+      "generation_steps": 5,
+      "beam_size": 50
+    },
+    "architecture": {
+      "num_positions": 5,
+      "embedding_dim": 128,
+      "n_heads": 8,
+      "feedforward_dim": 3072,
+      "n_layers": 8,
+      "max_tokens": 255,
+      "projection": true,
+      "loss_reduction": "weight_mean",
+      "beam_score_dtype": "float32",
+      "unmasking_type": "top-prob",
+      "unmasking_temperature": 0.01
+    }
+  },
+  {
+    "dataset": "amazon-2023-video-games",
+    "model": "rpg",
+    "checkpoint_sha256": "694e20dc9e436d33157c143dc86e96ef284080e7e2288b61edc35abd04f037de",
+    "max_history": 50,
+    "parameters": {
+      "learning_rate": 0.001,
+      "global_batch_size": 256,
+      "dropout": 0.3,
+      "temperature": 0.03,
+      "sid_positions": 64,
+      "codebook_size": 256,
+      "pca_dim": 0
+    },
+    "architecture": {
+      "n_embd": 448,
+      "n_layer": 2,
+      "n_head": 4,
+      "n_inner": 1024
+    }
+  },
+  {
+    "dataset": "amazon-2023-video-games",
+    "model": "setrec",
+    "checkpoint_sha256": "075fa1bf28cd55b8de678f68e8ab4bf725e061fed56c41f11da7b490970acf4e",
+    "max_history": 50,
+    "parameters": {
+      "learning_rate": 0.001,
+      "global_batch_size": 256,
+      "weight_decay": 0.0,
+      "alpha": 0.7,
+      "semantic_queries": 4,
+      "cf_dim": 128,
+      "beta": 0.5
+    },
+    "architecture": {
+      "base_model": "google-t5/t5-small",
+      "revision": "df1b051c49625cf57a3d0d8d3863ed4d13564fe4",
+      "attention_mode": "release",
+      "n_cf": 1,
+      "projection_layers": [
+        512,
+        256,
+        128
+      ],
+      "projection_dropout": 0.0,
+      "loss_type": "mse",
+      "n_query": 5
+    }
+  },
+  {
+    "dataset": "amazon-2023-video-games",
+    "model": "tiger",
+    "checkpoint_sha256": "a265835cfd806ab7509af4faaa331e0cb9c089b872c03d29600a43b78df7b573",
+    "max_history": 50,
+    "parameters": {
+      "learning_rate": 0.0005,
+      "global_batch_size": 256,
+      "weight_decay": 0.035,
+      "dropout": 0.2,
+      "sid_positions": 3,
+      "codebook_size": 256,
+      "tokenizer_learning_rate": 0.001,
+      "commitment_weight": 0.25,
+      "beam_size": 50
+    },
+    "architecture": {
+      "d_model": 128,
+      "d_kv": 64,
+      "d_ff": 1024,
+      "num_layers": 6,
+      "num_decoder_layers": 6,
+      "num_heads": 6,
+      "feed_forward_proj": "relu",
+      "initialize_codebooks": true,
+      "n_positions": 201
+    }
+  },
+  {
+    "dataset": "yambda-50m",
+    "model": "diffgrm",
+    "checkpoint_sha256": "7342d0492a1a4016d6c391ba752361d559f585a1f6c26f9e88f0aeedb9e730fb",
+    "max_history": 100,
+    "parameters": {
+      "learning_rate": 0.001,
+      "global_batch_size": 1024,
+      "dropout": 0.1,
+      "label_smoothing": 0.05,
+      "sid_positions": 4,
+      "codebook_size": 256,
+      "sid_offset": 3,
+      "pca_dim": 128,
+      "beam_size": 256
+    },
+    "architecture": {
+      "n_embd": 256,
+      "encoder_n_layer": 1,
+      "decoder_n_layer": 4,
+      "n_head": 4,
+      "n_inner": 1024,
+      "ocn": "legacy",
+      "masking_strategy": "guided",
+      "guided_select": "least",
+      "guided_conf_metric": "msp",
+      "share_decoder_output_embedding": true
+    }
+  },
+  {
+    "dataset": "yambda-50m",
+    "model": "epic",
+    "checkpoint_sha256": "c87e896ffac8193b297a9abb39a2316495063aa8fb2de5bee96277cc240e9c69",
+    "max_history": 50,
+    "parameters": {
+      "learning_rate": 0.0001,
+      "global_batch_size": 512,
+      "weight_decay": 0.01,
+      "backbone_learning_rate": 0.001,
+      "candidate_budget": 256,
+      "feedback_strength": 0.1,
+      "item_loss_weight": 0.05,
+      "sid_kernel_weight": 0.05,
+      "sid_positions": 4,
+      "codebook_size": 256,
+      "generation_steps": 4,
+      "beam_size": 50
+    },
+    "architecture": {
+      "d_model": 256,
+      "n_layers": 6,
+      "n_heads": 4,
+      "n_kv_heads": 4,
+      "mlp_ratio": 4,
+      "dropout": 0.1,
+      "history_mask_weight": 2.0,
+      "temperature": 0.5,
+      "adapter_hidden_dim": 128,
+      "recent_k": 20,
+      "posterior_temperature": 0.1,
+      "history_temperature": 0.25,
+      "sid_kernel_temperature": 0.1,
+      "feedback_clip": 8.0,
+      "gate_hidden_dim": 32,
+      "candidate_chunk_size": 64
+    }
+  },
+  {
+    "dataset": "yambda-50m",
+    "model": "esasrec",
+    "checkpoint_sha256": "0e43ba539fcd1842e4387bf4719189febaa663444eea330d59ef10fe67840db3",
+    "max_history": 200,
+    "parameters": {
+      "learning_rate": 0.001,
+      "global_batch_size": 256,
+      "weight_decay": 0.0,
+      "dim": 256,
+      "layers": 2,
+      "heads": 4,
+      "dropout": 0.1,
+      "negatives": 512
+    },
+    "architecture": {
+      "ff_multiplier": 4,
+      "betas": [
+        0.9,
+        0.98
+      ]
+    }
+  },
+  {
+    "dataset": "yambda-50m",
+    "model": "llada_rec",
+    "checkpoint_sha256": "996497fca136758c12b2dc0d22862d6bd6ac9631b9c930fd9eb19fe0ded45227",
+    "max_history": 50,
+    "parameters": {
+      "learning_rate": 0.001,
+      "global_batch_size": 1024,
+      "weight_decay": 0.005,
+      "dropout": 0.1,
+      "history_mask_weight": 1.0,
+      "sid_positions": 4,
+      "codebook_size": 256,
+      "generation_steps": 4,
+      "beam_size": 50
+    },
+    "architecture": {
+      "d_model": 256,
+      "n_layers": 4,
+      "n_heads": 8,
+      "n_kv_heads": 8,
+      "mlp_ratio": 4,
+      "rope": false,
+      "temperature": 0.3
+    }
+  },
+  {
+    "dataset": "yambda-50m",
+    "model": "maskgr",
+    "checkpoint_sha256": "75340bcc5e26c5286b1415d9cdb31906eb3d44cf1b29f11d4132efbbd551c480",
+    "max_history": 50,
+    "parameters": {
+      "learning_rate": 0.001,
+      "global_batch_size": 256,
+      "weight_decay": 0.001,
+      "dropout": 0.1,
+      "sid_positions": 4,
+      "codebook_size": 256,
+      "generation_steps": 5,
+      "beam_size": 50
+    },
+    "architecture": {
+      "num_positions": 5,
+      "embedding_dim": 128,
+      "n_heads": 8,
+      "feedforward_dim": 3072,
+      "n_layers": 8,
+      "max_tokens": 255,
+      "projection": true,
+      "loss_reduction": "weight_mean",
+      "beam_score_dtype": "float32",
+      "unmasking_type": "top-prob",
+      "unmasking_temperature": 0.01
+    }
+  },
+  {
+    "dataset": "yambda-50m",
+    "model": "rpg",
+    "checkpoint_sha256": "356960cbdd6f6dd3ffe75fcaaf966551fedd2ae7552c9a1fcc0ffa215d31d42e",
+    "max_history": 100,
+    "parameters": {
+      "learning_rate": 0.001,
+      "global_batch_size": 1024,
+      "dropout": 0.15,
+      "temperature": 0.03,
+      "sid_positions": 32,
+      "codebook_size": 256,
+      "pca_dim": 128
+    },
+    "architecture": {
+      "n_embd": 448,
+      "n_layer": 2,
+      "n_head": 4,
+      "n_inner": 1024
+    }
+  },
+  {
+    "dataset": "yambda-50m",
+    "model": "setrec",
+    "checkpoint_sha256": "45ff280367ce01f38064863584eb23ba2a7e9ea9ce9ba831592418e0cdbf1919",
+    "max_history": 50,
+    "parameters": {
+      "learning_rate": 0.0003,
+      "global_batch_size": 512,
+      "weight_decay": 0.01,
+      "alpha": 0.3,
+      "semantic_queries": 2,
+      "cf_dim": 128,
+      "beta": 0.5
+    },
+    "architecture": {
+      "base_model": "google-t5/t5-small",
+      "revision": "df1b051c49625cf57a3d0d8d3863ed4d13564fe4",
+      "attention_mode": "release",
+      "n_cf": 1,
+      "projection_layers": [
+        256,
+        128
+      ],
+      "projection_dropout": 0.0,
+      "loss_type": "mse",
+      "n_query": 3
+    }
+  },
+  {
+    "dataset": "yambda-50m",
+    "model": "tiger",
+    "checkpoint_sha256": "8942f2c68ffd6bbd3119fbe8a8f3f0e22b1b78e8d16b0177bca51d9b702daaf9",
+    "max_history": 50,
+    "parameters": {
+      "learning_rate": 0.0003,
+      "global_batch_size": 1024,
+      "weight_decay": 0.01,
+      "dropout": 0.1,
+      "sid_positions": 3,
+      "codebook_size": 256,
+      "tokenizer_learning_rate": 0.001,
+      "commitment_weight": 0.25,
+      "beam_size": 50
+    },
+    "architecture": {
+      "d_model": 128,
+      "d_kv": 64,
+      "d_ff": 1024,
+      "num_layers": 6,
+      "num_decoder_layers": 6,
+      "num_heads": 6,
+      "feed_forward_proj": "relu",
+      "initialize_codebooks": true,
+      "n_positions": 201
+    }
+  },
+  {
+    "dataset": "yelp",
+    "model": "diffgrm",
+    "checkpoint_sha256": "ed694784123b7af963cc7e55c9be0a5a4ec9fc51adc56cf1c95ffc8e171d12d3",
+    "max_history": 50,
+    "parameters": {
+      "learning_rate": 0.003,
+      "global_batch_size": 512,
+      "dropout": 0.1,
+      "label_smoothing": 0.1,
+      "sid_positions": 4,
+      "codebook_size": 256,
+      "sid_offset": 3,
+      "pca_dim": 256,
+      "beam_size": 256
+    },
+    "architecture": {
+      "n_embd": 256,
+      "encoder_n_layer": 1,
+      "decoder_n_layer": 4,
+      "n_head": 4,
+      "n_inner": 1024,
+      "ocn": "legacy",
+      "masking_strategy": "guided",
+      "guided_select": "least",
+      "guided_conf_metric": "msp",
+      "share_decoder_output_embedding": true
+    }
+  },
+  {
+    "dataset": "yelp",
+    "model": "epic",
+    "checkpoint_sha256": "6d36fdea1d1ef1b528e238a1e413c161e15fe2c6a3849300e9c9e6cb3e67acdf",
+    "max_history": 20,
+    "parameters": {
+      "learning_rate": 0.0005,
+      "global_batch_size": 256,
+      "weight_decay": 0.01,
+      "backbone_learning_rate": 0.001,
+      "candidate_budget": 128,
+      "feedback_strength": 0.25,
+      "item_loss_weight": 0.05,
+      "sid_kernel_weight": 0.05,
+      "sid_positions": 4,
+      "codebook_size": 256,
+      "generation_steps": 4,
+      "beam_size": 50
+    },
+    "architecture": {
+      "d_model": 256,
+      "n_layers": 6,
+      "n_heads": 4,
+      "n_kv_heads": 4,
+      "mlp_ratio": 4,
+      "dropout": 0.1,
+      "history_mask_weight": 3.5,
+      "temperature": 0.5,
+      "adapter_hidden_dim": 128,
+      "recent_k": 8,
+      "posterior_temperature": 0.1,
+      "history_temperature": 0.25,
+      "sid_kernel_temperature": 0.1,
+      "feedback_clip": 8.0,
+      "gate_hidden_dim": 32,
+      "candidate_chunk_size": 64
+    }
+  },
+  {
+    "dataset": "yelp",
+    "model": "esasrec",
+    "checkpoint_sha256": "131cbe43536b3c4befa4305b88769fe50a10b469406797bd3145412f39db1c87",
+    "max_history": 50,
+    "parameters": {
+      "learning_rate": 0.001,
+      "global_batch_size": 128,
+      "weight_decay": 0.0,
+      "dim": 128,
+      "layers": 1,
+      "heads": 1,
+      "dropout": 0.2,
+      "negatives": 512
+    },
+    "architecture": {
+      "ff_multiplier": 4,
+      "betas": [
+        0.9,
+        0.98
+      ]
+    }
+  },
+  {
+    "dataset": "yelp",
+    "model": "llada_rec",
+    "checkpoint_sha256": "18ccc5a910468d3c38cd855efef2a22f78261e39c6d1d7ac459de870ee8d3406",
+    "max_history": 20,
+    "parameters": {
+      "learning_rate": 0.001,
+      "global_batch_size": 512,
+      "weight_decay": 0.005,
+      "dropout": 0.1,
+      "history_mask_weight": 3.5,
+      "sid_positions": 4,
+      "codebook_size": 256,
+      "generation_steps": 4,
+      "beam_size": 50
+    },
+    "architecture": {
+      "d_model": 256,
+      "n_layers": 4,
+      "n_heads": 8,
+      "n_kv_heads": 8,
+      "mlp_ratio": 4,
+      "rope": false,
+      "temperature": 0.3
+    }
+  },
+  {
+    "dataset": "yelp",
+    "model": "maskgr",
+    "checkpoint_sha256": "7fbd471450ec1f4a16bce2efb45eedd5297932e9aa54e9561f2161bece33071e",
+    "max_history": 20,
+    "parameters": {
+      "learning_rate": 0.0005,
+      "global_batch_size": 128,
+      "weight_decay": 0.001,
+      "dropout": 0.2,
+      "sid_positions": 4,
+      "codebook_size": 256,
+      "generation_steps": 5,
+      "beam_size": 50
+    },
+    "architecture": {
+      "num_positions": 5,
+      "embedding_dim": 128,
+      "n_heads": 8,
+      "feedforward_dim": 3072,
+      "n_layers": 8,
+      "max_tokens": 105,
+      "projection": true,
+      "loss_reduction": "weight_mean",
+      "beam_score_dtype": "float32",
+      "unmasking_type": "top-prob",
+      "unmasking_temperature": 0.01
+    }
+  },
+  {
+    "dataset": "yelp",
+    "model": "rpg",
+    "checkpoint_sha256": "428929d0ba39591bf9e930f4e247210d9ebe4a7349bbd358075238f26a0e9c30",
+    "max_history": 50,
+    "parameters": {
+      "learning_rate": 0.001,
+      "global_batch_size": 256,
+      "dropout": 0.5,
+      "temperature": 0.03,
+      "sid_positions": 64,
+      "codebook_size": 256,
+      "pca_dim": 128
+    },
+    "architecture": {
+      "n_embd": 448,
+      "n_layer": 2,
+      "n_head": 4,
+      "n_inner": 1024
+    }
+  },
+  {
+    "dataset": "yelp",
+    "model": "setrec",
+    "checkpoint_sha256": "dd8be70d2101d1692eb9db142dcaeede354dad7a325f54c1df166f294494e31b",
+    "max_history": 50,
+    "parameters": {
+      "learning_rate": 0.0005,
+      "global_batch_size": 256,
+      "weight_decay": 0.0,
+      "alpha": 0.7,
+      "semantic_queries": 4,
+      "cf_dim": 128,
+      "beta": 0.5
+    },
+    "architecture": {
+      "base_model": "google-t5/t5-small",
+      "revision": "df1b051c49625cf57a3d0d8d3863ed4d13564fe4",
+      "attention_mode": "release",
+      "n_cf": 1,
+      "projection_layers": [
+        512,
+        256,
+        128
+      ],
+      "projection_dropout": 0.0,
+      "loss_type": "mse",
+      "n_query": 5
+    }
+  },
+  {
+    "dataset": "yelp",
+    "model": "tiger",
+    "checkpoint_sha256": "659f396059fdfd1f65670fe7193dcd8cdec94fcaa68e5ae69cc3af9e45e6f06d",
+    "max_history": 50,
+    "parameters": {
+      "learning_rate": 0.0003,
+      "global_batch_size": 256,
+      "weight_decay": 0.035,
+      "dropout": 0.2,
+      "sid_positions": 3,
+      "codebook_size": 256,
+      "tokenizer_learning_rate": 0.001,
+      "commitment_weight": 0.25,
+      "beam_size": 50
+    },
+    "architecture": {
+      "d_model": 128,
+      "d_kv": 64,
+      "d_ff": 1024,
+      "num_layers": 6,
+      "num_decoder_layers": 6,
+      "num_heads": 6,
+      "feed_forward_proj": "relu",
+      "initialize_codebooks": true,
+      "n_positions": 201
+    }
+  }
+]

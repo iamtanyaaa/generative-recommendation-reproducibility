@@ -1,0 +1,26 @@
+name = "amazon-2014-beauty"
+protocol = "global_event_70_15_15"
+timestamp_unit = "s"
+user_field = "reviewerID"
+item_field = "asin"
+time_field = "unixReviewTime"
+deduplication = "keep"
+k_core = 0
+cold_users = "drop"
+cold_items = "keep"
+expected_input_events = 198502
+reference = ["https://mcauleylab.ucsd.edu/public_datasets/data/amazon/datasets.html"]
+
+[[sources]]
+path = "reviews_Beauty_5.json.gz"
+sha256 = "e5925ec99023f1dc9c7d3dff7ef34cfeacd40d1b981b5525e1e4ba9c8abc18fe"
+format = "jsonl"
+url = "https://snap.stanford.edu/data/amazon/productGraph/categoryFiles/reviews_Beauty_5.json.gz"
+
+[[sources]]
+path = "meta_Beauty.json.gz"
+sha256 = "c7977dc0e0ead14ac7df8c1c6de74da00e4bebfad87a0f0c5763d4c5bc9b53a0"
+format = "python_literal"
+role = "metadata"
+id_field = "asin"
+url = "https://snap.stanford.edu/data/amazon/productGraph/categoryFiles/meta_Beauty.json.gz"

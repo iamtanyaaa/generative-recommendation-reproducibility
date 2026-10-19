@@ -1,0 +1,69 @@
+version: 1
+dataset: yambda-50m
+model: maskgr
+status: heuristic_unmeasured
+source_config: configs/experiments/reproduction/maskgr_author_beauty_4gpu.yaml
+max_history: 50
+parameters:
+  learning_rate: 0.001
+  global_batch_size: 512
+  weight_decay: 0.001
+  dropout: 0.1
+  sid_positions: 4
+  codebook_size: 256
+  generation_steps: 5
+  beam_size: 50
+architecture:
+  num_positions: 5
+  embedding_dim: 128
+  n_heads: 8
+  feedforward_dim: 3072
+  n_layers: 8
+  max_tokens: 255
+  projection: true
+  loss_reduction: weight_mean
+  beam_score_dtype: float32
+  unmasking_type: top-prob
+  unmasking_temperature: 0.01
+runtime:
+  micro_batch_cap: 32
+budget:
+  effective_passes: 20
+  max_updates: 150000
+rationale: 'Long audio histories fill disjoint all-token windows: history 50 and five SID positions give
+  at most 255 tokens per window. Batch 2048 packs up to 522240 token positions before masking and yields
+  few optimizer steps; use batch 512, retaining LR 0.001 and dropout 0.1. Keep 20-pass/150000-update caps,
+  native corruption, weight-mean loss and decoder geometry.'
+features:
+  source: shared_author_audio_vectors
+  input_dim: 128
+  fit_scope: train_items_only
+  missing_content: fit_catalog_mean
+  status: validate_at_training_start
+  column: normalized_embed
+  dtype: float32
+tokenizer:
+  algorithm: grid
+  fit_scope: train_items_only
+  input_dim: 128
+  collision_policy: expanded_collision_suffix
+  collision_suffix_size: 16384
+  semantic_codebooks: 4
+  normalize_residuals: true
+  learning_rate: 0.5
+  batch_size: 2048
+  max_epochs: 100
+  max_updates: 4000
+  codebook_size: 256
+  semantic_positions: 4
+  selection: fixed_training_budget
+  init_buffer_size: 2048
+  precision: float32
+batch_layout:
+  history_unit: interactions
+  history_tokens_per_item: 5
+  target_tokens: 5
+  encoder_extra_tokens: 0
+  supervision: dense_positions
+  native_binding: all_token_windows
+recipe: temporal_dataset_review_v3

@@ -1,0 +1,63 @@
+[tool.poetry]
+name = "nonhierarchical-sid-decoding"
+version = "0.1.0"
+description = "Repository for systematic evaluation of decoding strategies for non-hierarchical semantic IDs, including one-shot parallel, partially parallel, and iterative generation methods."
+authors = ["Research contributors"]
+readme = "README.md"
+packages = [
+    { include = "sidrec", from = "src" },
+    { include = "benchmark" },
+    { include = "reproduced" },
+]
+include = [
+    { path = "configs", format = ["sdist", "wheel"] },
+    { path = "pyproject.toml", format = ["sdist", "wheel"] },
+    { path = "poetry.lock", format = ["sdist", "wheel"] },
+    { path = "LICENSES.md", format = ["sdist", "wheel"] },
+    { path = "requirements/analysis.txt", format = ["sdist", "wheel"] },
+]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.12"
+transformers = "5.17.0"
+accelerate = "1.15.0"
+datasets = "5.0.1"
+pyarrow = "25.0.1"
+polars = "1.44.2"
+numpy = "2.4.6"
+scipy = "1.17.1"
+pandas = "3.0.5"
+scikit-learn = "1.9.1"
+faiss-cpu = "1.15.0"
+hydra-core = "1.3.6"
+pyyaml = "6.0.3"
+tqdm = "4.70.1"
+safetensors = "0.8.0"
+sentencepiece = "0.2.2"
+tensorboard = "2.21.0"
+torch = "2.14.0"
+clearml = { version = "2.1.12", optional = true }
+sentence-transformers = "5.7.0"
+huggingface-hub = "1.31.0"
+requests = "2.34.2"
+
+[tool.poetry.extras]
+tracking = ["clearml"]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^9.1.1"
+
+[tool.poetry.group.lint.dependencies]
+ruff = "0.16.7"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+include = ["*.py", "*.pyi", "pyproject.toml"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

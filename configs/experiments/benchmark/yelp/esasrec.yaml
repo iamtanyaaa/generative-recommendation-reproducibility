@@ -1,0 +1,41 @@
+version: 1
+dataset: yelp
+model: esasrec
+status: heuristic_unmeasured
+source_config: configs/experiments/reproduction/esasrec_author_beauty_d64.yaml
+max_history: 50
+parameters:
+  learning_rate: 0.001
+  global_batch_size: 128
+  weight_decay: 0.0
+  dim: 128
+  layers: 1
+  heads: 1
+  dropout: 0.2
+  negatives: 512
+architecture:
+  ff_multiplier: 4
+  betas:
+  - 0.9
+  - 0.98
+runtime:
+  micro_batch_cap: 8
+  validations_per_pass: 2
+  min_passes_before_stopping: 3.0
+  patience_validations: 12
+budget:
+  effective_passes: 200
+  max_updates: 60000
+rationale: Use 128-D one-layer ID embeddings for 100306 train businesses, history 50, dropout 0.2 and
+  512 sampled negatives. Retain native position-wise loss; resolve physical transition-window counts before
+  budgeting.
+features:
+  source: item_ids_only
+batch_layout:
+  history_unit: interactions
+  history_tokens_per_item: 1
+  target_tokens: 0
+  encoder_extra_tokens: 0
+  supervision: dense_positions
+  native_binding: dense_transition_windows
+recipe: yelp_temporal_fixed_v1

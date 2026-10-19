@@ -1,0 +1,226 @@
+[
+  {
+    "dataset": "amazon-2014-beauty",
+    "model": "esasrec",
+    "test_ndcg10": 0.024183568152953083,
+    "test_recall10": 0.03758341920024155,
+    "checkpoint_sha256": "407b147eb858eb333cd5eb6d9074a64e16cf28363c5eb919eafd6b974431d6c8"
+  },
+  {
+    "dataset": "amazon-2014-beauty",
+    "model": "tiger",
+    "test_ndcg10": 0.020014489855494935,
+    "test_recall10": 0.032214920256357325,
+    "checkpoint_sha256": "124bf7cd62c58689e0d9209b14e88299ea61e8d8ff59837a6bd7e5b5f70d4952"
+  },
+  {
+    "dataset": "amazon-2014-beauty",
+    "model": "rpg",
+    "test_ndcg10": 0.02254747734586193,
+    "test_recall10": 0.032991146410847126,
+    "checkpoint_sha256": "37b03aa62cd69f56f7b838614b65e24ed72b281c78244cbdd72e34c171cf1111"
+  },
+  {
+    "dataset": "amazon-2014-beauty",
+    "model": "setrec",
+    "test_ndcg10": 0.022704079902122244,
+    "test_recall10": 0.03611492016053491,
+    "checkpoint_sha256": "d56ca7289ff3bfd9ed0d4c9450c6ab123268f1461b6ba8990b297c1b2a853db4"
+  },
+  {
+    "dataset": "amazon-2014-beauty",
+    "model": "diffgrm",
+    "test_ndcg10": 0.018101057439924063,
+    "test_recall10": 0.0274888433721127,
+    "checkpoint_sha256": "889a0291c460c3ecc93e7d3fe8bf90b5d7bf6ef966a9a316c6ada647b648e862"
+  },
+  {
+    "dataset": "amazon-2014-beauty",
+    "model": "llada_rec",
+    "test_ndcg10": 0.020881726822896993,
+    "test_recall10": 0.030904213336607873,
+    "checkpoint_sha256": "7770e92d950716b1312149b279a8929aa4d117462f9f3260a56d09c5c434d1e6"
+  },
+  {
+    "dataset": "amazon-2014-beauty",
+    "model": "epic",
+    "test_ndcg10": 0.024435735991143376,
+    "test_recall10": 0.0350702806266877,
+    "checkpoint_sha256": "47e1eeeda0b53ece3813d2cee516698c6746b931a8ae52786df7a055eeb4c911"
+  },
+  {
+    "dataset": "amazon-2014-beauty",
+    "model": "maskgr",
+    "test_ndcg10": 0.012571842199601412,
+    "test_recall10": 0.019175912716379084,
+    "checkpoint_sha256": "3071f75f1bb8faab84dfb8471b9e0d7ad4453f6e1df8a85ee9d9a18968a3bbb8"
+  },
+  {
+    "dataset": "amazon-2023-video-games",
+    "model": "esasrec",
+    "test_ndcg10": 0.023576248368174204,
+    "test_recall10": 0.03941352457186367,
+    "checkpoint_sha256": "8a4beb6e134782ee38a76094df1a0fc5dd004c4731c93364a9fdfd2480f6916d"
+  },
+  {
+    "dataset": "amazon-2023-video-games",
+    "model": "tiger",
+    "test_ndcg10": 0.011768797534064247,
+    "test_recall10": 0.020654020496746913,
+    "checkpoint_sha256": "a265835cfd806ab7509af4faaa331e0cb9c089b872c03d29600a43b78df7b573"
+  },
+  {
+    "dataset": "amazon-2023-video-games",
+    "model": "rpg",
+    "test_ndcg10": 0.01714071642264081,
+    "test_recall10": 0.027345428018886897,
+    "checkpoint_sha256": "694e20dc9e436d33157c143dc86e96ef284080e7e2288b61edc35abd04f037de"
+  },
+  {
+    "dataset": "amazon-2023-video-games",
+    "model": "setrec",
+    "test_ndcg10": 0.01987933052720854,
+    "test_recall10": 0.03411956063622223,
+    "checkpoint_sha256": "075fa1bf28cd55b8de678f68e8ab4bf725e061fed56c41f11da7b490970acf4e"
+  },
+  {
+    "dataset": "amazon-2023-video-games",
+    "model": "diffgrm",
+    "test_ndcg10": 0.01758273378745105,
+    "test_recall10": 0.028799139323673235,
+    "checkpoint_sha256": "7b38eb091e0cdf3ff3434bb01d4481c03da879359c156602582b73817dae1ac6"
+  },
+  {
+    "dataset": "amazon-2023-video-games",
+    "model": "llada_rec",
+    "test_ndcg10": 0.016764144147538858,
+    "test_recall10": 0.0290927784016134,
+    "checkpoint_sha256": "9745099c6e224166bed46e050d8509414e98f3821bfc879530ece5e2e57826ed"
+  },
+  {
+    "dataset": "amazon-2023-video-games",
+    "model": "epic",
+    "test_ndcg10": 0.01823415121506315,
+    "test_recall10": 0.029939055242968984,
+    "checkpoint_sha256": "7b50af98aa4df781aba43d054075e9776f464f7c92cb66b390c39163d40ecac4"
+  },
+  {
+    "dataset": "amazon-2023-video-games",
+    "model": "maskgr",
+    "test_ndcg10": 0.010969987057261018,
+    "test_recall10": 0.01905913724908589,
+    "checkpoint_sha256": "16dc448e6f359f109ac863feb45d5a6e5f82c1ac831313905f30728f95cd18f6"
+  },
+  {
+    "dataset": "yelp",
+    "model": "esasrec",
+    "test_ndcg10": 0.023194774259088353,
+    "test_recall10": 0.0310689885621269,
+    "checkpoint_sha256": "131cbe43536b3c4befa4305b88769fe50a10b469406797bd3145412f39db1c87"
+  },
+  {
+    "dataset": "yelp",
+    "model": "tiger",
+    "test_ndcg10": 0.012079530299137447,
+    "test_recall10": 0.015486862701847704,
+    "checkpoint_sha256": "659f396059fdfd1f65670fe7193dcd8cdec94fcaa68e5ae69cc3af9e45e6f06d"
+  },
+  {
+    "dataset": "yelp",
+    "model": "rpg",
+    "test_ndcg10": 0.01950592581675182,
+    "test_recall10": 0.025933246162329837,
+    "checkpoint_sha256": "428929d0ba39591bf9e930f4e247210d9ebe4a7349bbd358075238f26a0e9c30"
+  },
+  {
+    "dataset": "yelp",
+    "model": "setrec",
+    "test_ndcg10": 0.023078491514125228,
+    "test_recall10": 0.030813909419956834,
+    "checkpoint_sha256": "dd8be70d2101d1692eb9db142dcaeede354dad7a325f54c1df166f294494e31b"
+  },
+  {
+    "dataset": "yelp",
+    "model": "diffgrm",
+    "test_ndcg10": 0.016883661553317424,
+    "test_recall10": 0.02167500329814133,
+    "checkpoint_sha256": "ed694784123b7af963cc7e55c9be0a5a4ec9fc51adc56cf1c95ffc8e171d12d3"
+  },
+  {
+    "dataset": "yelp",
+    "model": "llada_rec",
+    "test_ndcg10": 0.014628014200346911,
+    "test_recall10": 0.019044112218815006,
+    "checkpoint_sha256": "18ccc5a910468d3c38cd855efef2a22f78261e39c6d1d7ac459de870ee8d3406"
+  },
+  {
+    "dataset": "yelp",
+    "model": "epic",
+    "test_ndcg10": 0.015359268667143239,
+    "test_recall10": 0.019898573685522062,
+    "checkpoint_sha256": "6d36fdea1d1ef1b528e238a1e413c161e15fe2c6a3849300e9c9e6cb3e67acdf"
+  },
+  {
+    "dataset": "yelp",
+    "model": "maskgr",
+    "test_ndcg10": 0.010422880834624306,
+    "test_recall10": 0.013270350970459836,
+    "checkpoint_sha256": "7fbd471450ec1f4a16bce2efb45eedd5297932e9aa54e9561f2161bece33071e"
+  },
+  {
+    "dataset": "yambda-50m",
+    "model": "esasrec",
+    "test_ndcg10": 0.14188226439087706,
+    "test_recall10": 0.08494643498944489,
+    "checkpoint_sha256": "0e43ba539fcd1842e4387bf4719189febaa663444eea330d59ef10fe67840db3"
+  },
+  {
+    "dataset": "yambda-50m",
+    "model": "tiger",
+    "test_ndcg10": 0.1508636990584656,
+    "test_recall10": 0.09613709815929329,
+    "checkpoint_sha256": "8942f2c68ffd6bbd3119fbe8a8f3f0e22b1b78e8d16b0177bca51d9b702daaf9"
+  },
+  {
+    "dataset": "yambda-50m",
+    "model": "rpg",
+    "test_ndcg10": 0.050916926359601294,
+    "test_recall10": 0.029873443462447854,
+    "checkpoint_sha256": "356960cbdd6f6dd3ffe75fcaaf966551fedd2ae7552c9a1fcc0ffa215d31d42e"
+  },
+  {
+    "dataset": "yambda-50m",
+    "model": "setrec",
+    "test_ndcg10": 0.12481199749102688,
+    "test_recall10": 0.07295339746524679,
+    "checkpoint_sha256": "45ff280367ce01f38064863584eb23ba2a7e9ea9ce9ba831592418e0cdbf1919"
+  },
+  {
+    "dataset": "yambda-50m",
+    "model": "diffgrm",
+    "test_ndcg10": 0.08559264871832112,
+    "test_recall10": 0.043546932185135674,
+    "checkpoint_sha256": "7342d0492a1a4016d6c391ba752361d559f585a1f6c26f9e88f0aeedb9e730fb"
+  },
+  {
+    "dataset": "yambda-50m",
+    "model": "llada_rec",
+    "test_ndcg10": 0.11941974079034597,
+    "test_recall10": 0.07725389265227962,
+    "checkpoint_sha256": "996497fca136758c12b2dc0d22862d6bd6ac9631b9c930fd9eb19fe0ded45227"
+  },
+  {
+    "dataset": "yambda-50m",
+    "model": "epic",
+    "test_ndcg10": 0.1276469250501198,
+    "test_recall10": 0.08407763192535775,
+    "checkpoint_sha256": "c87e896ffac8193b297a9abb39a2316495063aa8fb2de5bee96277cc240e9c69"
+  },
+  {
+    "dataset": "yambda-50m",
+    "model": "maskgr",
+    "test_ndcg10": 0.07648791663858848,
+    "test_recall10": 0.04313960593535242,
+    "checkpoint_sha256": "75340bcc5e26c5286b1415d9cdb31906eb3d44cf1b29f11d4132efbbd551c480"
+  }
+]

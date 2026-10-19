@@ -1,0 +1,24 @@
+name = "yelp"
+protocol = "global_event_70_15_15"
+timestamp_unit = "s"
+user_field = "user_id"
+item_field = "business_id"
+time_field = "date"
+deduplication = "latest"
+k_core = 5
+core_degree = "unique_neighbors"
+cold_users = "drop"
+cold_items = "keep"
+reference = ["https://business.yelp.com/data/resources/open-dataset/", "https://arxiv.org/abs/2609.24430"]
+
+[[sources]]
+path = "yelp_academic_dataset_review.json"
+sha256 = "a4edc050d14eec25373a75e7ee211d42f49f14f47230837d8c7849eb9c5f2f96"
+format = "jsonl"
+
+[[sources]]
+path = "yelp_academic_dataset_business.json"
+format = "jsonl"
+role = "metadata"
+id_field = "business_id"
+sha256 = "392280627d83ecdcbff8006bba5db289f8436ef147d5a103b1ace5b54186727f"

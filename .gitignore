@@ -1,0 +1,46 @@
+# Local tools and Python environments
+.idea/
+.vscode/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+dist/
+build/
+.DS_Store
+# Local credentials and launch overrides
+.env
+.env.*
+!.env.example
+!.env.template
+*.overrides.yml
+*.overrides.yaml
+clearml.conf
+# Generated outputs: keep them outside the checkout; these rules guard accidental writes.
+/data/
+/artifacts/
+/runs/
+/checkpoints/
+/outputs/
+/logs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Machine-specific deployment specifications are not part of the public repository.
+/.local/
+/presets/
+
+# Assistant/browser scratch files are not publication sources.
+/.playwright-mcp/
+/AGENTS.md

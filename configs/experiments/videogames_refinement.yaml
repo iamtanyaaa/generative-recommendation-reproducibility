@@ -1,0 +1,98 @@
+version: 1
+dataset: amazon-2023-video-games
+selection:
+  metric: validation_warm_ndcg@10
+  seed: 2024
+  direction: maximize
+  final_refits_per_model: 1
+  test_access: winning_refit_only
+  reuse_control: Only after matching source, data, stage budgets and resolved native
+    configuration; otherwise retrain control.
+  historical_test_exposure: true
+  priority_note: Supplementary validation-only hypotheses based on Video Games candidates;
+    not transferred Beauty optima.
+  candidate_policy: Only explicitly justified new candidates; compare historical controls
+    only after compatibility verification.
+execution:
+  world_size: 1
+  precision: float32
+  automatic_refit: false
+  pruning: false
+  failure_policy: Do not assign a low score to infrastructure failures; require verified
+    artifacts before continuing.
+  schedule: Preserve control warmup and scheduler unless an explicit candidate tests
+    the horizon or schedule.
+recipe: videogames_refinement_v1
+models:
+  rpg:
+    base_profile: configs/experiments/benchmark/amazon-2023-video-games/rpg.yaml
+    base_sha256: b22de941a7cb977ba5c2be6cfc21afc291ed6ab5a75af8e6154b484fc8ee05b9
+    control:
+      candidate: 2
+      validation_ndcg10: 0.017287368058045264
+    fixed_overrides:
+      parameters.global_batch_size: 256
+      parameters.sid_positions: 64
+      runtime.validation_every_updates: 9223372036854775807
+      budget.max_updates: 9223372036854775807
+      tokenizer.semantic_positions: 64
+      tokenizer.subvector_dim: 2
+      runtime.warmup_ratio: 0.1
+      runtime.warmup_passes: 6.0
+      parameters.dropout: 0.3
+      runtime.lr_schedule: cosine
+      parameters.learning_rate: 0.001
+    rationale: Prior LR0.001 beat0.003 at both SID lengths; retain winning SID64/PCA128/history50/batch256.
+      A cosine LR0.001 control plus one lower-LR0.0005 probe separates the LR effect
+      under the adopted scheduler. Old linear result is not an identical control.
+      No repeated SID/history/no-PCA sweep.
+    source: https://arxiv.org/html/2506.05781#S3.SS5
+    candidates:
+    - parameters.learning_rate: 0.001
+    - parameters.learning_rate: 0.0005
+  llada_rec:
+    base_profile: configs/experiments/benchmark/amazon-2023-video-games/llada_rec.yaml
+    base_sha256: 61ef288f6aaffdedb6208da87962ebe78fec4bac96efc0f3fe0cdc8180a34100
+    control:
+      candidate: 4
+      validation_ndcg10: 0.016900317707593645
+    fixed_overrides:
+      parameters.history_mask_weight: 5.0
+      architecture.n_layers: 6
+      architecture.temperature: 1.0
+      runtime.validation_every_updates: 9223372036854775807
+      budget.max_updates: 9223372036854775807
+      runtime.lr_schedule: linear
+      runtime.warmup_ratio: 0.1
+      runtime.warmup_passes: 6.0
+      parameters.learning_rate: 0.001
+    rationale: Winning six-layer/history-weight5/history20 candidate peaked at60/60.
+      Test one fresh100-pass schedule, preserving six absolute warmup passes and LR0.001.
+      Compare against compatible saved60-pass control; no unsupported extra LR axis.
+    source: https://arxiv.org/html/2511.06254v1#S5.SS4.SSS4
+    candidates:
+    - budget.effective_passes: 100
+  epic:
+    base_profile: configs/experiments/benchmark/amazon-2023-video-games/epic.yaml
+    base_sha256: acb69b628f8c7e67258312fbbc9670d3dac6ab56e826d328e0d8b5e1c70d8ead
+    control:
+      candidate: 2
+      validation_ndcg10: 0.01756234546540212
+    fixed_overrides:
+      runtime.validation_every_updates: 9223372036854775807
+      budget.max_updates: 9223372036854775807
+      stages.backbone.max_updates: 9223372036854775807
+      stages.backbone.learning_rate: 0.001
+      stages.adapter.max_updates: 9223372036854775807
+      stages.adapter.learning_rate: 0.0005
+      stages.adapter.weight_decay: 0.01
+      runtime.lr_schedule: linear
+      runtime.warmup_ratio: 0.05
+      parameters.learning_rate: 0.0005
+    rationale: K8 improved overK2 at both prior learning rates; history50 lost to20.
+      Probe only M256 at winning LR0.0005/K8/history20, holding the backbone identical.
+      Exact backbone cache/artifact compatibility is a launch prerequisite; otherwise
+      this is not the intended adapter-only contrast.
+    source: https://arxiv.org/html/2609.03522v1#S5.SS3
+    candidates:
+    - parameters.candidate_budget: 256

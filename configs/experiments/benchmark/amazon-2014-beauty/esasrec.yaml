@@ -1,0 +1,40 @@
+# Fixed temporal profile: select duration on validation, then refit once.
+version: 1
+dataset: amazon-2014-beauty
+model: esasrec
+status: heuristic_unmeasured
+source_config: configs/experiments/reproduction/esasrec_author_beauty_d64.yaml
+max_history: 50
+parameters:
+  learning_rate: 0.001
+  global_batch_size: 128
+  weight_decay: 0.0
+  dim: 64
+  layers: 1
+  heads: 1
+  dropout: 0.2
+  negatives: 256
+architecture:
+  ff_multiplier: 4
+  betas:
+  - 0.9
+  - 0.98
+runtime:
+  micro_batch_cap: 8
+  validations_per_pass: 1
+  min_passes_before_stopping: 10.0
+  patience_validations: 20
+budget:
+  effective_passes: 200
+  max_updates: 40000
+rationale: Measured Beauty d64 one-layer LiGR architecture and optimizer starting point; dense temporal
+  windows replace native leave-one-out sampling.
+features:
+  source: item_ids_only
+batch_layout:
+  history_unit: interactions
+  history_tokens_per_item: 1
+  target_tokens: 0
+  encoder_extra_tokens: 0
+  supervision: dense_positions
+  native_binding: dense_transition_windows

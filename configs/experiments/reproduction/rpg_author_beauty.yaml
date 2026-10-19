@@ -1,0 +1,18 @@
+# Same training and prepared SIDs as rpg_beauty.yaml; only retrieval changes.
+# Author README after ceed035: beam=20, edges=200, rounds=3.
+# This is a separate released-code recipe, not paper Table 6.
+reproduction_profile: rpg_sentence_t5_beauty
+run_id: rpg_sentence_t5_beauty_author_search_seed2024
+category: Beauty
+rand_seed: 2024
+lr: 0.01
+temperature: 0.03
+n_codebook: 32
+num_beams: 20
+n_edges: 200
+propagation_steps: 3
+sent_emb_model: sentence-transformers/sentence-t5-base
+sent_emb_dim: 768
+sent_emb_pca: 128
+clearml_project: Non-hierarchical SID decoding
+faiss_omp_num_threads: 8

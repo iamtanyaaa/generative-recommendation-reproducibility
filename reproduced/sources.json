@@ -1,0 +1,776 @@
+{
+  "diffgrm": {
+    "commit": "238911435b6ca4f576d0b4d943359b98c865c172",
+    "repository": "https://github.com/liuzhao09/DiffGRM",
+    "files": {
+      "data.py": {
+        "source_path": "genrec/datasets/AmazonReviews2014/dataset.py",
+        "source_sha256": "a57c27f3f12a98005406ec04b76cea00815bfe2c30f9cb2770c2abe30e56a9b7",
+        "additional_sources": [
+          {
+            "source_path": "genrec/dataset.py",
+            "source_sha256": "89e5b7298c7dd32203a00d2be0ac5496afd681af31a334900a8ced5b865f4f48"
+          },
+          {
+            "source_path": "genrec/models/DIFF_GRM/collate.py",
+            "source_sha256": "fa2c8dd0de055a8f7f071b44363928f719d452e4939b10824f8b03ef54d88d09"
+          }
+        ]
+      },
+      "decoding.py": {
+        "source_path": "genrec/models/DIFF_GRM/beam.py",
+        "source_sha256": "ff0699d1dacd6a9c6f8b859d49ee6ba817119b10f8617d6f82bdd062e3cdf0b6",
+        "additional_sources": [
+          {
+            "source_path": "genrec/models/DIFF_GRM/comb_topk.py",
+            "source_sha256": "207b5575afa5a884eebb98366908e05d2c2c5bcb62e08601e9e6342ab4a3bf3a"
+          },
+          {
+            "source_path": "genrec/models/DIFF_GRM/ablate_decode.py",
+            "source_sha256": "ade897a8d4fbe379c4e25c39322f6f391f0f9beb84722bcc059a615468e2fd05"
+          }
+        ]
+      },
+      "evaluator.py": {
+        "source_path": "genrec/models/DIFF_GRM/evaluator.py",
+        "source_sha256": "d6629caa741f4bb7ec473c4a90f88c81f8fd76e37c1434e2320e2be1a51ddb5c"
+      },
+      "model.py": {
+        "source_path": "genrec/models/DIFF_GRM/model.py",
+        "source_sha256": "bf8de24f164fe2d7a765b5d4d443d5f10872cba40cc420c58875d3f6bb93c5a1",
+        "additional_sources": [
+          {
+            "source_path": "genrec/model.py",
+            "source_sha256": "8f715ab3f21935500ed063767191f378389b95e9cde0aa90bad1dbeea171a278"
+          }
+        ]
+      },
+      "run.py": {
+        "source_path": "main.py",
+        "source_sha256": "02cf49c69e1b35e4a8442ccafcaeb78eb8924243d3667e35cafabc78ac477507",
+        "prior_changes": "Default to the retained model instead of an absent RPG implementation.",
+        "additional_sources": [
+          {
+            "source_path": "genrec/pipeline.py",
+            "source_sha256": "bfb5917a1151b3c4fde8411d8282777b40a1947ea954da4b9492f5543fed9868"
+          }
+        ]
+      },
+      "tokenizer.py": {
+        "source_path": "genrec/models/DIFF_GRM/tokenizer.py",
+        "source_sha256": "15c18ff56461662c20a7ec9571517a409d01a1e2a82e799ea1674415e0cf1a32",
+        "additional_sources": [
+          {
+            "source_path": "genrec/tokenizer.py",
+            "source_sha256": "ae59cf3b98a4d9a68929f2165cb9a9097c52c626186fd73c14bd94b735e2e060"
+          }
+        ]
+      },
+      "trainer.py": {
+        "source_path": "genrec/models/DIFF_GRM/trainer.py",
+        "source_sha256": "58a0e3feb0f7ade9882049926c2749b4ff754256b3fd3e469baf1d30bb9556be"
+      },
+      "utils.py": {
+        "source_path": "genrec/utils.py",
+        "source_sha256": "fefda1aaafda0f304e09f33db269a10f030f714ca2af3b2ea1b2471cbcb93802",
+        "prior_changes": "Select the DIFF_GRM trainer directly; remove unused generic fallback, pipeline factory and token-count helper."
+      },
+      "defaults.yaml": {
+        "source_path": "genrec/default.yaml",
+        "source_sha256": "46f17ab68f2d771ae7143b13897463c75a958ceaa7f5bdfd0da01e7ea5e3af44",
+        "additional_sources": [
+          {
+            "source_path": "genrec/datasets/AmazonReviews2014/config.yaml",
+            "source_sha256": "7f9cbcc540f92239c1ed88fd66984c4f508a57a59beaa381a3a2910a047dc90e"
+          },
+          {
+            "source_path": "genrec/models/DIFF_GRM/config.yaml",
+            "source_sha256": "3541ba5640ca1f179413db392752c3389d281ea5f9326d96499b741f09de7b30"
+          }
+        ]
+      }
+    },
+    "adaptation": "Adapted into a reproduction package; qualified imports and Ruff formatting. Source hashes describe the pinned source, not the editable local files.",
+    "reference_audit": {
+      "date": "2026-10-04",
+      "paper": "https://arxiv.org/html/2510.21805v2",
+      "prepublication_revision": "ad7b971c7e525e9fea6fb8e362a5c49dccb2473c",
+      "code_equal_to_prepublication_revision": true,
+      "paper_results_commit_confirmed": false,
+      "reason": "No genrec/ changes between ad7b971 and the pinned revision; no release or run artifact identifies the Table 3 commit.",
+      "report": "README.md"
+    },
+    "local_layout": {
+      "default.yaml": "defaults.yaml",
+      "dataset.yaml": "defaults.yaml",
+      "model.yaml": "defaults.yaml",
+      "comb_topk.py": "decoding.py",
+      "decoding_ablation.py": "decoding.py",
+      "collate.py": "data.py"
+    },
+    "notice_files": {
+      "LICENSE.md": {
+        "sha256": "82656a050544ab820c9aa7b61433f5181f8e80cacd042377140962a3e3eb5721",
+        "location": "../LICENSES.md",
+        "upstream": {
+          "source_path": "LICENSE.md",
+          "source_sha256": "82656a050544ab820c9aa7b61433f5181f8e80cacd042377140962a3e3eb5721"
+        }
+      },
+      "CITATION.cff": {
+        "sha256": "36feaafd79d15d192654746010ad5c1d6c3ac37b65976080d20aa5bdc49d40c5",
+        "location": "sources.json",
+        "upstream": {
+          "source_path": "CITATION.cff",
+          "source_sha256": "36feaafd79d15d192654746010ad5c1d6c3ac37b65976080d20aa5bdc49d40c5"
+        }
+      },
+      "THIRD_PARTY_NOTICES.md": {
+        "sha256": "6a10fea8ee9b31960dbb8d9ed3e74190eed13cde5c17077c29a1c99eb732d094",
+        "location": "../LICENSES.md",
+        "upstream": {
+          "source_path": "THIRD_PARTY_NOTICES.md",
+          "source_sha256": "6a10fea8ee9b31960dbb8d9ed3e74190eed13cde5c17077c29a1c99eb732d094"
+        }
+      }
+    },
+    "citation_cff": "cff-version: 1.2.0\nmessage: \"If you use DiffGRM in your research, please cite our WWW 2026 paper.\"\ntitle: \"DiffGRM: Diffusion-based Generative Recommendation Model\"\ntype: software\nauthors:\n  - family-names: Liu\n    given-names: Zhao\n    orcid: \"https://orcid.org/0009-0004-7313-3864\"\n    affiliation: Kuaishou Technology\n  - family-names: Zhu\n    given-names: Yichen\n    orcid: \"https://orcid.org/0009-0005-1473-3525\"\n    affiliation: Kuaishou Technology\n  - family-names: Yang\n    given-names: Yiqing\n    orcid: \"https://orcid.org/0009-0002-4763-7183\"\n    affiliation: Kuaishou Technology\n  - family-names: Lv\n    given-names: Xiao\n    orcid: \"https://orcid.org/0000-0002-3393-4438\"\n    affiliation: Kuaishou Technology\n  - family-names: Tang\n    given-names: Guoping\n    orcid: \"https://orcid.org/0009-0002-4853-2180\"\n    affiliation: Kuaishou Technology\n  - family-names: Huang\n    given-names: Rui\n    orcid: \"https://orcid.org/0009-0006-5874-7037\"\n    affiliation: Kuaishou Technology\n  - family-names: Luo\n    given-names: Qiang\n    orcid: \"https://orcid.org/0009-0000-8432-5168\"\n    affiliation: Kuaishou Technology\n  - family-names: Tang\n    given-names: Ruiming\n    orcid: \"https://orcid.org/0000-0002-9224-2431\"\n    affiliation: Kuaishou Technology\n  - family-names: Zhou\n    given-names: Guorui\n    orcid: \"https://orcid.org/0009-0002-8550-279X\"\n    affiliation: Kuaishou Technology\nrepository-code: \"https://github.com/liuzhao09/DiffGRM\"\nurl: \"https://github.com/liuzhao09/DiffGRM\"\nlicense: CC-BY-NC-4.0\ndate-released: 2026-09-04\npreferred-citation:\n  type: conference-paper\n  title: \"DiffGRM: Diffusion-based Generative Recommendation Model\"\n  authors:\n    - family-names: Liu\n      given-names: Zhao\n    - family-names: Zhu\n      given-names: Yichen\n    - family-names: Yang\n      given-names: Yiqing\n    - family-names: Lv\n      given-names: Xiao\n    - family-names: Tang\n      given-names: Guoping\n    - family-names: Huang\n      given-names: Rui\n    - family-names: Luo\n      given-names: Qiang\n    - family-names: Tang\n      given-names: Ruiming\n    - family-names: Zhou\n      given-names: Guorui\n  collection-title: \"Proceedings of the ACM Web Conference 2026\"\n  year: 2026\n  start: 5853\n  end: 5864\n  doi: \"10.1145/3774904.3792156\"\n",
+    "local_cleanup": "English docstrings and removal of redundant comments; native computations unchanged."
+  },
+  "epic": {
+    "source": "https://anonymous.4open.science/r/EPIC/",
+    "retrieved": "2026-10-07",
+    "immutable_commit": null,
+    "source_files": {
+      ".gitignore": "8545f874de3e6616a5f3def6f8d5e8fdcb91d1b21cae8833c36daec9b1d03396",
+      "LLaDA/__init__.py": "ee68da134cc94c96f7905d9af107230c6cf9f338b45ba641fa9a0ba5279a5f31",
+      "LLaDA/configuration_llada.py": "c9805366fe19d96c022a72734a44cec38d5efc6647cdc41679e35aa47e8c2bbe",
+      "LLaDA/modeling_llada.py": "01e6e2180f8e1ab754bdb20dd88319cd69f560cf1ab31c5fcd4ab93380371116",
+      "README.md": "18c1f3a92b7c4a3dbe5594bde951e94a5edd78f97f9274557f06ded213e027db",
+      "configs/epic/beauty.yaml": "ac365c1caef136ac75cf45ed27af0d017ae772964b0fdee52bf3d3935cbe10df",
+      "configs/epic/musical.yaml": "15d752a2f4b6d53ed73a83be729775d673d6a3ddb115a72478e38dc4f764476a",
+      "configs/epic/sports.yaml": "87512b92fafd042cccdeac060ceb185ce3c95c174b5c33ad83462e3aec5a972f",
+      "configs/epic/toys.yaml": "f38d36411b1430aa1d3c98ada0e579857230039d4e52e50c9f16ec26867a0b4e",
+      "configs/lladarec/beauty.yaml": "58a8aaa4e8772fbd89426ee0d2134cb4c5cf2298fbd72279fec73efede6b3456",
+      "configs/lladarec/musical.yaml": "bcbfa5a5f3f11342766d6a86c68489956e6ddc7a48e4d7139e6c13cbad09a49d",
+      "configs/lladarec/sports.yaml": "434db7e306fcc1c2b7a292a52418696d7b4091900448ba60ebe6b17acedde30f",
+      "configs/lladarec/toys.yaml": "34b316e321fa7b8c94b57f2b34d28d8ba8c8e5c48bfa24e6f8845607c646bfa4",
+      "configs/tokenizer.yaml": "175294a0d2b3f181cfed51192ec211acb2bfadf32b6d7403fc9656c35df38131",
+      "genrec/dataset.py": "f767a14cef3ec9ab32aa2611ca7c154c147b5b8e9c31d664d6530c35e29c05d5",
+      "genrec/datasets/AmazonReviews2014/__init__.py": "2e2b6114a7d93ae0a5e3a65ea39cd5b9800ba43c7fb61e3a49627d74bc1e7508",
+      "genrec/datasets/AmazonReviews2014/config.yaml": "73e9e28d5a19edbd2e2341068c7e557fc35733cd933f060ef6f723e5fa9022ba",
+      "genrec/datasets/AmazonReviews2014/dataset.py": "6c3334b43cfef9d7502491a6f508983ff70703172fef066b79759c45b235efb0",
+      "genrec/datasets/AmazonReviews2023/config.yaml": "4b1f50be07246701d6e3176baad93b2be30ed1b705a2fde66dde16625fe7bdcc",
+      "genrec/datasets/AmazonReviews2023/dataset.py": "2af5ed9641faaeffa3a6c0f28125131fd5234150cdf143ab9876e49004f98b4a",
+      "genrec/datasets/__init__.py": "1f7d8d76ae92e0368c347828f3aa6d2f2a0a37ef4a1d651974408715f9e77db1",
+      "genrec/default.yaml": "3ac8c6f2020346666880b262bc5daf3e4ebb84c235c249390f04fddcd2a5ee0a",
+      "genrec/evaluator.py": "3405d140b1359e19a4777b501e0b262b3c0b33964b9a5f975a00bf44b3e4cbd8",
+      "genrec/model.py": "48b3b338eab303fb00381aed1995906ed2db60405d3720015866430a1cd533d0",
+      "genrec/models/LLaDARec/config.yaml": "50c6962de0a8db79b8285b115d3dc297238f4648f9588cbba293c639f416531d",
+      "genrec/models/LLaDARec/model.py": "bb0d74de202cccd8eb55d7d1d6b277a9dec40e60304a0ddc6e2908d47ddedbbc",
+      "genrec/models/LLaDARec/tokenizer.py": "18cba07c296bbf31c1a9ea07258ad74c6a00ad85286cc5bf3c5881435a155e1d",
+      "genrec/models/TokenModel/config.yaml": "736b3709d923bcf048c0c9a4825a9d20b9d1b396faf11db18cb0d4042a4a2a32",
+      "genrec/pipeline.py": "7f42ffc11066652de4967414526ef7218b699640a169da07958c36989e98b9bf",
+      "genrec/tokenizer.py": "c9414bcc05aec362e12a979b905b9eaddeb33dedb5482d569da2e82caff729d4",
+      "genrec/tokenizers/MultiHeadVQVAE/config.yaml": "e0850bcd283525200d7a6cc174b01c4b1f4d69f0c79b1bbfb11f83b847b74092",
+      "genrec/tokenizers/MultiHeadVQVAE/layers.py": "42854bc3b02b67a3e9de9350be1da9f3fc8413545090e1b489afecd73bcefd4b",
+      "genrec/tokenizers/MultiHeadVQVAE/tokenizer.py": "8bbf354f48694b5f80762b660b0a5339d64613fecfaaf82de59f3312216d8702",
+      "genrec/trainer.py": "cbfb997abbbeff9e8b7951cda26b5e9ea37eb4facd230a42961dce1ff7d2f9c2",
+      "genrec/utils.py": "577eca1bd6dfd20b4fe3e1b9f032771998432341189de112a71ccf02aee46f81",
+      "main.py": "3b545ffc78e80a522001617635e4b05aa454b56574fc8cfd9a58cfeec70c5823",
+      "main_token.py": "5f339fce25265b3d4dfcbb550c29bc02e407d7dbd8bdd9ff3c7b76d35e9f71b7",
+      "requirements.txt": "a807cffd3374cacf35644929caf40ff18d43f63a8062f8676f5802c0c7bd80ca",
+      "tests/test_config.py": "bb29bf84746a9ee29b6425f055aa91b94201256ae629bf1a7f47bb4c758bedcb",
+      "tests/test_evaluator.py": "7e7033b3cc6e30d6de31d1757f0230882675404b1a303e23465a3c1b622c756f",
+      "tests/test_model_init.py": "60b28fbd1ca7164d221d0a9c4b7eaf43ddc9759b08847d161e103445f9540367",
+      "semantic_ids/beauty.sem_ids": "f18f40f62e86196e7de4d38006dbd2fd74eef37f6ddbc750bf98412c307e9287"
+    },
+    "local_layout": {
+      "author.py": "model.py"
+    }
+  },
+  "esasrec": {
+    "author": {
+      "repository": "https://github.com/blondered/transformer_benchmark",
+      "commit": "2b039927ceb4c7654131d7ac7c43ea124b49d240"
+    },
+    "rectools": {
+      "repository": "https://github.com/MobileTeleSystems/RecTools",
+      "commit": "6ffd25bf3ca8517c8bd1a7207d6b0e64c8e1912a",
+      "version": "0.13.0"
+    },
+    "license": "Apache-2.0",
+    "files": {
+      "author:src/models/transformers/transformer_layers/ligr.py": "0bf348af864211c27b030b7023af3bc5fd920f000853d33e09f1f4f95265d365",
+      "author:src/models/transformers/transformer_layers/swiglu.py": "cbff873e5d3b4ccc0ff447028f918a19e6de94dedca527a57255c4ea495478f0",
+      "author:src/models/transformers/trainer.py": "bd63b716bd42c1b14fa45c662e8841836ffe80de86f52947e1cbf1958dae9185",
+      "author:src/datasets/s3_repro.py": "5bb276b528f8aa47eda4ea1405c18493fbc224a57bab098df903d3ff666d6b6c",
+      "author:src/evaluation/splitter.py": "b0d31e6bc070546b5133b43866d107ab1a9b651dca826bde8e9e2dd32fbef994",
+      "author:src/evaluation/common.py": "ffff211656d634163a5498474d600efddc21ce1b251c78256b67360cfd57ea79",
+      "author:src/val_schemes/leave_one_out.py": "1c2f9e2cdfb3cd0a08f95f4f18530bd010f0013535ae255cb4574ba2402554ec",
+      "author:src/utils.py": "5fbc0d5b58704f34bf828e57d31981208ab6a7f4a1bbcdf42be2645484cad060",
+      "author:configs/paper/loo/s3_beauty_ligr.yaml": "2fbfa6aec2cfeef42a85ffa1f6c7a346dd13fc66550c87ba85c6f12405a39e0d",
+      "rectools:rectools/models/nn/transformers/torch_backbone.py": "b2b3b5bb2eac96083bb583092be2c2d27ddbf96fc3a7cee19d24c89e288f12d4",
+      "rectools:rectools/models/nn/transformers/lightning.py": "d206c3af1da86925017479e524e1cbe5b97eff4f6374a97b5ce28ab91f2d82e8",
+      "rectools:rectools/models/nn/transformers/sasrec.py": "54f0fed15623d5689ab818cdf171cbdce56430082e629e522596ceffe7912165",
+      "rectools:rectools/models/nn/transformers/data_preparator.py": "96a53aafe3d8b0a8d386b876edd6d61f1fb2260e6486cee61364e8ca53260fc7",
+      "rectools:rectools/models/nn/transformers/negative_sampler.py": "0e3831dc06c171965f21686770f686db6b9d57363767588bc48578aac7fefa91",
+      "rectools:rectools/models/nn/transformers/net_blocks.py": "888a29a1290b59b5c1808fd4ee92b9572972d7ec1cbe3698ecb28ccb2b578c27",
+      "rectools:rectools/models/nn/transformers/similarity.py": "c8b5299a6673b7b7eff3bd2ded11b9c0c1fed1f82737140bb0031f01e844adcf",
+      "rectools:rectools/models/nn/item_net.py": "c7ee0a129a49dfc909666b7fc92847f3cff066014a185cbfbea9379bfed3e8ba"
+    },
+    "dataset": {
+      "url": "https://raw.githubusercontent.com/RUCAIBox/CIKM2020-S3Rec/master/data/Beauty.txt",
+      "sha256": "226cce9c3105299ca0db9615d7d3fb32b3175e90da43100ae352599f0f0107b8"
+    },
+    "d64_reference": {
+      "repository": "https://github.com/spotify-research/sequential-capacity-probes",
+      "commit": "705710f78abd613cd8ee139f7435d813eef2f8ab",
+      "files": {
+        "configs/table1.json": "47143c8a582d5bbb5a90c6b66aa10cc14c79901f7424f11834404b74e8014a51",
+        "src/capacity_probes/neural.py": "54975f8ccb4bb050b6c3bbfce11dfa203f0138c58f34e34d807ae9ac9324214d",
+        "requirements-lock.txt": "c8286fa3bfa68b5b0c77060a16f8702d82f434f70d76f37593f167f8952dc33a",
+        "data/manifest.json": "fd8f898b0a53b0c50c3a8bea63e23e030720dae92b0d6e3f162598e61a50c0c7",
+        "artifacts/table1-clean-room/model-metadata/beauty/esasrec.json": "1eff833a60660ff770a9d77a9354e579598329d30a3ccc459eb3c8dd2a8c912c"
+      }
+    },
+    "notice_files": {
+      "LICENSE": {
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "location": "../LICENSES.md"
+      }
+    }
+  },
+  "llada_rec": {
+    "commit": "83dbcd6061da9266adcd8f68b16d1de7cc2612f3",
+    "repository": "https://github.com/TengShi-RUC/LLaDA-Rec",
+    "files": {
+      "backbone/__init__.py": {
+        "source_path": "LLaDA/__init__.py",
+        "source_sha256": "ee68da134cc94c96f7905d9af107230c6cf9f338b45ba641fa9a0ba5279a5f31"
+      },
+      "backbone/configuration_llada.py": {
+        "source_path": "LLaDA/configuration_llada.py",
+        "source_sha256": "c9805366fe19d96c022a72734a44cec38d5efc6647cdc41679e35aa47e8c2bbe"
+      },
+      "backbone/modeling_llada.py": {
+        "source_path": "LLaDA/modeling_llada.py",
+        "source_sha256": "3b02d8a29d199295cee4ec3e55ee6892d110091b3d99e9720bed7fdca7ea1f36"
+      },
+      "data.py": {
+        "source_path": "genrec/datasets/AmazonReviews2023/dataset.py",
+        "source_sha256": "0f72c0bedb46ba0c689382e78361ca4e1f2df5bfbc10df4f3c9ceeb21d7ceab6",
+        "additional_sources": [
+          {
+            "source_path": "genrec/dataset.py",
+            "source_sha256": "f767a14cef3ec9ab32aa2611ca7c154c147b5b8e9c31d664d6530c35e29c05d5"
+          }
+        ]
+      },
+      "decoding.py": {
+        "source_path": "genrec/models/LLaDARec/model.py",
+        "source_sha256": "280b0332e1bef6ee3ae40011a9e481102f158a55e02118a492e8f1087f681133",
+        "additional_sources": [
+          {
+            "source_path": "genrec/model.py",
+            "source_sha256": "48b3b338eab303fb00381aed1995906ed2db60405d3720015866430a1cd533d0"
+          }
+        ]
+      },
+      "evaluator.py": {
+        "source_path": "genrec/evaluator.py",
+        "source_sha256": "350408b752cb0b564905a2bc0bf22c6e9804cdb4024fcb3b059e5b465f1caf69"
+      },
+      "model.py": {
+        "source_path": "genrec/models/LLaDARec/model.py",
+        "source_sha256": "280b0332e1bef6ee3ae40011a9e481102f158a55e02118a492e8f1087f681133",
+        "additional_sources": [
+          {
+            "source_path": "genrec/model.py",
+            "source_sha256": "48b3b338eab303fb00381aed1995906ed2db60405d3720015866430a1cd533d0"
+          }
+        ]
+      },
+      "tokenizer.py": {
+        "source_path": "genrec/models/LLaDARec/tokenizer.py",
+        "source_sha256": "ff887fa391b6063c8bf4e777d295fdb8826d443dbb1aa7446d295b2d37c6e6e8",
+        "additional_sources": [
+          {
+            "source_path": "genrec/tokenizer.py",
+            "source_sha256": "2a49f7c4e7b2e7288cdccd897751f61b101d41f7f336e86c025c1a38fbcf6931"
+          }
+        ]
+      },
+      "trainer.py": {
+        "source_path": "genrec/trainer.py",
+        "source_sha256": "b329cfda2f69488c77ed30e88d17721d57b15bcec9affb0927bd40262fc17f26"
+      },
+      "utils.py": {
+        "source_path": "genrec/utils.py",
+        "source_sha256": "70419c513b0fe3edf39d0610c55e852e7f924dca6a2911ff5f67cb85a95acf93",
+        "prior_changes": "Remove helpers belonging only to the superseded native launchers; preserve seed, text cleanup and trainer logging helpers."
+      },
+      "quantizer.py": {
+        "source_path": "genrec/tokenizers/MultiHeadVQVAE/tokenizer.py",
+        "source_sha256": "377cc774bba53feb36f19f82fad69291d1c7f1890acaf9f2bd36cb9732b3b73a",
+        "additional_sources": [
+          {
+            "source_path": "genrec/tokenizer.py",
+            "source_sha256": "2a49f7c4e7b2e7288cdccd897751f61b101d41f7f336e86c025c1a38fbcf6931"
+          }
+        ]
+      },
+      "vq.py": {
+        "source_path": "genrec/tokenizers/MultiHeadVQVAE/layers.py",
+        "source_sha256": "42854bc3b02b67a3e9de9350be1da9f3fc8413545090e1b489afecd73bcefd4b"
+      },
+      "tokenizer.yaml": {
+        "source_path": "genrec/tokenizers/MultiHeadVQVAE/config.yaml",
+        "source_sha256": "e0850bcd283525200d7a6cc174b01c4b1f4d69f0c79b1bbfb11f83b847b74092"
+      }
+    },
+    "adaptation": "Adapted into a reproduction package; qualified imports and Ruff formatting. Source hashes describe the pinned source, not the editable local files.",
+    "reference_audit": {
+      "paper": "https://arxiv.org/abs/2511.06254v1",
+      "checked_revision": "83dbcd6061da9266adcd8f68b16d1de7cc2612f3",
+      "first_public_revision": "9aae220",
+      "algorithm_changes_since_first_release": false,
+      "paper_results_commit_confirmed": false,
+      "report": "README.md"
+    },
+    "local_layout": {
+      "quantization/tokenizer.py": "quantizer.py",
+      "quantization/layers.py": "vq.py",
+      "quantization/config.yaml": "tokenizer.yaml"
+    }
+  },
+  "rpg": {
+    "commit": "7dcf95ce9e08601810efdd1c850ed6dada5f97c2",
+    "repository": "https://github.com/facebookresearch/RPG_KDD2025",
+    "files": {
+      "data.py": {
+        "source_path": "genrec/datasets/AmazonReviews2014/dataset.py",
+        "source_sha256": "1c7b5e914945aed712143dd3b12ff1755a62027a463a7ec0175180c5110036e0",
+        "additional_sources": [
+          {
+            "source_path": "genrec/dataset.py",
+            "source_sha256": "c16fcc4a690d9fc9543c579b21745de2a5dd6216757626a774012ed5f49617c9"
+          }
+        ]
+      },
+      "evaluator.py": {
+        "source_path": "genrec/evaluator.py",
+        "source_sha256": "29211209b51ee32e3547ddad901af7833dffcc0b49b141e8b7532ebd95b489aa"
+      },
+      "model.py": {
+        "source_path": "genrec/models/RPG/model.py",
+        "source_sha256": "8d70fa9fde44279b3d0da9409e8e877b46ca4388d79442a2659d615336de6abc",
+        "additional_sources": [
+          {
+            "source_path": "genrec/model.py",
+            "source_sha256": "8f715ab3f21935500ed063767191f378389b95e9cde0aa90bad1dbeea171a278"
+          }
+        ]
+      },
+      "retrieval.py": {
+        "source_path": "genrec/models/RPG/model.py",
+        "source_sha256": "8d70fa9fde44279b3d0da9409e8e877b46ca4388d79442a2659d615336de6abc",
+        "additional_sources": [
+          {
+            "source_path": "genrec/model.py",
+            "source_sha256": "8f715ab3f21935500ed063767191f378389b95e9cde0aa90bad1dbeea171a278"
+          }
+        ]
+      },
+      "run.py": {
+        "source_path": "main.py",
+        "source_sha256": "02cf49c69e1b35e4a8442ccafcaeb78eb8924243d3667e35cafabc78ac477507",
+        "additional_sources": [
+          {
+            "source_path": "genrec/pipeline.py",
+            "source_sha256": "b99b9f88520c68ffec3732b29017c6eebabbe8635e06706fc8eade6153e9393d"
+          }
+        ]
+      },
+      "tokenizer.py": {
+        "source_path": "genrec/models/RPG/tokenizer.py",
+        "source_sha256": "06f914b3bd9da01948396722d0101f6f35efaac63497742fd08ae18bc4c77773",
+        "additional_sources": [
+          {
+            "source_path": "genrec/tokenizer.py",
+            "source_sha256": "ae59cf3b98a4d9a68929f2165cb9a9097c52c626186fd73c14bd94b735e2e060"
+          }
+        ]
+      },
+      "trainer.py": {
+        "source_path": "genrec/trainer.py",
+        "source_sha256": "4d5ac1b45a8687144e298a22d8e00021e7180177cfdd5beb7d005289ab933945"
+      },
+      "utils.py": {
+        "source_path": "genrec/utils.py",
+        "source_sha256": "93e7d81d5f06a1bbf9a011ec99a5598fe21f3ff2587c983fedc9139badf5336c",
+        "prior_changes": "Remove unused pipeline factory; load optional tiktoken only in the retained OpenAI embedding branch."
+      },
+      "defaults.yaml": {
+        "source_path": "genrec/default.yaml",
+        "source_sha256": "90d1686175f30e9b443c34c06c0e849f38ee51683dc688e8d2e499f61205cea6",
+        "additional_sources": [
+          {
+            "source_path": "genrec/datasets/AmazonReviews2014/config.yaml",
+            "source_sha256": "7f9cbcc540f92239c1ed88fd66984c4f508a57a59beaa381a3a2910a047dc90e"
+          },
+          {
+            "source_path": "genrec/models/RPG/config.yaml",
+            "source_sha256": "884b457731edaa7b1acc6443deb30a24bf2c82fd663d3125c83a21c59d6be608"
+          }
+        ]
+      }
+    },
+    "adaptation": "Adapted into a reproduction package; qualified imports and Ruff formatting. Source hashes describe the pinned source, not the editable local files.",
+    "local_layout": {
+      "default.yaml": "defaults.yaml",
+      "dataset.yaml": "defaults.yaml",
+      "model.yaml": "defaults.yaml"
+    },
+    "notice_files": {
+      "LICENSE.md": {
+        "sha256": "a7950c0fed88e9a177617e3836e9dc0ae4f4a96e59b15c3706de38ace171aca4",
+        "location": "../LICENSES.md",
+        "upstream": {
+          "source_path": "LICENSE.md",
+          "source_sha256": "a7950c0fed88e9a177617e3836e9dc0ae4f4a96e59b15c3706de38ace171aca4"
+        }
+      }
+    }
+  },
+  "setrec": {
+    "commit": "26a0cc7a2ab174621e3252b9a0c4d33c6978bc88",
+    "repository": "https://github.com/layingfish/SID-Repro",
+    "files": {
+      "model.py": {
+        "source_path": "baselines/reference/code/model_t5.py",
+        "source_sha256": "cc1319c904517dd1a2fecac178c74a1631f63a849dee06e392427267b5695438",
+        "prior_changes": "Relative imports; explicit model device instead of CUDA literals; item features registered as nonpersistent buffer; unused broken AE.get_indices omitted. Position-bias hooks accept framework keyword arguments.",
+        "additional_sources": [
+          {
+            "source_path": "baselines/reference/code/templates/template.json",
+            "source_sha256": "813005f71342ab8cb9a2c20edfbf018f4fb606496079fb6543dbac81e187eab8"
+          }
+        ]
+      },
+      "query_decoder.py": {
+        "source_path": "baselines/reference/code/Q_t5.py",
+        "source_sha256": "fcca6c25cae5589e43e5cfc3667eeffd4e6ed4f4a78cc1deb2c308f6efba4c32",
+        "prior_changes": "Transformers 5 T5Stack/block API and no-cache query forward compatibility; preserve native additive identity bias and relative positions; explicit imports and eager attention."
+      },
+      "data.py": {
+        "source_path": "baselines/reference/code/utils/data_utils.py",
+        "source_sha256": "b8e5f945a5e41c475179cfae2eadc2f9f931b041626c9bc69eb334e4968926f9"
+      },
+      "trainer.py": {
+        "source_path": "baselines/reference/code/finetune_t5.py",
+        "source_sha256": "a47f8d5bdfb4e1d46d732cf1bc7765b2385952efc401ad63696b616a22ca1325",
+        "additional_sources": [
+          {
+            "source_path": "baselines/reference/code/parse_utils.py",
+            "source_sha256": "62ceabd92f558a357c96be51f85a277cd7587725abc1c0d0cfdbb29508f1bfb0"
+          },
+          {
+            "source_path": "baselines/reference/code/scripts/train_t5.sh",
+            "source_sha256": "1a55c15ff0afeda5d709fd83081f7692ca95fb8039f6e1bda25c4f7982001fcf"
+          }
+        ]
+      },
+      "semantics.py": {
+        "source_path": "pipeline/data/build_setrec_t5_embeddings.py",
+        "source_sha256": "0f371cfe8ea0a66ad509110f1f7abe1350df9867a08cc520b4e5b80483813100",
+        "additional_sources": [
+          {
+            "source_path": "pipeline/data/build_setrec_text.py",
+            "source_sha256": "595bb4cd64abd07f7f0c766db21bb58fc082cbfcd954b212fba77a367ba4e91c"
+          }
+        ]
+      },
+      "tokenizer.py": {
+        "source_path": "baselines/reference/code/AE/models/ae.py",
+        "source_sha256": "c647f1d36ae83e5449eabab9505dff8015ff23c02e0ab5d451fdde68ed49d98c",
+        "prior_changes": "Relative imports; explicit model device instead of CUDA literals; item features registered as nonpersistent buffer; unused broken AE.get_indices omitted. Position-bias hooks accept framework keyword arguments.",
+        "additional_sources": [
+          {
+            "source_path": "baselines/reference/code/AE/models/layers.py",
+            "source_sha256": "8643eef2f516fc171eaec3a461a4a4b35023d8ac9fe3d940f4d37acaa90dc9b7",
+            "prior_changes": "Relative imports; explicit model device instead of CUDA literals; item features registered as nonpersistent buffer; unused broken AE.get_indices omitted. Position-bias hooks accept framework keyword arguments."
+          }
+        ]
+      }
+    },
+    "adaptation": "Adapted into a reproduction package; qualified imports and Ruff formatting. Source hashes describe the pinned source, not the editable local files.",
+    "shared_sources": [
+      {
+        "local_module": "src/sidrec/data/sid_repro.py",
+        "source_path": "pipeline/data/make_setrec_splits.py",
+        "source_sha256": "1394602cfefc16e56a697d1de14ff647334edba3f5ecd6f4d6a9ca635644ac1f"
+      },
+      {
+        "local_module": "src/sidrec/evaluation/metrics.py",
+        "source_path": "baselines/reference/code/utils/eval_utils.py",
+        "source_sha256": "d6dccd890a69e0507b904094c69cb0828ac93b6fef8a324d5aa587607be995ca"
+      }
+    ],
+    "verified_official_reference": {
+      "repository": "https://github.com/Linxyhaha/SETRec",
+      "commit": "2ed9a75ad1ad3784c61bba3c68cbedbe3cfce2d7",
+      "verification": "Executable AST equals pinned SID-Repro after excluding docstrings; CPU numeric release checks are summarized in README.md.",
+      "files": {
+        "model_t5.py": "b09c9d66cdbd2da9bfca28e29673304bac9418fe2007529ed3e8e114e108d4a9",
+        "Q_t5.py": "ff426b5462c74e4c6edd408cb8cb52c003ba97ebf0d49f9534369eae1bcab48e",
+        "AE/models/ae.py": "affee64682c55c8a86fc1e46f43f9efbc3f45254fba1fd2869841be6d5ba21bd",
+        "AE/models/layers.py": "8180f819b8e76c0a40e934cf7605b34ca7b238c9827ed2fa5c4ca9583ed4ec80",
+        "utils/data_utils.py": "a7602ecc77dbe3dc470424ddd116d6ca9fefad45d4bbd44271717480a9a7d191",
+        "utils/eval_utils.py": "74617c0032e39646e2ec8fd7639dec115c0a8377e8c01ecd201c6eb36d798276"
+      }
+    },
+    "local_additions": {
+      "evaluator.py": "Validation-only full-precision beta selection and native full-vector group Top-K; shared metric formulas are reused."
+    },
+    "local_layout": {
+      "autoencoder.py": "tokenizer.py",
+      "template.json": "model.py",
+      "layers.py": "tokenizer.py"
+    },
+    "notice_files": {
+      "LICENSE": {
+        "sha256": "3e3fb8f123906fbffaeb6985bdef39ec3d6b855a9bed588a85f45ecb905893ac",
+        "location": "../LICENSES.md",
+        "upstream": {
+          "source_path": "LICENSE",
+          "source_sha256": "3e3fb8f123906fbffaeb6985bdef39ec3d6b855a9bed588a85f45ecb905893ac"
+        }
+      }
+    },
+    "local_cleanup": "The unchanged fixed instruction is inlined in model.py; no template.json runtime input."
+  },
+  "tiger": {
+    "repository": "https://github.com/facebookresearch/preference_discerning",
+    "commit": "cf2d58f014477ca3702d63c7937289cf3c2f9ade",
+    "license": "CC-BY-NC-4.0; LICENSE_PREFERENCE",
+    "implementation": "Adapted native non-EMA TIGER path, no instruction/preference conditioning",
+    "files": {
+      "configs/setting/TIGER_Beauty.yaml": "9de24d4b02cbf9654be9fb6a891ef3fb1cd1619005efb1e636b62e2739344bd3",
+      "configs/setting/TIGER_Sports_and_Outdoors.yaml": "6db6f6306816a3c27bf34c088e1aa04f69950eac34790f29b55a7e749199cf4a",
+      "configs/setting/TIGER_Toys_and_Games.yaml": "7f018fb3fedb5efd4ef538b0a1b509180d007004a287514b5294282957fbd3a5",
+      "ID_generation/preprocessing/data_process.py": "83bebac33982a2c43a52bb8aea109ba68e513e49539c9976c0ec2ad1b4c984cd",
+      "ID_generation/generate_id.py": "a7938ae41b94d26e1af71163fd13fa48c057ee1a00d2597fec227f066b1b2ba6",
+      "ID_generation/models/RQ_VAE.py": "2208a45f82f2be074dc40a6402cdae592f3067c50b31f6f071f4441f262c0e6e",
+      "ID_generation/models/layers.py": "9a46b33d8058c5e4b5bd61aa7bae12969f491bb0ef69c95e80a15fe01aad7211",
+      "GenRet/models.py": "329df8457899a179c1bd814391095fc52e6d8275bdd968a1e7b3a1f7e4edd925",
+      "GenRet/load_data.py": "84ba42a552ddb6ea6d9a51e81028c0881b629d64140fa0a83cc608993a4ce93c",
+      "GenRet/training.py": "722115a916471169ff250fab9bada1d0c40bdfbe308c7e1f46bdea13750315fd",
+      "GenRet/evaluation.py": "86f1c56f4f6372e6d75e69ecdcda4fd9abb26bd43efecf7b548e939a00c49cc2",
+      "utils.py": "bfd632ab29d3743b56ac6ba8d41bc902a5f846c1d6a3269b0c8bad2aab9f63a0",
+      "env.yml": "3b409ec19d5874f86b718124ea0a1df7cf803b32086f6a94fc704a299000a853",
+      "LICENSE": "a7950c0fed88e9a177617e3836e9dc0ae4f4a96e59b15c3706de38ace171aca4"
+    },
+    "layout_migration": {
+      "reason": "Canonical Preference Discerning code preserved across recorded package moves and removal of the unused paper-reconstruction branch; all other checkpoint identities must match.",
+      "before": {
+        "run.py": "4872d346531497d3dc8f957a03e3dd9c018b2440d2cbf51ea4e84eacc4f90f46",
+        "study_tokenizer.py": "7db6b1d51fcdf2941cdbee78562b601d8d07a170a2caafc07db9984aa9f814d2",
+        "study_prepare.py": "eeaa30918d1aa002888debd392bd137af56d5e31e0aac9dfdd0f5a5ca20e5172",
+        "sid_repro_protocol.py": "bcfd92ebc18050a90819e8da340c3e1f34b04fde820760e044acb48cb4a26c4c",
+        "decoding.py": "bdf3827bd180f6fcd452ef6da1aaf999b450949e41043c23903437c19e3c4c6e",
+        "model.py": "7ba03953e7d3e8a0ab4e76282aad0a7fe378bc789102276a5bb86e45aca3fe46",
+        "tokenizer.py": "e837432eedb739e0de9afc4157d0ab2f163cd3d584fc242de7fa7df75ba7d3d7",
+        "trainer.py": "13c13cc44145738a1aeb09e16eab6eda99833c41069b8d6a2ba8eb0866996e93",
+        "evaluator.py": "830bb8722a03be85a6284cf20e212cd578d33cfcd616bdb0e49ae64fbe6d802c",
+        "prepare.py": "5ff0fe9c1a7def1274544f48f1ff1e6a74182aea4d836fc7edaef63603df080b",
+        "data.py": "65930e6d7f3c8535106ba089ceb2d139a765891b3c17e90272c22ba039c390a4",
+        "study.py": "e3bb6aa530fc3932b5c17dd0b01f14a5cba509a95369f6cded6d5cceb0ae113f"
+      },
+      "after": {
+        "data.py": "caff20efcd7b821c2dd29b5ce785888b5f61f6b4fc21f474eaeae2746264124e",
+        "decoding.py": "e2dc871a6a84076c3fc1b23433fb0e507e98d6e550e8c0725f1daa148f28f8ef",
+        "evaluator.py": "ea9123645f01ea3fa791d2beba51fb64332492d37a6927b536c52bf04b39c752",
+        "model.py": "bb0329ef2f5125b2728a895628a413b30402bea5dd45d792c87c21465a9ba284",
+        "prepare.py": "a341de6225ba5449d6cdfd0317d3b10f365294b5ffee12669453da3bb1d1cd66",
+        "run.py": "87f943013b36289684dd18368f84ee85cb385a47ca2d0e893ddce0bb7b7bb047",
+        "tokenizer.py": "32d3c765683765919775bdd8098bc475252feae0bf9994c3a397e7826223be0c",
+        "trainer.py": "517796c48db0d0d59cf1efddecf6ba5fa77f9c3d65ab06f2ea72e6aeb533d9e0"
+      },
+      "previous_layouts": [
+        {
+          "run.py": "4872d346531497d3dc8f957a03e3dd9c018b2440d2cbf51ea4e84eacc4f90f46",
+          "study_tokenizer.py": "7db6b1d51fcdf2941cdbee78562b601d8d07a170a2caafc07db9984aa9f814d2",
+          "study_prepare.py": "eeaa30918d1aa002888debd392bd137af56d5e31e0aac9dfdd0f5a5ca20e5172",
+          "sid_repro_protocol.py": "bcfd92ebc18050a90819e8da340c3e1f34b04fde820760e044acb48cb4a26c4c",
+          "decoding.py": "bdf3827bd180f6fcd452ef6da1aaf999b450949e41043c23903437c19e3c4c6e",
+          "model.py": "7ba03953e7d3e8a0ab4e76282aad0a7fe378bc789102276a5bb86e45aca3fe46",
+          "tokenizer.py": "e837432eedb739e0de9afc4157d0ab2f163cd3d584fc242de7fa7df75ba7d3d7",
+          "trainer.py": "13c13cc44145738a1aeb09e16eab6eda99833c41069b8d6a2ba8eb0866996e93",
+          "evaluator.py": "830bb8722a03be85a6284cf20e212cd578d33cfcd616bdb0e49ae64fbe6d802c",
+          "prepare.py": "5ff0fe9c1a7def1274544f48f1ff1e6a74182aea4d836fc7edaef63603df080b",
+          "data.py": "65930e6d7f3c8535106ba089ceb2d139a765891b3c17e90272c22ba039c390a4",
+          "study.py": "e3bb6aa530fc3932b5c17dd0b01f14a5cba509a95369f6cded6d5cceb0ae113f"
+        },
+        {
+          "data.py": "65930e6d7f3c8535106ba089ceb2d139a765891b3c17e90272c22ba039c390a4",
+          "decoding.py": "bdf3827bd180f6fcd452ef6da1aaf999b450949e41043c23903437c19e3c4c6e",
+          "evaluator.py": "830bb8722a03be85a6284cf20e212cd578d33cfcd616bdb0e49ae64fbe6d802c",
+          "model.py": "7ba03953e7d3e8a0ab4e76282aad0a7fe378bc789102276a5bb86e45aca3fe46",
+          "prepare.py": "5ff0fe9c1a7def1274544f48f1ff1e6a74182aea4d836fc7edaef63603df080b",
+          "run.py": "4872d346531497d3dc8f957a03e3dd9c018b2440d2cbf51ea4e84eacc4f90f46",
+          "tokenizer.py": "e837432eedb739e0de9afc4157d0ab2f163cd3d584fc242de7fa7df75ba7d3d7",
+          "trainer.py": "3e7d3b05d3dc72f1f70213064d52459abf2019e7fc2bd89a8dde399801048148"
+        },
+        {
+          "data.py": "65930e6d7f3c8535106ba089ceb2d139a765891b3c17e90272c22ba039c390a4",
+          "decoding.py": "bdf3827bd180f6fcd452ef6da1aaf999b450949e41043c23903437c19e3c4c6e",
+          "evaluator.py": "830bb8722a03be85a6284cf20e212cd578d33cfcd616bdb0e49ae64fbe6d802c",
+          "model.py": "7ba03953e7d3e8a0ab4e76282aad0a7fe378bc789102276a5bb86e45aca3fe46",
+          "prepare.py": "5ff0fe9c1a7def1274544f48f1ff1e6a74182aea4d836fc7edaef63603df080b",
+          "run.py": "4872d346531497d3dc8f957a03e3dd9c018b2440d2cbf51ea4e84eacc4f90f46",
+          "tokenizer.py": "b9819b8f786cc899eecbd4512447e8c1e25dbade7f636ff620844308bc5ee4fa",
+          "trainer.py": "2d7b02acfb44e98d933d8fa7e300ded479975de72b1e67c90e4a94f7fe7ef9cd"
+        }
+      ]
+    },
+    "notice_files": {
+      "LICENSE_PREFERENCE": {
+        "sha256": "a7950c0fed88e9a177617e3836e9dc0ae4f4a96e59b15c3706de38ace171aca4",
+        "location": "../LICENSES.md"
+      }
+    }
+  },
+  "maskgr": {
+    "commit": "b2d44f211dfc1931f957596a7721e2ffd9e3529b",
+    "repository": "https://github.com/snap-research/MaskGR",
+    "files": {
+      "data.py": {
+        "source_path": "src/data/loading/components/interfaces.py",
+        "source_sha256": "00c824f0261590e7f2c34209f601ec5a49f7a42a183ec962f8c5c06fb0a579c4",
+        "prior_changes": "Retain only the two unchanged batch dataclasses; omit TFRecord/Transformers dataset configuration dependencies."
+      },
+      "decoding.py": {
+        "source_path": "src/experimental/modules/discrete_diffusion_module.py",
+        "source_sha256": "ddbd1fc2524b10ea1c3cf6cce814bd46d01ffeab1e6bfe7e65a039220505f899",
+        "prior_changes": "Relative imports; remove unused dependencies, Lightning hooks and unused helpers/CUDA allocation. Beam storage dtype is explicit, defaulting to native float16. Active loss, masking, probability scoring and projection are preserved. Trailing whitespace trimmed.",
+        "additional_sources": [
+          {
+            "source_path": "src/models/modules/base_module.py",
+            "source_sha256": "7bd4c12ce2a144bef48b5cb42185c1e1aeaeddddcb459b7825f9ea7ee6757cc0",
+            "prior_changes": "Replace Lightning lifecycle/metric bookkeeping with an nn.Module shell; orchestration/reporting are implemented by run.py."
+          }
+        ]
+      },
+      "loss.py": {
+        "source_path": "src/components/loss_functions.py",
+        "source_sha256": "e28b3647accd98c06ca85d3b34777d13114c92672ee5dba6529625e659d7748a",
+        "prior_changes": "Retain only FullBatchCrossEntropyLoss unchanged; remove unrelated dense retrieval loss."
+      },
+      "model.py": {
+        "source_path": "src/experimental/modules/discrete_diffusion_module.py",
+        "source_sha256": "ddbd1fc2524b10ea1c3cf6cce814bd46d01ffeab1e6bfe7e65a039220505f899",
+        "prior_changes": "Relative imports; remove unused dependencies, Lightning hooks and unused helpers/CUDA allocation. Beam storage dtype is explicit, defaulting to native float16. Active loss, masking, probability scoring and projection are preserved. Trailing whitespace trimmed.",
+        "additional_sources": [
+          {
+            "source_path": "src/models/modules/base_module.py",
+            "source_sha256": "7bd4c12ce2a144bef48b5cb42185c1e1aeaeddddcb459b7825f9ea7ee6757cc0",
+            "prior_changes": "Replace Lightning lifecycle/metric bookkeeping with an nn.Module shell; orchestration/reporting are implemented by run.py."
+          }
+        ]
+      },
+      "notices.txt": {
+        "source_path": "notices.txt",
+        "source_sha256": "dfe5a200babee2459c42f2fafe232d7d6a0c0637b8c413d4d1bc5aa79a7ca35e",
+        "prior_changes": "Trim layout whitespace only; retain all attribution/license text."
+      },
+      "retrieval.py": {
+        "source_path": "src/experimental/modules/discrete_diffusion_module.py",
+        "source_sha256": "ddbd1fc2524b10ea1c3cf6cce814bd46d01ffeab1e6bfe7e65a039220505f899",
+        "prior_changes": "Relative imports; remove unused dependencies, Lightning hooks and unused helpers/CUDA allocation. Beam storage dtype is explicit, defaulting to native float16. Active loss, masking, probability scoring and projection are preserved. Trailing whitespace trimmed.",
+        "additional_sources": [
+          {
+            "source_path": "src/models/modules/base_module.py",
+            "source_sha256": "7bd4c12ce2a144bef48b5cb42185c1e1aeaeddddcb459b7825f9ea7ee6757cc0",
+            "prior_changes": "Replace Lightning lifecycle/metric bookkeeping with an nn.Module shell; orchestration/reporting are implemented by run.py."
+          }
+        ]
+      },
+      "rotary_position_encoding.py": {
+        "source_path": "src/experimental/modules/rotary_position_encoding.py",
+        "source_sha256": "676e2563bc754b1f4ef9aa99c03c7074ba8cdb47c5853e23c0f8b11e043eb955",
+        "prior_changes": "Remove unused debugger import and trailing whitespace; backbone computations unchanged."
+      },
+      "scheduler.py": {
+        "source_path": "src/components/scheduler.py",
+        "source_sha256": "07b51d0dba42ad625bc05ed58522f751f42f5c6073c1334872a0cd9e68502285",
+        "prior_changes": "Retain the WarmupLinearScheduler selected by the native AdamW experiment; remove unused scheduler."
+      }
+    },
+    "adaptation": "Flattened into a reproduction package; qualified imports and Ruff formatting. See docs/reproduction/maskgr.md for runtime changes. Source hashes describe the pinned source, not the editable local files.",
+    "local_directory": "maskgr",
+    "notice_files": {
+      "LICENSE": {
+        "sha256": "66e9d99cbb90dc6c0a26c5d63d4a0740f3a8f7c579901a50a78f312782c3d234",
+        "origin": {
+          "source_path": "LICENSE",
+          "source_sha256": "becc1bc1d5d398bad92ee69b15dc8506a6f2eeaa09f527b67d8e65231e83cbea",
+          "prior_changes": "Trim layout whitespace only; retain all attribution/license text."
+        }
+      }
+    }
+  },
+  "maskgr_grid": {
+    "commit": "2fe3475b2d369580234093f35d52b1a2f54d0472",
+    "repository": "https://github.com/snap-research/GRID",
+    "files": {
+      "quantization/base_clustering.py": {
+        "source_path": "src/models/modules/clustering/base_clustering_module.py",
+        "source_sha256": "27add2ad06f3e83e0d64926563755a9c2f5429c70ed9f446671c6b78b35b8bf9",
+        "prior_changes": "Replace Lightning base/device property; remove metrics, unused hooks and rank-zero decorator for single-process execution. Initialization/prediction computations unchanged."
+      },
+      "quantization/collision.py": {
+        "source_path": "src/utils/tensor_utils.py",
+        "source_sha256": "93b88bc47a6569f89453d90a7cb60fd690469762eaf1743d3a89b287deeaa26d",
+        "prior_changes": "Retain native collision numbering unchanged; tensor input/output replaces file I/O, with matching docstring."
+      },
+      "quantization/distance.py": {
+        "source_path": "src/components/distance_functions.py",
+        "source_sha256": "9ffdf67160455d4abf9c1f7b1cf75112a4aa0c02497062893e2375264e46f71c",
+        "prior_changes": "Retain squared Euclidean distance and its interface only; computations unchanged."
+      },
+      "quantization/initializers.py": {
+        "source_path": "src/components/clustering_initializers.py",
+        "source_sha256": "ef2530a78de24b878c2d5a1705e9a0c1ad18b43a2cf3101db5167a642679acde",
+        "prior_changes": "Retain native k-means++ and its interface; relative import; remove other initializers and Lightning import."
+      },
+      "quantization/loss.py": {
+        "source_path": "src/components/loss_functions.py",
+        "source_sha256": "d0072bdff77527fa09226b3122217aff11050f4e01440d386ead53d4cf88ceb9",
+        "prior_changes": "Retain WeightedSquaredError unchanged."
+      },
+      "quantization/mini_batch_kmeans.py": {
+        "source_path": "src/models/modules/clustering/mini_batch_kmeans.py",
+        "source_sha256": "0a3292fe0e23fcf75b130671b133eb7c9eff4560c6999f91daa7a1f11b592659",
+        "prior_changes": "Only imports changed to isolated relative modules; class computations unchanged."
+      },
+      "quantization/residual_quantization.py": {
+        "source_path": "src/modules/clustering/residual_quantization.py",
+        "source_sha256": "ccdb9a56197e83282a0d7ff1b0dcfe3e0e92c3a7acc3e225d341b57554f9a307",
+        "prior_changes": "Retain original forward; replace Lightning FITTING test with nn.Module.training. Minimal constructor for layer-wise RQ-KMeans; orchestration/metrics/autoencoder variants omitted."
+      }
+    },
+    "adaptation": "Flattened into a reproduction package; qualified imports and Ruff formatting. See docs/reproduction/maskgr.md for runtime changes. Source hashes describe the pinned source, not the editable local files.",
+    "local_directory": "maskgr",
+    "notice_files": {
+      "quantization/LICENSE": {
+        "sha256": "66e9d99cbb90dc6c0a26c5d63d4a0740f3a8f7c579901a50a78f312782c3d234",
+        "origin": {
+          "source_path": "LICENSE",
+          "source_sha256": "7805eedcc666e1526b4ad3dffb211a9f30b4d56c90ad979329003ed688c053bf",
+          "prior_changes": "Unchanged license; notices text identical to MaskGR and shared through notices.txt symlink."
+        }
+      }
+    }
+  }
+}

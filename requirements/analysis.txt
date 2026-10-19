@@ -1,0 +1,3 @@
+# Optional local figure rendering; training does not require these packages.
+matplotlib>=3.9,<4
+plotly>=5,<7

@@ -1,0 +1,64 @@
+# Fixed temporal profile: select duration on validation, then refit once.
+version: 1
+dataset: yambda-50m
+model: setrec
+status: heuristic_unmeasured
+source_config: configs/experiments/reproduction/setrec_author_toys_4gpu.yaml
+max_history: 50
+parameters:
+  learning_rate: 0.0003
+  global_batch_size: 512
+  weight_decay: 0.01
+  alpha: 0.3
+  semantic_queries: 4
+  cf_dim: 128
+  beta: 0.5
+architecture:
+  base_model: google-t5/t5-small
+  revision: df1b051c49625cf57a3d0d8d3863ed4d13564fe4
+  attention_mode: release
+  n_cf: 1
+  projection_layers:
+  - 256
+  - 128
+  projection_dropout: 0.0
+  loss_type: mse
+  n_query: 5
+runtime:
+  micro_batch_cap: 8
+budget:
+  effective_passes: 5
+  max_updates: 150000
+rationale: Retain the released T5-small/query architecture with a smaller 128-D audio AE input and native
+  zero projection dropout. Use separately trained 128-D eSASRec CF features; alpha and beta are fixed
+  starting choices, not inherited optima.
+features:
+  source: shared_author_audio_vectors
+  input_dim: 128
+  fit_scope: train_items_only
+  missing_content: fit_catalog_mean
+  status: validate_at_training_start
+  column: normalized_embed
+  dtype: float32
+cf_training:
+  model: esasrec
+  fit_scope: train_only
+  layers: 2
+  heads: 4
+  dropout: 0.1
+  negatives: 512
+  learning_rate: 0.001
+  effective_passes: 20
+  selection_split: validation
+  max_updates: 150000
+  max_history: 200
+  global_batch_size: 256
+  micro_batch_cap: 8
+batch_layout:
+  history_unit: interactions
+  history_tokens_per_item: 5
+  target_tokens: 0
+  encoder_extra_tokens: 0
+  supervision: next_item
+  native_binding: next_item_prefixes
+  prompt_tokens: resolve_from_pinned_tokenizer

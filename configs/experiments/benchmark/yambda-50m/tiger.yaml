@@ -1,0 +1,71 @@
+# Fixed temporal profile: select duration on validation, then refit once.
+version: 1
+dataset: yambda-50m
+model: tiger
+status: heuristic_unmeasured
+source_config: configs/experiments/reproduction/tiger_preference_discerning.yaml
+max_history: 50
+parameters:
+  learning_rate: 0.0003
+  global_batch_size: 1024
+  weight_decay: 0.01
+  dropout: 0.1
+  sid_positions: 3
+  codebook_size: 256
+  tokenizer_learning_rate: 0.001
+  commitment_weight: 0.25
+  beam_size: 50
+architecture:
+  d_model: 128
+  d_kv: 64
+  d_ff: 1024
+  num_layers: 6
+  num_decoder_layers: 6
+  num_heads: 6
+  feed_forward_proj: relu
+  initialize_codebooks: true
+  n_positions: 201
+runtime:
+  micro_batch_cap: 32
+budget:
+  effective_passes: 5
+  max_updates: 150000
+rationale: Retain the measured Paischer decoder dimensions and codebook initialization instead of changing
+  width and attention geometry together. A 128-D audio input uses a smaller residual RQ-VAE MLP; train-only
+  standardization is retained.
+features:
+  source: shared_author_audio_vectors
+  input_dim: 128
+  fit_scope: train_items_only
+  missing_content: fit_catalog_mean
+  status: validate_at_training_start
+  column: normalized_embed
+  dtype: float32
+tokenizer:
+  algorithm: rqvae
+  fit_scope: train_items_only
+  input_dim: 128
+  collision_policy: expanded_collision_suffix
+  collision_suffix_size: 16384
+  batch_size: 2048
+  max_updates: 50000
+  validation_fraction: 0.05
+  latent_dim: 128
+  hidden_dims:
+  - 256
+  - 128
+  weight_decay: 0.01
+  patience_validations: 20
+  codebook_size: 256
+  semantic_positions: 3
+  selection_split: train_item_holdout_only
+  dropout: 0.1
+  standardize: true
+batch_layout:
+  history_unit: interactions
+  history_tokens_per_item: 4
+  target_tokens: 0
+  encoder_extra_tokens: 1
+  supervision: next_item
+  native_binding: next_item_prefixes
+  decoder_tokens: 5

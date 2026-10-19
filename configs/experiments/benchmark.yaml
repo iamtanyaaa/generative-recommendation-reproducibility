@@ -1,0 +1,47 @@
+# Common policies for new datasets. This is not an author-reproduction profile.
+# The runner validates prepared data, trains dataset-specific adapters and evaluates
+# selected checkpoints under the common temporal protocol.
+protocol: fixed_window_train_catalog_v1
+datasets: [amazon-2014-beauty, amazon-2023-video-games, yelp, yambda-50m]
+data:
+  source: prepared_parquet
+  resplit: false
+  refilter: false
+  train_examples: model_specific_native_windows
+  validation_history: train
+  test_history: train_and_validation
+  evaluation_targets: all_unique_items_in_window
+  repeats: keep
+  seen_items: eligible
+  catalog: train_items
+  primary_scope: warm
+  selection_metric: ndcg@10
+  topk: [5, 10, 20]
+refit:
+  fit: train_and_validation
+  catalog: fitting_items
+  budget: validation_selected_stage_passes
+  test_access: after_fixed_budget_training
+semantics:
+  text_encoder: sentence-transformers/sentence-t5-base
+  revision: fc5d4628481afbbaaacd7af6bb07cf9d3865f781
+  dtype: float32
+  max_length: 256
+  normalize_embeddings: true # Matches prepare-features and the dataset profiles.
+  text_fields:
+    amazon-2014-beauty: [title, brand, categories, description]
+    amazon-2023-video-games: [title, brand, categories, description]
+    yelp: [name, categories, city, state, attributes]
+  excluded_fields: [reviews, review_text, average_rating, rating_number, stars, review_count]
+  fit_scope: train_items
+  per_dataset_shared_embedding_cache: true
+  yambda: prepared_audio_vectors_fit_catalog_mean
+defaults: configs/experiments/benchmark_defaults.yaml
+models:
+  rpg: configs/experiments/reproduction/rpg_beauty.yaml
+  esasrec: configs/experiments/reproduction/esasrec_author_beauty_d64.yaml
+  tiger: configs/experiments/reproduction/tiger_preference_discerning.yaml
+  llada_rec: configs/experiments/reproduction/llada_rec_scientific_h8_w3p5.yaml
+  diffgrm: configs/experiments/reproduction/diffgrm_beauty_fp32_sids.yaml
+  setrec: configs/experiments/reproduction/setrec_author_toys_4gpu.yaml
+  epic: configs/experiments/reproduction/epic_author_beauty.yaml

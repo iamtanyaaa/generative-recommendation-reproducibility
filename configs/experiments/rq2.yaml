@@ -1,0 +1,37 @@
+# One experiment grid: all five strategies, with one shared [4] endpoint.
+# Input paths are supplied explicitly as CLI arguments.
+beam_width: 256
+candidate_budget: 256
+random_seeds: [2024, 2025, 2026, 2027, 2028]
+lambda_grid: [0.0, 0.1, 0.3, 1.0, 3.0, 10.0]
+latency_batch_sizes: [1, 32]
+warmup: 10
+timing_repetitions: 50
+validation_limit: null
+test_limit: null
+setups:
+  beauty_loo:
+    protocol: LOO
+    dataset: Beauty
+    checkpoint_sha256: dc7948c99732d87132793e35e33ab9685c8453895c5cb9026acafa53b5ad7873
+    evaluation_batch_size: 32
+  beauty_gts:
+    protocol: GTS
+    dataset: amazon-2014-beauty
+    checkpoint_sha256: bf5d8db9afa8ed77ca9ae1903be36ab19a4fea3751a2ecb06ea35f01b1f99cdc
+    evaluation_batch_size: 64
+  videogames_gts:
+    protocol: GTS
+    dataset: amazon-2023-video-games
+    checkpoint_sha256: cb72de07874292cb590ebeaee2a0cde2b8bd105a1901a2c729db719e69cf0643
+    evaluation_batch_size: 64
+  yelp_gts:
+    protocol: GTS
+    dataset: yelp
+    checkpoint_sha256: c940ce7f3bd9317bd620a6fa54adabab70635b29b9b73843d1b958c20d937194
+    evaluation_batch_size: 64
+  yambda_gts:
+    protocol: GTS
+    dataset: yambda-50m
+    checkpoint_sha256: 8f4e619debb61b38a2efef1d38512db9144434b967dc8f820dfc37e1af68d0c3
+    evaluation_batch_size: 64

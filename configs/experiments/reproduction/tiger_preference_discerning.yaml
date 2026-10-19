@@ -1,0 +1,110 @@
+# Executable TIGER configs from Meta Preference Discerning, not original T5X TIGER.
+profile: tiger_preference_discerning
+source:
+  repository: https://github.com/facebookresearch/preference_discerning
+  commit: cf2d58f014477ca3702d63c7937289cf3c2f9ade
+  config: configs/setting/TIGER_Beauty.yaml
+seed: 0
+device: cuda
+clearml_project: Non-hierarchical SID decoding
+clearml_upload_selected_checkpoint: true
+precision: float32
+user_buckets: 0
+data:
+  min_reviews: 5
+  max_history: 20 # Total sequence BEFORE split: test history is at most 19 items.
+  context_length: 258
+  require_paper_counts: true
+  text_fields: [title, price, brand, categories]
+  text_recipe: source_meta_map # Literal string fields + attribute carry-forward.
+semantics:
+  encoder: sentence-transformers/sentence-t5-xxl
+  revision: 97f38f2f69860f732f602829da6df76ee5c4c0f9
+  max_length: 256
+  batch_size: 32
+  normalize: false # Sentence-T5's own Normalize module is preserved.
+rqvae:
+  input_dim: 768
+  hidden_dims: [768, 512, 256]
+  latent_dim: 128
+  num_levels: 3
+  codebook_size: 256
+  dropout: 0.1
+  commitment_weight: 0.25
+rqvae_training:
+  optimizer: adamw
+  epochs: 8000
+  batch_size: 2048
+  learning_rate: 0.001
+  weight_decay: 0.1
+  checkpoint_every: 100
+  standardize: true
+  validation_fraction: 0.05
+  split_seed: 42
+model:
+  d_model: 128
+  d_kv: 64
+  d_ff: 1024
+  num_layers: 6
+  num_decoder_layers: 6
+  num_heads: 6
+  dropout_rate: 0.2
+  feed_forward_proj: relu
+  n_positions: 258
+  initialize_codebooks: true
+training:
+  optimizer: adamw
+  batch_size: 256
+  learning_rate: 0.0003
+  weight_decay: 0.035
+  scheduler: cosine
+  warmup_steps: 10000
+  use_amp: true
+  eval_every_epochs: 2
+  patience_epochs: 15
+  selection: best_validation
+  selection_metric: ndcg@10
+  budget: ceil_steps_to_full_epochs
+  encoder_eval_until_first_validation: true # Literal non-null hf_encoder branch.
+evaluation:
+  beam_size: 30
+  batch_size: 32
+  topk: [5, 10]
+  max_new_tokens: 4
+  filter_invalid: true
+  aggregation: batch_mean # User-weighted values also reported as diagnostics.
+datasets:
+  beauty:
+    users: 22363
+    items: 12101
+    training_steps: 200000
+    reference_metrics: {recall@5: 0.0431, ndcg@5: 0.0275, recall@10: 0.0681, ndcg@10: 0.0356}
+    paper_metrics: {recall@5: 0.0454, ndcg@5: 0.0321, recall@10: 0.0648, ndcg@10: 0.0384}
+  sports:
+    users: 35598
+    items: 18357
+    training_steps: 200000
+    overrides:
+      model: {initialize_codebooks: false}
+      training: {learning_rate: 0.0001, patience_epochs: 30}
+      evaluation: {beam_size: 10}
+    reference_metrics: {recall@5: 0.0249, ndcg@5: 0.0158, recall@10: 0.0377, ndcg@10: 0.0199}
+    paper_metrics: {recall@5: 0.0264, ndcg@5: 0.0181, recall@10: 0.0400, ndcg@10: 0.0225}
+  toys:
+    users: 19412
+    items: 11924
+    training_steps: 100000
+    overrides:
+      model: {d_model: 196, d_ff: 1536}
+      training: {warmup_steps: 5000}
+      evaluation: {beam_size: 10}
+    reference_metrics: {recall@5: 0.0375, ndcg@5: 0.0238, recall@10: 0.0600, ndcg@10: 0.0311}
+    paper_metrics: {recall@5: 0.0521, ndcg@5: 0.0371, recall@10: 0.0712, ndcg@10: 0.0432}
+adaptations:
+  framework: repo runtime differs from upstream torch 2.2.2 / transformers 4.41.0
+  encoder_snapshot: upstream does not pin a revision; local pinned Sentence-T5-XXL
+  storage: safe NPZ + weights-only checkpoints; no source pickle dependencies
+  resume: completed epoch resumes at the following epoch; optimizer/scheduler/scaler/RNG restored
+  singleton_batch: preserve residual projection batch dimension
+  collision_overflow: reject suffix 256 because it overlaps EOS
+  unrelated_benchmarks: preference/steering files are unnecessary for plain TIGER recommendation

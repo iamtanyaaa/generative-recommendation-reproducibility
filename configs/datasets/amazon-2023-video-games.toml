@@ -1,0 +1,38 @@
+name = "amazon-2023-video-games"
+protocol = "author_splits"
+expected_input_events = 814586
+timestamp_unit = "ms"
+user_field = "user_id"
+item_field = "parent_asin"
+time_field = "timestamp"
+cold_users = "preserve_author"
+reference = ["https://amazon-reviews-2023.github.io/data_processing/5core.html#absolute-timestamp-splitting"]
+
+[[sources]]
+path = "Video_Games.train.csv.gz"
+sha256 = "7def785f0c13f33d088bf322c725fcd415b6cf7c319998aec628b59ecaee6fe9"
+format = "csv"
+role = "train"
+url = "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/benchmark/5core/timestamp_w_his/Video_Games.train.csv.gz"
+
+[[sources]]
+path = "Video_Games.valid.csv.gz"
+sha256 = "73f0da782dbe5a1f4281420d5b46a12a6abbeb3da02e1a69eff70a8ffb988a24"
+format = "csv"
+role = "validation"
+url = "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/benchmark/5core/timestamp_w_his/Video_Games.valid.csv.gz"
+
+[[sources]]
+path = "Video_Games.test.csv.gz"
+sha256 = "2f555d60e772bf32a83aa2da9b4feaf9d2590b8c663ad7456b28be16119c4689"
+format = "csv"
+role = "test"
+url = "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/benchmark/5core/timestamp_w_his/Video_Games.test.csv.gz"
+
+[[sources]]
+path = "meta_Video_Games.jsonl"
+format = "jsonl"
+role = "metadata"
+id_field = "parent_asin"
+sha256 = "3ad94dfaa8dfed23c5f420aa9ddec415d00f2b8ec9f2d796f487b4b2c4d256de"
+url = "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Video_Games.jsonl.gz"

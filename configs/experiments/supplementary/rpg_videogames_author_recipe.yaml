@@ -1,0 +1,70 @@
+version: 1
+dataset: amazon-2023-video-games
+model: rpg
+retrieval: full_catalog
+source_config: configs/experiments/reproduction/rpg_beauty.yaml
+max_history: 50
+parameters:
+  learning_rate: 0.001
+  global_batch_size: 256
+  dropout: 0.5
+  temperature: 0.03
+  sid_positions: 64
+  codebook_size: 256
+  pca_dim: 128
+architecture:
+  n_embd: 448
+  n_layer: 2
+  n_head: 4
+  n_inner: 1024
+runtime:
+  micro_batch_cap: 64
+  validations_per_pass: 1
+  min_passes_before_stopping: 5.0
+  patience_validations: 20
+  warmup_ratio: 0.1
+  validation_every_updates: 9223372036854775807
+  lr_schedule: cosine
+  warmup_passes: 6.0
+budget:
+  effective_passes: 150
+  max_updates: 9223372036854775807
+rationale: 'Additional validation candidate: author dropout/cosine/patience and 150-pass
+  ceiling. Preserve selected dataset LR/batch/history/SID/PCA and original warmup
+  duration in passes; conditional fresh refit only on validation improvement. Yambda
+  control is provisional among completed candidates.'
+features:
+  source: shared_product_text
+  encoder: sentence-transformers/sentence-t5-base
+  revision: fc5d4628481afbbaaacd7af6bb07cf9d3865f781
+  input_dim: 768
+  recipe: product_title_brand_categories_description_v1
+  max_length: 256
+  normalize: true
+  fit_scope: frozen_metadata_only
+  missing_content: fail_if_missing
+  dtype: float32
+tokenizer:
+  algorithm: opq
+  fit_scope: train_items_only
+  input_dim: 768
+  collision_policy: preserve_native_item_scores_or_mark_ambiguous_generated_tuples_invalid
+  pca_dim: 128
+  opq_iterations: 20
+  kmeans_iterations: 25
+  max_train_items: 100000
+  normalize_after_projection: false
+  codebook_size: 256
+  semantic_positions: 64
+  selection: fixed_training_budget
+  subvector_dim: 2
+  input_projection: pca
+  whiten: true
+batch_layout:
+  history_unit: interactions
+  history_tokens_per_item: 1
+  target_tokens: 0
+  encoder_extra_tokens: 0
+  supervision: next_item
+  native_binding: initial_dense_then_sliding_last_target
+recipe: validation_search_v1

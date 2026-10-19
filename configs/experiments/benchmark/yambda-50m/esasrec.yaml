@@ -1,0 +1,38 @@
+# Fixed temporal profile: select duration on validation, then refit once.
+version: 1
+dataset: yambda-50m
+model: esasrec
+status: heuristic_unmeasured
+source_config: configs/experiments/reproduction/esasrec_author_beauty_d64.yaml
+max_history: 200
+parameters:
+  learning_rate: 0.001
+  global_batch_size: 256
+  weight_decay: 0.0
+  dim: 256
+  layers: 2
+  heads: 4
+  dropout: 0.1
+  negatives: 512
+architecture:
+  ff_multiplier: 4
+  betas:
+  - 0.9
+  - 0.98
+runtime:
+  micro_batch_cap: 8
+budget:
+  effective_passes: 20
+  max_updates: 150000
+rationale: Use a 200-item context, motivated by the official Yambda SASRec baseline. Width 256 and two
+  LiGR blocks are unmeasured capacity hypotheses; 512 uniform negatives and microbatch 8 limit the dense
+  sampled-candidate tensor.
+features:
+  source: item_ids_only
+batch_layout:
+  history_unit: interactions
+  history_tokens_per_item: 1
+  target_tokens: 0
+  encoder_extra_tokens: 0
+  supervision: dense_positions
+  native_binding: dense_transition_windows

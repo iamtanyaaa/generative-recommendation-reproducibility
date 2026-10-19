@@ -1,0 +1,67 @@
+version: 1
+dataset: yelp
+model: rpg
+retrieval: full_catalog
+status: heuristic_unmeasured
+source_config: configs/experiments/reproduction/rpg_beauty.yaml
+max_history: 50
+parameters:
+  learning_rate: 0.003
+  global_batch_size: 64
+  dropout: 0.2
+  temperature: 0.03
+  sid_positions: 32
+  codebook_size: 256
+  pca_dim: 128
+architecture:
+  n_embd: 448
+  n_layer: 2
+  n_head: 4
+  n_inner: 1024
+runtime:
+  micro_batch_cap: 64
+  validations_per_pass: 2
+  min_passes_before_stopping: 3.0
+  patience_validations: 12
+  warmup_ratio: 0.1
+budget:
+  effective_passes: 40
+  max_updates: 100000
+rationale: 'Sparse 100306-item train catalog and 234000 users: retain 448-D native geometry/history 50,
+  use batch 64 for mixed dense/sliding windows, LR 0.003, embedding/attention dropout 0.2 and 10% warmup.
+  Actual label density and updates are bound at training start; catalog size does not justify longer history.'
+features:
+  source: shared_business_text
+  encoder: sentence-transformers/sentence-t5-base
+  revision: fc5d4628481afbbaaacd7af6bb07cf9d3865f781
+  input_dim: 768
+  recipe: business_name_categories_city_state_attributes_v1
+  max_length: 256
+  normalize: true
+  fit_scope: frozen_metadata_only
+  missing_content: fail_if_missing
+  dtype: float32
+tokenizer:
+  algorithm: opq
+  fit_scope: train_items_only
+  input_dim: 768
+  collision_policy: preserve_native_item_scores_or_mark_ambiguous_generated_tuples_invalid
+  pca_dim: 128
+  opq_iterations: 20
+  kmeans_iterations: 25
+  max_train_items: 100000
+  normalize_after_projection: false
+  codebook_size: 256
+  semantic_positions: 32
+  selection: fixed_training_budget
+  subvector_dim: 4
+  input_projection: pca
+  whiten: true
+batch_layout:
+  history_unit: interactions
+  history_tokens_per_item: 1
+  target_tokens: 0
+  encoder_extra_tokens: 0
+  supervision: next_item
+  native_binding: initial_dense_then_sliding_last_target
+recipe: yelp_temporal_fixed_v1

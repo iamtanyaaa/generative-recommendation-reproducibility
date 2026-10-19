@@ -1,0 +1,80 @@
+# Exact released Toys launcher; pinned input identity checked before model loading.
+profile: setrec_sid_repro
+seed: 42
+base_model:
+  repository: google-t5/t5-small
+  revision: df1b051c49625cf57a3d0d8d3863ed4d13564fe4
+data:
+  format: setrec_numpy
+model:
+  attention_mode: release
+  n_cf: 1
+  n_sem: 4
+  n_query: 5
+  alpha: 0.7
+  layers:
+  - 512
+  - 256
+  - 128
+  dropout_prob: 0.0
+  bn: false
+  loss_type: mse
+max_history: 50
+training:
+  batch_size: 512
+  micro_batch_size: 128
+  num_epochs: 30
+  learning_rate: 0.001
+  val_set_size: 2000
+  validation_batch_size: 8
+  warmup_steps: 100
+  weight_decay: 0.0
+  betas:
+  - 0.9
+  - 0.999
+  adam_epsilon: 1.0e-08
+  max_grad_norm: 1.0
+  precision: float16
+  eval_steps: 200
+  logging_steps: 50
+  early_stopping_patience: 10
+  trainer: author_hf
+  world_size: 4
+evaluation:
+  minimum_history_length: 1
+  beta: null
+  beta_candidates:
+  - 0.1
+  - 0.2
+  - 0.3
+  - 0.4
+  - 0.5
+  - 0.6
+  - 0.7
+  - 0.8
+  - 0.9
+  - 1.0
+  selection_metric: recall@5
+  topk:
+  - 5
+  - 10
+  batch_size: 1
+  max_history: null
+  warm_cold: true
+  beta_selection_split: test
+  beta_round_digits: 4
+runtime:
+  cpu_threads: 4
+clearml:
+  project: Non-hierarchical SID decoding
+author_provenance:
+  revision: 2ed9a75ad1ad3784c61bba3c68cbedbe3cfce2d7
+  hyperparameters: 'Exact released Toys launcher example: n_sem=4, alpha=0.7, learning_rate=0.001,
+    seed=42'
+  runtime: Existing project dependencies; author used Torch 2.0.1 / Transformers 4.41.0
+    / Accelerate 0.30.1
+  dataset: Toys supplied dictionaries and cached CF/semantic features
+  input_sha256:
+    data: f1e47cb55a13269ab2e058bc8c1488eb076a6c8f7b314998f5c04a17b99e6061
+    cf: ac13380d1e30c6a57411fb7137cdd054a606777f3de00916dc6c2dcd4500181b
+    semantics: 216e2d8bb2352d3462ae178bc62b55e6d71fa6096b8a8efcc4a529c2b355bc3d

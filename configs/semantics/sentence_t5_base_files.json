@@ -1,0 +1,109 @@
+{
+  "repository": "sentence-transformers/sentence-t5-base",
+  "revision": "fc5d4628481afbbaaacd7af6bb07cf9d3865f781",
+  "source": "https://huggingface.co/api/models/sentence-transformers/sentence-t5-base/revision/fc5d4628481afbbaaacd7af6bb07cf9d3865f781?blobs=true",
+  "required": [
+    "1_Pooling/config.json",
+    "2_Dense/config.json",
+    "config.json",
+    "config_sentence_transformers.json",
+    "modules.json",
+    "sentence_bert_config.json",
+    "special_tokens_map.json",
+    "spiece.model",
+    "tokenizer.json",
+    "tokenizer_config.json"
+  ],
+  "weight_alternatives": [
+    [
+      "model.safetensors",
+      "pytorch_model.bin"
+    ],
+    [
+      "2_Dense/model.safetensors",
+      "2_Dense/pytorch_model.bin"
+    ]
+  ],
+  "files": {
+    ".gitattributes": {
+      "bytes": 1229,
+      "git_blob_sha1": "2bf99854609538f90af03c921c41a0cbde670b2f"
+    },
+    "1_Pooling/config.json": {
+      "bytes": 190,
+      "git_blob_sha1": "4e09f293dfe90bba49f87cfe7996271f07be2666"
+    },
+    "2_Dense/config.json": {
+      "bytes": 115,
+      "git_blob_sha1": "145b627d7a75afe7a76d3e0153749b2f9db1859d"
+    },
+    "2_Dense/model.safetensors": {
+      "bytes": 2359416,
+      "sha256": "0a6d7cd055587034fc62b37fb66ec1b525b5ff4ce6964c3aef9c4d3388fa7aaf"
+    },
+    "2_Dense/pytorch_model.bin": {
+      "bytes": 2360171,
+      "sha256": "9319f42e32d06c3e599b0d0d2aeb23bdeacfe71d019238d86d6413a778be8c1d"
+    },
+    "2_Dense/rust_model.ot": {
+      "bytes": 2360792,
+      "sha256": "96703517dd0657750693da5fa2644255895f0b7a94cb6eff07fc7913ea1d17bc"
+    },
+    "README.md": {
+      "bytes": 1777,
+      "git_blob_sha1": "585780b63bb3c840c747ded25c3ac95eaf192976"
+    },
+    "config.json": {
+      "bytes": 1386,
+      "git_blob_sha1": "13d54a79e334e758c9e707c755eb84ef34bb6b44"
+    },
+    "config_sentence_transformers.json": {
+      "bytes": 122,
+      "git_blob_sha1": "96cafb1a99306435fd68448f16fb5adf3ea49a6d"
+    },
+    "convert.ipynb": {
+      "bytes": 74591,
+      "git_blob_sha1": "922ec6515fe308a2840d55cf048dd0acc8f07abf"
+    },
+    "convert_to_fp16.py": {
+      "bytes": 198,
+      "git_blob_sha1": "7f929e458c24e13d223f6586a0fc6d3d4f1a7fcf"
+    },
+    "model.safetensors": {
+      "bytes": 219268776,
+      "sha256": "bb38b5739d7360837bd928e9483f975594cb849ccc22c03e089daf3f336e3adc"
+    },
+    "modules.json": {
+      "bytes": 461,
+      "git_blob_sha1": "678c8bb71e6e7258ef1338d8439a42c4f0a54ac4"
+    },
+    "pytorch_model.bin": {
+      "bytes": 219303530,
+      "sha256": "3b91bd3ded13728f29297a9f2ee2a809acd211f52271a857488e491c4c345208"
+    },
+    "rust_model.ot": {
+      "bytes": 537243343,
+      "sha256": "28b6aa159f1fa72f242a5e11dc25b38d4e3289cd5e86a6fa5f8a9a855e47ae27"
+    },
+    "sentence_bert_config.json": {
+      "bytes": 53,
+      "git_blob_sha1": "59d594003bf59880a884c574bf88ef7555bb0202"
+    },
+    "special_tokens_map.json": {
+      "bytes": 1786,
+      "git_blob_sha1": "881bdbffc06e471924ecea57f962bc5f8e2a9f21"
+    },
+    "spiece.model": {
+      "bytes": 791656,
+      "sha256": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86"
+    },
+    "tokenizer.json": {
+      "bytes": 1387554,
+      "git_blob_sha1": "e7a70b5d1de022d917e9b9fbe66f4cf3ce2348ee"
+    },
+    "tokenizer_config.json": {
+      "bytes": 1923,
+      "git_blob_sha1": "2de6c1b26a1bce0469edb96d44e44dc4016c9882"
+    }
+  }
+}

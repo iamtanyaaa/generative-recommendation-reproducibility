@@ -1,0 +1,74 @@
+version: 1
+dataset: amazon-2014-beauty
+model: maskgr
+status: heuristic_unmeasured
+source_config: configs/experiments/reproduction/maskgr_author_beauty_4gpu.yaml
+max_history: 20
+parameters:
+  learning_rate: 0.001
+  global_batch_size: 128
+  weight_decay: 0.001
+  dropout: 0.25
+  sid_positions: 4
+  codebook_size: 256
+  generation_steps: 5
+  beam_size: 50
+architecture:
+  num_positions: 5
+  embedding_dim: 128
+  n_heads: 8
+  feedforward_dim: 3072
+  n_layers: 8
+  max_tokens: 105
+  projection: true
+  loss_reduction: weight_mean
+  beam_score_dtype: float32
+  unmasking_type: top-prob
+  unmasking_temperature: 0.01
+runtime:
+  micro_batch_cap: 32
+  validations_per_pass: 1
+  min_passes_before_stopping: 10.0
+  patience_validations: 20
+budget:
+  effective_passes: 100
+  max_updates: 60000
+rationale: Disjoint all-token windows supervise multiple items, so batch 512 is not comparable to a 512-target
+  prefix batch. Use batch 128 and LR 0.001 for more optimizer updates
+  per pass on sparse Beauty. Retain history 20, dropout 0.25, 128-D/eight-layer capacity, GRID geometry,
+  projected decoding and native weight-mean loss.
+features:
+  source: shared_product_text
+  encoder: sentence-transformers/sentence-t5-base
+  revision: fc5d4628481afbbaaacd7af6bb07cf9d3865f781
+  input_dim: 768
+  recipe: product_title_brand_categories_description_v1
+  max_length: 256
+  normalize: true
+  fit_scope: frozen_metadata_only
+  missing_content: fail_if_missing
+  dtype: float32
+tokenizer:
+  algorithm: grid
+  fit_scope: train_items_only
+  input_dim: 768
+  collision_policy: append_native_collision_suffix_reject_vocabulary_overflow
+  semantic_codebooks: 4
+  normalize_residuals: true
+  learning_rate: 0.5
+  batch_size: 2048
+  max_epochs: 100
+  max_updates: 4000
+  codebook_size: 256
+  semantic_positions: 4
+  selection: fixed_training_budget
+  init_buffer_size: 2048
+  precision: float32
+batch_layout:
+  history_unit: interactions
+  history_tokens_per_item: 5
+  target_tokens: 5
+  encoder_extra_tokens: 0
+  supervision: dense_positions
+  native_binding: all_token_windows
+recipe: temporal_dataset_review_v3

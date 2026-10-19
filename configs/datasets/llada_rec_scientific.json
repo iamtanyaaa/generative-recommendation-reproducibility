@@ -1,0 +1,63 @@
+{
+  "format": "sidrec_author_dataset_v1",
+  "dataset": "Amazon Reviews 2023",
+  "category": "Industrial_and_Scientific",
+  "profile": "5core/last_out_w_his",
+  "author_repository": "https://github.com/TengShi-RUC/LLaDA-Rec",
+  "author_commit": "83dbcd6061da9266adcd8f68b16d1de7cc2612f3",
+  "files": {
+    "Industrial_and_Scientific.train.csv.gz": {
+      "source_url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/benchmark/5core/last_out_w_his/Industrial_and_Scientific.train.csv.gz",
+      "size_bytes": 7129893,
+      "sha256": "132fea283cae097a9a4980ce6d4b44371f8b2bb38763c620dcb9458962347f0f",
+      "compression": "gzip",
+      "rows": 310977
+    },
+    "Industrial_and_Scientific.valid.csv.gz": {
+      "source_url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/benchmark/5core/last_out_w_his/Industrial_and_Scientific.valid.csv.gz",
+      "size_bytes": 3473533,
+      "sha256": "41414bdd6308edd619989fc347864ac6c359e1de4868cb719dd13889ca105877",
+      "compression": "gzip",
+      "rows": 50985
+    },
+    "Industrial_and_Scientific.test.csv.gz": {
+      "source_url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/benchmark/5core/last_out_w_his/Industrial_and_Scientific.test.csv.gz",
+      "size_bytes": 3747446,
+      "sha256": "4c5479c4340ea6aef9bc39fe9a54782cfa81046f10a844c4955df35678ebd340",
+      "compression": "gzip",
+      "rows": 50985
+    },
+    "meta_Industrial_and_Scientific.jsonl.gz": {
+      "source_url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Industrial_and_Scientific.jsonl.gz",
+      "size_bytes": 281523932,
+      "sha256": "0beb251cec166347a3ec3ef23e55ec89f7fb27a6e8e9a0737d6b34cdc184ebcb",
+      "compression": "gzip"
+    }
+  },
+  "verified_statistics": {
+    "train": {
+      "rows": 310977,
+      "empty_history": 50985,
+      "users": 50985,
+      "sha256": "132fea283cae097a9a4980ce6d4b44371f8b2bb38763c620dcb9458962347f0f"
+    },
+    "valid": {
+      "rows": 50985,
+      "empty_history": 0,
+      "users": 50985,
+      "sha256": "41414bdd6308edd619989fc347864ac6c359e1de4868cb719dd13889ca105877"
+    },
+    "test": {
+      "rows": 50985,
+      "empty_history": 0,
+      "users": 50985,
+      "sha256": "4c5479c4340ea6aef9bc39fe9a54782cfa81046f10a844c4955df35678ebd340"
+    },
+    "users": 50985,
+    "items": 25848,
+    "interactions": 412947,
+    "training_examples": 259992,
+    "short_users": 0
+  },
+  "preprocessing": "Official CSV splits preserved unchanged. Decompress inputs before the native loader; it reconstructs longest user sequences and native leave-one-out prefixes. Metadata is the full unfiltered official category archive. Embeddings and SIDs are not included."
+}

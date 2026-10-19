@@ -1,0 +1,39 @@
+# Native author recipe with d64, pinned by Spotify Table 1 clean-room reproduction.
+profile: esasrec_author_beauty_loo_d64
+seed: 32
+runtime:
+  cpu_threads: 4
+clearml:
+  project: scientific-reproduction
+clearml_upload_selected_checkpoint: true
+data:
+  source: RUCAIBox/CIKM2020-S3Rec/data/Beauty.txt
+  source_sha256: 226cce9c3105299ca0db9615d7d3fb32b3175e90da43100ae352599f0f0107b8
+  protocol: author_s3rec_leave_one_out
+  preprocessing: preserve_source_order_and_duplicates
+  outer_test_filter: cold_users_cold_items_and_seen_targets
+  validation: last_pre_test_item_all_users
+model:
+  dim: 64
+  layers: 1
+  heads: 1
+  dropout: 0.2
+  ff_multiplier: 4
+  max_history: 50
+training:
+  epochs: 200
+  patience: 50
+  batch_size: 128
+  negatives: 256
+  lr: 0.001
+  betas:
+  - 0.9
+  - 0.98
+  precision: float32
+  selection_metric: recall@10
+evaluation:
+  topk:
+  - 5
+  - 10
+  batch_size: 256
+  max_history: 50

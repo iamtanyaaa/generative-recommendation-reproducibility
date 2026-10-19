@@ -1,0 +1,362 @@
+# Five validation candidates: a 2x2 grid, then its winner with alternate history.
+# Run with: python -m benchmark.run search --model ... --data ... --output ...
+version: 1
+status: executable_unmeasured
+review_date: '2026-10-10'
+base_revision: 54e461f
+base_profile: configs/experiments/benchmark/{dataset}/{model}.yaml
+fixed_references: [esasrec, tiger]
+excluded: []
+followups:
+  rpg_beauty:
+    model: rpg
+    dataset: amazon-2014-beauty
+    scope: supplementary_search_after_the_initial_budget
+    selection_trainings: 4
+    previous_selection_trainings: 5
+    previous_refits: 1
+    cumulative_selection_trainings: 9
+    cumulative_refits: 2
+    evidence:
+      paper: https://arxiv.org/html/2506.05781
+      location: Section 3.1; Section 3.5.1 Figure 4; Appendix B Table 6
+      author_model: https://github.com/facebookresearch/RPG_KDD2025/blob/main/genrec/models/RPG/config.yaml
+      author_trainer: https://github.com/facebookresearch/RPG_KDD2025/blob/main/genrec/trainer.py
+    observations:
+      metric: validation_warm_ndcg@10
+      lr_0_003_sid32_history50: 0.013262083101553416
+      lr_0_003_sid32_history20: 0.013432104458116935
+      lr_0_01_sid32_history50: 0.010755209094899123
+    rationale: >-
+      Extend the paper's learning-rate and SID-length axes around our validation
+      winner: LR 0.001/0.003 and SID32/64, with history 20. Candidate 3 repeats
+      the previous winner as a control. Omit an alternate-history candidate:
+      history 50 has already slightly lost to 20 here, so spend this follow-up
+      budget on the two author-supported axes rather than extrapolating to 100.
+      Keep temperature 0.03 because every published dataset winner uses it.
+      Keep the existing linear decay and 10% warmup to isolate the selected axes;
+      this shared temporal schedule is an engineering choice, not evidence of
+      superiority over the author's cosine/10000-step warmup. Preserve native
+      windows, losses, full-catalog scoring, the shared encoder and PCA128.
+      Report this as extra tuning after the original five-candidate comparison;
+      historical test results have already been observed. Select by validation only.
+    grid:
+      values: [[0.001, 0.003], [32, 64]]
+      fixed:
+        parameters.global_batch_size: 256
+        parameters.dropout: 0.5
+        parameters.temperature: 0.03
+        parameters.codebook_size: 256
+        architecture.n_layer: 2
+        architecture.n_head: 4
+        max_history: 20
+        budget.effective_passes: 100
+        runtime.warmup_ratio: 0.1
+        runtime.validations_per_pass: 1
+        runtime.min_passes_before_stopping: 10.0
+        runtime.patience_validations: 20
+selection:
+  trials_per_model_dataset: 5
+  final_refits_per_model_dataset: 1
+  total_pipelines_per_model_dataset: 6
+  budget_unit: complete_training_pipeline
+  seed: 2024
+  metric: validation_warm_ndcg@10
+  direction: maximize
+  eligible_winner: completed_with_finite_positive_validation_score
+  tie_break: lowest_candidate_number
+  grid_candidate_order: [[0, 0], [0, 1], [1, 0], [1, 1]]
+  fifth_candidate:
+    parent: best_validation_candidate_among_1_to_4
+    change: max_history_to_dataset_alternate_history
+    initialization: fresh_weights_and_optimizer_same_seed
+    retain: all_parent_hyperparameters_except_history_and_derived_shapes
+    stage_policy: refit_any_prerequisite_whose_inputs_or_context_changed
+    selection: compare_all_five_by_the_same_validation_metric
+  train_refit_flag: false
+  winner_refit: fresh_train_plus_validation_with_selected_per_stage_passes
+  test_access: winning_refit_only
+  historical_test_exposure: previous_exploratory_results_already_observed
+  reporting: all_candidate_validation_scores_and_resolved_configs
+execution:
+  precision: float32
+  world_size: 1
+  preserve: [prepared_splits, item_ids, semantic_encoder, native_losses, native_decoding]
+  pass_ceilings: inherit_each_base_profile_and_each_auxiliary_stage
+  # Resolve from real training windows before launching. Within one pair,
+  # batch may change updates but must not silently change the pass ceiling.
+  max_updates: at_least_ceil_stage_windows_over_batch_times_stage_pass_ceiling
+  warmup: same_profile_ratio_of_the_resolved_schedule_within_each_pair
+  validation: same_explicit_pass_fraction_cadence_within_each_pair
+  stopping: same_minimum_passes_and_patience_in_pass_units_within_each_pair
+  prerequisite_reuse: verified_phase_specific_cache
+  cache_identity: [fit_split, catalog, item_mapping, features, recipe, seed, source_bytes, runtime]
+  refit_prerequisites: rebuild_on_train_plus_validation
+  rng: reset_main_training_seed_after_prerequisite_fit_or_load
+  memory: native_batch_allocation_failures_stop_search
+  failure_policy: record_failures_and_stop_for_review_without_silent_replacement_trials
+  history_scope: >-
+    Count interactions, not SID tokens. Use the same limit in training, validation
+    and final refit/test. Preserve native window generation, padding and losses;
+    changed history can also change window counts and auxiliary loss normalization.
+    MaskGR max_tokens=(max_history+1)*num_positions. EPIC backbone and adapter use
+    the candidate context; SETRec CF keeps its separately fixed context.
+evidence:
+  sid_repro:
+    paper: https://arxiv.org/html/2609.24430
+    revision: 26a0cc7a2ab174621e3252b9a0c4d33c6978bc88
+    settings: https://github.com/layingfish/SID-Repro/blob/26a0cc7a2ab174621e3252b9a0c4d33c6978bc88/configs/tokenizer/main_table_tokenizers.yaml
+    launcher: https://github.com/layingfish/SID-Repro/blob/26a0cc7a2ab174621e3252b9a0c4d33c6978bc88/experiments/rq1/run.py
+    diffgrm_defaults: https://github.com/layingfish/SID-Repro/blob/26a0cc7a2ab174621e3252b9a0c4d33c6978bc88/baselines/ref06/genrec/models/DIFF_GRM/config.yaml
+    overlap: [rpg, diffgrm, setrec]
+    absent: [llada_rec, epic, maskgr]
+    published_recipes:
+      rpg: {learning_rate: 0.001, sid_positions: 64, batch: 256, history: 50, input_dim: 768, pca: false}
+      diffgrm: {learning_rate: 0.003, batch: 1024, history: 50, hidden: 256, encoder_layers: 2, decoder_layers: 2, ffn: 512}
+      setrec: {learning_rate: 0.001, semantic_queries: 4, alpha: 0.7, batch: 512}
+    scope: >-
+      These are published RQ1 settings/launcher defaults for Yelp and Video Games,
+      not verified winning configurations from an exhaustive dataset-specific sweep.
+      Section 4.4 explicitly limits tuning claims. RQ3 varies a controlled T5
+      backbone and cannot establish optimal native RPG or DiffGRM hidden widths.
+    transfer: >-
+      Keep our prepared cohorts, seen-item eligibility, no popularity refill,
+      FP32, validation metric, warmup/decay and native benchmark variants. RPG retains
+      PCA128 and full-catalog scores; DiffGRM retains its measured 1/4-layer FFN1024
+      backbone and identical validation/test beams. SETRec keeps our CF binding.
+      Thus these grids are informed by SID-Repro, not reproductions of its runs.
+  interpretation: >-
+    Model-specific axes follow original sensitivity studies below. Exact temporal
+    ranges and alternate-history choices are predeclared transfer hypotheses,
+    not measured optima or a claim that these are globally the most important knobs.
+datasets:
+  amazon-2014-beauty: {train_events: 138723, train_users: 19616, train_items: 11477}
+  amazon-2023-video-games: {train_events: 736827, train_users: 91562, train_items: 22976}
+  yelp: {train_events: 2799778, train_users: 234000, train_items: 100306}
+  yambda-50m: {train_events: 28524173, train_users: 9111, train_items: 276259}
+models:
+  rpg:
+    axes: [parameters.learning_rate, parameters.sid_positions]
+    evidence: https://arxiv.org/html/2506.05781
+    evidence_location: Section 3.5.1 Figure 4; Appendix B Table 6
+    rationale: >-
+      The published best SID lengths differ by dataset (16/32/16/64), while all
+      best temperatures are 0.03. Prioritize LR and SID length over an unsupported
+      hidden-width sweep. Longer SIDs change quantization, capacity and scoring work.
+    fixed:
+      parameters.temperature: 0.03
+      parameters.pca_dim: 128
+      architecture.n_embd: 448
+      architecture.n_inner: 1024
+      runtime.warmup_ratio: 0.1
+    derived:
+      tokenizer.semantic_positions: parameters.sid_positions
+      tokenizer.subvector_dim: parameters.pca_dim / parameters.sid_positions
+    datasets:
+      amazon-2014-beauty:
+        values: [[0.003, 0.01], [16, 32]]
+        fixed: {parameters.global_batch_size: 256, max_history: 50}
+        alternate_history: 20
+      amazon-2023-video-games:
+        values: [[0.001, 0.003], [32, 64]]
+        fixed: {parameters.global_batch_size: 256, max_history: 50}
+        alternate_history: 20
+      yelp:
+        values: [[0.001, 0.003], [32, 64]]
+        fixed: {parameters.global_batch_size: 256, max_history: 50}
+        alternate_history: 20
+      yambda-50m:
+        values: [[0.0003, 0.001], [32, 64]]
+        fixed: {parameters.global_batch_size: 1024, max_history: 100}
+        alternate_history: 200
+    notes: >-
+      Batch 256 on sparse cohorts returns to the native/exercised reference;
+      later batch 32/64 proposals were unmeasured. Start at history 50/50/50/100,
+      residual dropout zero, PCA128 and codebook256. Equal input vectors remain
+      equal regardless of SID length. These are whole-method RQ1 variants.
+      Video Games/Yelp include the released LR0.001/SID64 pair; PCA and retrieval
+      differences are deliberately retained, not attributed to LR or SID length.
+  diffgrm:
+    axes: [parameters.learning_rate, architecture.n_embd]
+    evidence: https://arxiv.org/html/2510.21805v2
+    evidence_location: Section 4.5.3; Appendix B Table 7; Appendix G Figure 6
+    rationale: >-
+      Authors sweep hidden width 64 through 1024; Beauty/Sports saturate near 256,
+      while Toys benefits from larger width. The exact temporal ranges below are
+      hypotheses anchored to that sweep, not measured optima.
+    fixed:
+      architecture.n_inner: 1024
+      architecture.n_head: 4
+      architecture.encoder_n_layer: 1
+      architecture.decoder_n_layer: 4
+      architecture.ocn: legacy
+      parameters.beam_size: 256
+      runtime.warmup_ratio: 0.05
+    datasets:
+      amazon-2014-beauty:
+        values: [[0.003, 0.01], [128, 256]]
+        fixed: {max_history: 50}
+        alternate_history: 20
+      amazon-2023-video-games:
+        values: [[0.001, 0.003], [256, 512]]
+        fixed: {max_history: 50}
+        alternate_history: 20
+      yelp:
+        values: [[0.001, 0.003], [256, 512]]
+        fixed: {max_history: 50}
+        alternate_history: 20
+      yambda-50m:
+        values: [[0.0003, 0.001], [256, 512]]
+        fixed: {max_history: 100}
+        alternate_history: 200
+    notes: >-
+      FFN1024 stays fixed, as in the reported width study. Model hidden width is
+      independent of semantic input/PCA width; do not resize OPQ or change four
+      SID positions. Keep guided masking, smoothing and dropout from each base.
+      The unused native temperature field is not a search parameter.
+  llada_rec:
+    axes: [architecture.n_layers, parameters.history_mask_weight]
+    evidence: https://arxiv.org/html/2511.06254v1
+    evidence_location: Section 5.4.4 Figure 6; Table 4; official domain configurations
+    rationale: >-
+      History-loss weighting has direct sensitivity/ablation evidence. Released
+      domains use four or six layers, while width256 stays fixed. Test depth and
+      history supervision rather than widening the model without source evidence.
+    fixed:
+      parameters.learning_rate: 0.001
+      architecture.d_model: 256
+      architecture.n_heads: 8
+      architecture.n_kv_heads: 8
+    datasets:
+      amazon-2014-beauty:
+        values: [[4, 6], [1.0, 3.5]]
+        fixed: {max_history: 20}
+        alternate_history: 50
+      amazon-2023-video-games:
+        values: [[4, 6], [2.0, 5.0]]
+        fixed: {architecture.temperature: 1.0, max_history: 20}
+        alternate_history: 50
+      yelp:
+        values: [[4, 6], [1.0, 3.5]]
+        fixed: {max_history: 20}
+        alternate_history: 50
+      yambda-50m:
+        values: [[4, 6], [1.0, 3.0]]
+        fixed: {max_history: 50}
+        alternate_history: 100
+    notes: >-
+      Start at histories20/20/20/50 and retain batches256/256/512/1024. Video Games
+      temperature1.0 follows the released Game recipe instead of the inherited
+      Scientific0.3; it affects training and decoding, is fixed across all five,
+      and has no measured temporal result. Other domains retain temperature0.3.
+  epic:
+    axes: [parameters.learning_rate, architecture.recent_k]
+    evidence: https://arxiv.org/html/2609.03522v1
+    evidence_location: Section 5.3; Section 6.3; released adapter configurations
+    rationale: >-
+      Authors vary adapter LR and recent-history K; the transition-memory ablation
+      matters more than the SID-kernel ablation. K changes adapter training and
+      inference context. Fix the soft-view backbone to avoid four costly backbone
+      architecture searches; candidate5 retrains that backbone at the new context.
+      Additional kernel weights remain fixed.
+    fixed:
+      architecture.d_model: 256
+      architecture.n_layers: 6
+      architecture.adapter_hidden_dim: 128
+    datasets:
+      amazon-2014-beauty:
+        values: [[0.001, 0.003], [2, 8]]
+        fixed: {max_history: 20}
+        alternate_history: 50
+      amazon-2023-video-games:
+        values: [[0.0005, 0.001], [2, 8]]
+        fixed: {max_history: 20}
+        alternate_history: 50
+      yelp:
+        values: [[0.0005, 0.001], [2, 8]]
+        fixed: {max_history: 20}
+        alternate_history: 50
+      yambda-50m:
+        values: [[0.0001, 0.0003], [5, 20]]
+        fixed: {max_history: 50}
+        alternate_history: 100
+    notes: >-
+      Keep base backbone LR, support size, feedback strength, losses, beams and
+      recipe subset schedule fixed. The author backbone is not interchangeable
+      with the standalone LLaDA winner. bind_profile routes adapter LR to its stage.
+      Source-backed values and Yambda extrapolations must be reported separately.
+  setrec:
+    axes: [parameters.semantic_queries, parameters.alpha]
+    evidence: https://arxiv.org/html/2502.10833v2#S4.SS3.SSS5
+    evidence_location: Section 4.3.5 Figure 9; Section 4.1.3; Equation 7
+    rationale: >-
+      Both semantic query count and AE reconstruction weight have direct author
+      sensitivity studies. T5-small's pretrained width stays512. Query count changes
+      semantic capacity without replacing the pretrained backbone or CF model.
+    fixed: {parameters.beta: 0.5}
+    datasets:
+      amazon-2014-beauty:
+        values: [[2, 4], [0.3, 0.7]]
+        fixed: {parameters.learning_rate: 0.001, max_history: 50}
+        alternate_history: 20
+      amazon-2023-video-games:
+        values: [[2, 4], [0.3, 0.7]]
+        fixed: {parameters.learning_rate: 0.001, max_history: 50}
+        alternate_history: 20
+      yelp:
+        values: [[2, 4], [0.3, 0.7]]
+        fixed: {parameters.learning_rate: 0.001, max_history: 50}
+        alternate_history: 20
+      yambda-50m:
+        values: [[2, 4], [0.1, 0.3]]
+        fixed: {parameters.learning_rate: 0.0003, max_history: 50}
+        alternate_history: 100
+    notes: >-
+      Alpha weights reconstruction, not CF/semantic ranking fusion. Native ranking
+      sums semantic scores, so N also changes their aggregate weight at fixed beta.
+      N2/4 means3/5 continuous vectors per item including CF; both remain one-shot.
+      bind_profile derives n_query, token expansion and CF width. Yambda's lower
+      alpha is a hypothesis about128D audio reconstruction scale, not author evidence.
+      Full coupled training batch cannot be reduced through micro_batch_cap.
+      Yelp LR0.001 replaces the unsupported0.0005 starting guess with the released
+      SID-Repro value. Text grids include N4/alpha0.7; batches512/256/256 retain
+      our memory-conscious starting choices rather than claiming source equality.
+  maskgr:
+    axes: [parameters.learning_rate, parameters.global_batch_size]
+    evidence: https://arxiv.org/html/2511.23021v2#S4.SS5
+    evidence_location: Section 4.1; Section 4.5; Appendix A.1; released training config
+    rationale: >-
+      The paper has no width/FFN sensitivity study. Old Beauty validation peaked
+      at pass94/100 with only40 updates/pass, which does not support a diagnosis
+      of early overfitting. LR and all-token window batch test optimization granularity.
+      This axis choice is a training-diagnostic hypothesis, not an author ranking.
+    fixed:
+      architecture.embedding_dim: 128
+      architecture.feedforward_dim: 3072
+      architecture.n_layers: 8
+      architecture.n_heads: 8
+    datasets:
+      amazon-2014-beauty:
+        values: [[0.001, 0.003], [128, 512]]
+        fixed: {max_history: 20}
+        alternate_history: 50
+      amazon-2023-video-games:
+        values: [[0.0005, 0.001], [128, 256]]
+        fixed: {max_history: 20}
+        alternate_history: 50
+      yelp:
+        values: [[0.0005, 0.001], [128, 256]]
+        fixed: {max_history: 20}
+        alternate_history: 50
+      yambda-50m:
+        values: [[0.0003, 0.001], [256, 512]]
+        fixed: {max_history: 50, tokenizer.collision_suffix_size: 16384}
+        alternate_history: 100
+        status: requires_runtime_audit
+        reason: Expanded suffix implemented; check actual fitting-catalog collisions and GPU memory
+    notes: >-
+      Fix GRID geometry, native corruption U[0,1], five target positions including
+      suffix, projection and beam50. Start at histories20/20/20/50; keep pass ceilings
+      100/60/60/20. Compute update limits from actual all-token windows for each batch.
+      Yambda expands only the collision suffix to 16384; semantic codebooks and five
+      positions stay fixed across candidates, including the alternate history.

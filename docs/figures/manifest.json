@@ -1,0 +1,14 @@
+{
+  "model_dataset_pairs": 32,
+  "selection_policy": "Highest warm-test NDCG@10 among eligible comparable completed runs; Recall from the same checkpoint. Posthoc test selection.",
+  "files": {
+    "accuracy.json": "f011b67b739c4e8c189c4687316eeb448aee8bad97a90dec40b249c03035d0f4",
+    "diagnostics.json": "e06e52ae43da0c81d91050180331fe5ef02ea5144c7f838da19b6cccf4b2d58e",
+    "rq1-complementarity.pdf": "a0691a5f1965074f1412babcb2e11f5c4854065d1f9efe805d0df28aeb0aaa4b",
+    "rq1-complementarity.png": "a458bedfe48870bd84b12bbc53900ccf79d040659d7363c277ad60b8520202e2",
+    "rq1-main-results.pdf": "4e8120ceb25317317dcbf095db63ea66e2923ff9245c886d1743aab9c623dc42",
+    "rq1-main-results.png": "f000aea191773501efdffa275bf86758f1f8c1ba08b6cd73ac0da2b54f34f638",
+    "rq1-popularity.pdf": "2c7d05fc07792b310dc32727cb6c380b4a5a572a90f866e47a8da0e77c38d739",
+    "rq1-popularity.png": "dcc778076cc68bee787bbc9e719ef710613589159b919b152357d1ea6002227d"
+  }
+}
