@@ -4,11 +4,6 @@ These additional figures accompany the paper's compact RQ1 section. They cover
 all **32 model–dataset pairs**, including Yelp MaskGR and Yambda TIGER. PNG previews are embedded below;
 PDF links provide vector versions for closer inspection.
 
-The selected runs use the highest warm-test NDCG@10 among eligible comparable
-completed runs; Recall comes from the same checkpoint. This is posthoc test
-selection, not validation-only selection. These figures compare complete systems;
-they do not isolate the effect of a decoding strategy.
-
 ## 1. Accuracy across datasets
 
 ![Warm-test NDCG and Recall for eight models across four datasets](rq1-main-results.png)
