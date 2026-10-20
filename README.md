@@ -29,7 +29,9 @@ stage runs as a non-root user and excludes Poetry's installation environment.
 The runtime includes a C/C++ compiler for Triton's GPU kernels. Datasets,
 pretrained weights and trained checkpoints are supplied separately.
 
-Build locally for Linux amd64; `sidrec:review` is the local image name:
+Build the Linux x86-64 container below (`sidrec:review` is its local image name).
+On Windows, use Docker Desktop with the WSL2 backend and run these Bash commands
+in a WSL terminal. GPU execution requires a supported NVIDIA GPU and driver.
 
 ```bash
 docker build --platform linux/amd64 -t sidrec:review .
@@ -270,12 +272,4 @@ ruff format --check .
 Tests use small local fixtures; upstream comparisons require optional source
 checkouts. [Test instructions](tests/README.md) describe the environment and skips.
 
-## 8. Reproduction scope and licenses
-
-Trained checkpoints are not bundled. Model guides describe required public inputs
-and differences from the original releases. Small pipeline tests check execution
-and numerical behavior; they do not reproduce full-training accuracy.
-
-Upstream sources are recorded in [reproduced/sources.json](reproduced/sources.json).
-[LICENSES.md](LICENSES.md) preserves their licenses and notices, including applicable
-non-commercial restrictions. Dataset and pretrained-weight terms apply separately.
+See [LICENSES.md](LICENSES.md) for upstream licenses and usage restrictions.

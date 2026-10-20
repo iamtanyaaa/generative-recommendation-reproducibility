@@ -101,21 +101,4 @@ The released test-set beta sweep is retained; it must not be used in our tempora
 The native test-set sweep is part of the released recipe, not a validation-only
 model selection procedure. The benchmark uses its own explicit selection policy.
 
-## Local verification
-
-```bash
-python -m unittest discover -s tests/integration -p test_setrec_local_pipeline.py -v
-python -m unittest discover -s tests/unit -p 'test_setrec_*.py' -v
-```
-
-The public fetch/export path is covered with local Git fixtures. Public Toys
-download, split preparation and feature conversion also completed in the startup
-check. The training input-hash guards remain enabled; successful conversion alone
-does not establish successful four-GPU training or reproduction of the metrics.
-
-The offline pipeline fixture imports synthetic dictionaries/features, trains a
-small real T5 on CPU, reloads the checkpoint and rejects modified inputs. It does
-not verify the four-GPU trajectory or reproduce the table above. Optional
-source parity checks are in `tests/regression/test_setrec_reference.py`.
-
 [Source](https://github.com/Linxyhaha/SETRec) · [Source pins](../sources.json) · [Licenses](../../LICENSES.md).

@@ -82,33 +82,9 @@ identity. Keep the prepared data and fixed SID file with the checkpoint.
 
 ## Notes
 
-One run is compared with the paper's five-run mean. This workflow reproduces
-training from the published SID mapping. It does **not** reproduce that mapping's
-encoder/quantizer fitting. The upstream release documents a Sentence-T5 +
-MultiHeadVQVAE training route, but explicitly treats a newly fitted tokenizer as
-a different representation. Our native profile therefore uses its exact
-released mapping rather than claiming bitwise regeneration of those SIDs. Its 12,101 items have 12,094
-unique four-code tuples; complete collisions are retained, and ambiguous tuples
-receive no item credit. Seen items remain eligible and invalid/duplicate result
-slots are not refilled.
-
-The author source has no
-published immutable commit; individual file hashes are recorded in the source
-manifest.
-
-## Local checks
-
-```bash
-python -m unittest discover -s tests/integration -p test_epic.py -v
-python -m unittest discover -s tests/unit -p test_epic_data.py -v
-python -m unittest discover -s tests/unit -p test_epic_inputs.py -v
-# Optional: a local copy of the content-pinned author source, not an installed package.
-SIDREC_EPIC_SOURCE=/path/to/author/source \
-  python -m unittest discover -s tests/regression -p test_epic_reference.py -v
-```
-
-The integration tests run tiny CPU prepare → pretrain → adapter → reload flows
-for the author profile, including collision handling and incompatible-input rejection.
-They establish local pipeline behavior, not reproduction of the full-data scores.
+The profile trains from the author's released SID mapping; it does not refit
+the tokenizer. Ambiguous tuples receive no item credit. Seen items remain eligible;
+invalid or duplicate result slots are not refilled. The table compares one run
+with the paper's five-run mean. Source file hashes are in the shared manifest.
 
 [Source](https://anonymous.4open.science/r/EPIC/) · [Source pins](../sources.json) · [Licenses](../../LICENSES.md).

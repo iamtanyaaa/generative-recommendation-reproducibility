@@ -133,28 +133,12 @@ matching SID catalog and test split; it does not need the text encoder. Each out
 directory must be new or empty. `--checkpoint` is for evaluation, not training resume.
 The four-GPU recipe must run with four ranks; a reduced CPU test is not that recipe.
 
-## Local checks
-
-```bash
-python -m unittest discover -s tests/integration -p test_maskgr.py -v
-python -m unittest discover -s tests/integration -p test_maskgr_grid.py -v
-```
-
-These cover small model training/reload, native metrics, GRID preparation and
-artifact mismatch rejection. Optional numerical source comparisons require the
-pinned checkouts through `MASKGR_UPSTREAM` and `GRID_UPSTREAM`. Small tests do not
-establish full GPU or paper-metric reproduction.
-
 ## Notes
 
-The profile retains released loss, reveal and duplicate-normalized metric semantics.
-The source XL/XXL ambiguity, regenerated SID identity and exact shuffle trajectory
-remain unresolved; this is not a claim of complete paper-metric recovery.
-
-The earlier measured paper-style profile is separate from the author-release
-profile used above: it used `example_mean` loss, LR .005, greedy probability-margin
-reveal and Recall@10 selection. The author-release profile uses `weight_mean`,
-LR .003, sampled top-probability reveal and Recall@5 selection. Do not attribute
-the earlier result to this profile.
+This guide uses the author-release profile: `weight_mean` loss, LR .003,
+sampled top-probability reveal and Recall@5 selection. The reported paper-style
+run instead used `example_mean`, LR .005, greedy probability-margin reveal and
+Recall@10 selection; its result does not describe the configuration above.
+Encoder identity requirements are described in the preparation section.
 
 [Author code](https://github.com/snap-research/MaskGR) · [Source pins](../sources.json) · [Licenses](../../LICENSES.md).

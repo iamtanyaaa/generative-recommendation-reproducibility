@@ -88,23 +88,10 @@ handling is retained. These are four parallel VQ heads, distinct from the
 eight attention heads in the recommender. The resulting
 `sem_ids/tokenizer.sem_ids` is shared by training and evaluation.
 
-## Local checks and limits
-
-```bash
-python -m unittest discover -s tests/unit -p 'test_llada*.py' -v
-python -m unittest discover -s tests/integration -p test_llada_rec.py -v
-```
-
-The integration fixture exercises actual PCA, VQ fitting, recommender training,
-checkpoint reload and evaluation on CPU using tiny synthetic embeddings. It does
-not execute the full Sentence-T5 preparation or establish paper metrics. Full
-Scientific preparation requires CUDA, and reproducing the measured training run
-requires the two-GPU setup above. `--cpu` is available for the runner's small
-checks, not as a claim of numerical equivalence to the measured GPU run.
-
 ## Notes
 
 Uses the paper's eight heads and the released history-loss weight of 3.5.
-The winning paper history weight is undisclosed.
+The paper does not specify its selected history-loss weight. Full preparation
+requires CUDA; the measured training profile uses two GPUs.
 
 [Source](https://github.com/TengShi-RUC/LLaDA-Rec) · [Source pins](../sources.json) · [Licenses](../../LICENSES.md).

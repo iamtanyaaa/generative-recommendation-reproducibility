@@ -115,18 +115,3 @@ This result uses the author README retrieval settings rather than the paper sear
 Training and final evaluation use the two linked configurations.
 
 [Source](https://github.com/facebookresearch/RPG_KDD2025) · [Source pins](../sources.json) · [Licenses](../../LICENSES.md).
-
-
-## Local checks
-
-```bash
-python -m unittest discover -s tests/unit -p test_rpg_inputs.py -v
-python -m unittest discover -s tests/integration -p test_rpg_local_pipeline.py -v
-python -m unittest discover -s tests/integration -p test_rpg_diffgrm.py -v
-```
-
-The local pipeline test uses synthetic raw records and fixed test embeddings/SIDs,
-then runs real training, checkpoint selection and evaluation without network
-access. It verifies the execution path, not full-scale tokenizer fitting or the
-reported Beauty score. Author parity checks additionally require the pinned source
-checkout described in [tests/README.md](../../tests/README.md).
