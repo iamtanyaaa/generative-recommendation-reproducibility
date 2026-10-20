@@ -76,37 +76,14 @@ their original warmup duration through `runtime.warmup_passes`.
 
 ## Supplementary validation experiments
 
-[`beauty_refinement.yaml`](../configs/experiments/beauty_refinement.yaml) records
-five small 2-by-2 grids anchored to completed validation winners, with sources
-and rationale. This is additional tuning after the original search; historical
-test results have already been observed. Exact new LR/dropout ranges are hypotheses,
-not published optima. No supplementary MaskGR grid is defined here;
-eSASRec and TIGER remain fixed references.
-
-The grids include previously measured controls, not four necessarily new runs.
-DiffGRM retains both hidden widths because their ordering reversed between the
-previous learning rates; EPIC retains both measured adapter learning rates and
-tests a larger candidate budget. The configuration records control convergence:
-the completed Beauty winners did not peak at the final pass. Do not transfer that
-conclusion to budget-limited runs on other datasets. Extending an exhausted decay
-with near-zero learning rates is not a meaningful longer-training comparison;
-declare the new schedule horizon and warmup explicitly as a separate experiment.
-
-[`videogames_refinement.yaml`](../configs/experiments/videogames_refinement.yaml)
-contains four justified additions: two RPG optimization candidates, one longer
-LLaDA schedule and one EPIC candidate-budget experiment. It does not repeat the
-completed DiffGRM width search. EPIC requires a matched selection backbone before
-its result can be interpreted as an adapter-only comparison. SETRec mixing weights
-are proposed for validation-only evaluation; that selection flow is not implemented
-by this exporter.
-
-No supplementary Yelp or Yambda grid is included.
-
-Use `--specification` to choose a dataset's refinement file. Each method may specify
-either a Cartesian `grid` or an explicit `candidates` list; counts need not be equal.
-Duplicate resolved profiles are rejected. Historical controls are references until
-data, configuration and relevant code compatibility are verified. A completed
-historical refit is never a replacement for a train-only selection checkpoint.
+Optional candidate definitions are provided for
+[Beauty](../configs/experiments/beauty_refinement.yaml) and
+[Video Games](../configs/experiments/videogames_refinement.yaml).
+Use `--specification` to select one. Definitions may contain a Cartesian `grid`
+or an explicit `candidates` list; the exporter rejects duplicate resolved profiles.
+These are experiment definitions, not a record that every candidate was run.
+Each candidate needs its own train-only preparation and validation selection;
+a refitted checkpoint is not a substitute for a selection checkpoint.
 
 Export four independent profiles, then run each with the existing `train` command:
 
@@ -163,15 +140,9 @@ Text history alternatives are 50→20 for RPG/DiffGRM/SETRec and 20→50 for
 LLaDA/EPIC/MaskGR. Yambda uses 100→200 for RPG/DiffGRM and 50→100 for the others.
 eSASRec and TIGER retain fixed reference recipes and are not searched.
 
-The optional `--followup rpg_beauty` selects the supplementary Beauty recipe in
-the same search YAML: LR {0.001, 0.003} × SID positions {32, 64}, history 20,
-with four selection trainings and one fresh winning refit. History stays fixed;
-candidate 3 repeats the previous winner.
-Temperature 0.03, batch 256, architecture and the temporal schedule remain fixed.
-The YAML records source evidence, validation observations and the rationale.
-Together with the first search this costs **nine selection trainings and two refits**;
-report it separately from the original equal-budget comparison. It is not a
-declared Yelp or Yambda search and cannot be selected for those datasets.
+The optional `--followup rpg_beauty` uses the supplementary Beauty grid in
+`benchmark_search.yaml`: four selection trainings and one fresh winning refit,
+with history fixed at 20. It is supported only for Beauty/RPG.
 
 The default `search` runs **five selection trainings and one winning refit**,
 sequentially, with seed 2024. Four candidates form the declared 2×2 grid; candidate

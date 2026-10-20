@@ -1,7 +1,7 @@
 # Reproduction implementations
 
 Canonical implementations and native reproduction profiles. The table below lists
-accepted single-seed test results. Each model has
+single-seed test results. Each model has
 one short README with results, setup, commands and remaining differences; upstream
 sources and hashes share [sources.json](sources.json); license texts share
 [LICENSES.md](../LICENSES.md). Model-specific attribution notices are retained where required.
@@ -17,14 +17,13 @@ sources and hashes share [sources.json](sources.json); license texts share
 | [EPIC](epic/README.md), release | Beauty 2014 | .08326253 / .0866 | −3.85% | .04897965 / .0509 | −3.77% |
 
 Gap = `(ours / reference − 1) × 100%`. References are paper values unless labeled
-otherwise. Accepted does not mean exact paper recovery. SETRec preserves its
+otherwise. SETRec preserves its
 released test-beta sweep; DiffGRM's retained variant was chosen after diagnostic
 test comparisons. These native results are not one unified model leaderboard.
 
-MaskGR is implemented in [`maskgr/`](maskgr/README.md), with the same package
-layout and local CLI as the other models. Its author-release Beauty profile and
-remaining reproduction limitations are documented there; moving it here does not
-change its validation status.
+The [MaskGR guide](maskgr/README.md) covers its author-release Beauty profile,
+data conversion and GRID preparation. This profile differs from the measured
+paper-style configuration.
 
 ## Reproduce a profile
 
@@ -35,7 +34,7 @@ reporting is local by default (`--no-clearml` remains supported). Use `--clearml
 only to enable remote reporting. GPU counts and input requirements are
 explicit per profile. Author artifacts are not redistributed here.
 
-Accepted configs: [`configs/experiments/reproduction`](../configs/experiments/reproduction).
+Native configs: [`configs/experiments/reproduction`](../configs/experiments/reproduction).
 Additional RPG comparisons live under `configs/experiments/supplementary`;
 RQ2 decoding settings are in `configs/experiments/rq2.yaml`. Source pins and upstream licenses are shared at this level.
 
@@ -44,8 +43,7 @@ RQ2 decoding settings are in `configs/experiments/rq2.yaml`. Source pins and ups
 Use [`benchmark/`](../benchmark/README.md) for our prepared global-temporal data,
 common item-level scoring and thin model adapters. Rebuild catalog-dependent
 representations and train fresh weights. Reuse the encoder/cache policy per dataset,
-not the old Beauty weights or SID mapping. The preprocessing pipeline already
-exists. Beauty, Video Games, Yelp and Yambda have explicit native training profiles,
+not the old Beauty weights or SID mapping. Beauty, Video Games, Yelp and Yambda have explicit benchmark profiles,
 validation-based duration selection and fresh train+validation refit. Full-data
 Yelp execution in the public environment remains unverified. See the benchmark README for supported execution modes.
 

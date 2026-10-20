@@ -1,8 +1,7 @@
 # Supplementary RQ1 figures
 
 These additional figures accompany the paper's compact RQ1 section. They cover
-all **32 model–dataset pairs**, including Yelp MaskGR and Yambda TIGER. They are
-saved result figures, not new training runs. PNG previews are embedded below;
+all **32 model–dataset pairs**, including Yelp MaskGR and Yambda TIGER. PNG previews are embedded below;
 PDF links provide vector versions for closer inspection.
 
 The selected runs use the highest warm-test NDCG@10 among eligible comparable
@@ -76,11 +75,9 @@ constructed and evaluated separately.
 - [diagnostics.json](diagnostics.json) contains the displayed popularity and
   distinct-hit values as fractions, with public model/dataset labels.
 - [manifest.json](manifest.json) records the selection policy and file checksums.
-  Internal job names, local paths and scheduler registries are not included.
 - [The public diagnostic pipeline](../../benchmark/README.md#rq1-item-diagnostics-and-figures)
   computes these statistics from verified local rankings and prepared histories.
   Its plotting CLI currently renders the paper's Yambda repeat/new figure; the
   additional layouts on this page are preserved static figures.
 
-The repeat/new figure retained in the main paper is not duplicated here. History
-perturbation figures are not included in this collection.
+The repeat/new figure retained in the main paper is not duplicated here.
