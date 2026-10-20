@@ -14,7 +14,7 @@ LOO uses the native single-target evaluator. GTS reports warm multi-target Recal
 
 Decoding timing starts at precomputed encoder states and includes decoding, pruning, deduplication and Top-10 SID selection. End-to-end timing also includes the encoder and item-ID conversion on prepared GPU inputs. Measurements use an H100, 10 warmups and 50 timed repetitions at batch sizes 1 and 32. Batch-32 latency is the whole batch. Loading, offline KL estimation, metrics and logging are excluded.
 
-Tables show means; random quality values are mean ± sample standard deviation across five seeds, not confidence intervals. New runs do not compute user-bootstrap metric intervals. Raw JSON retains historical fields where present. Latency CI versions remain separate figure specifications; timing uncertainty does not represent uncertainty over users or datasets.
+Tables show means; random quality values are mean ± sample standard deviation across five seeds, not confidence intervals. New runs do not compute user-bootstrap metric intervals. Timing uncertainty does not represent uncertainty over users or datasets.
 
 ## Main findings
 

@@ -4,7 +4,7 @@ from argparse import ArgumentParser
 
 
 def add_reporting_arguments(parser: ArgumentParser) -> None:
-    """Keep historical --no-clearml commands valid; require explicit remote opt-in."""
+    """Use local reporting by default and require explicit opt-in for remote reporting."""
     group = parser.add_mutually_exclusive_group()
     group.add_argument(
         "--clearml",

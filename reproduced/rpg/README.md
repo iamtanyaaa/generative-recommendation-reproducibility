@@ -29,7 +29,7 @@ python -m reproduced.rpg.inputs --raw-dir "$DATA_DIR/beauty/raw" --download
 This downloads the original compressed reviews and metadata from public URLs,
 checks their pinned byte sizes and SHA256, and publishes only verified files.
 Existing files are checked, never overwritten. Omit `--download` to verify files
-you obtained separately, without network access. The accepted Beauty runner also
+you obtained separately, without network access. The native Beauty runner also
 checks these identities before preparation, training and evaluation.
 
 The input tool uses only the archive URLs from the shared dataset recipe; it does

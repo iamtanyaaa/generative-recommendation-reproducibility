@@ -334,9 +334,8 @@ python -m benchmark.plot_rq1 \
 For the figure, first run the same diagnostic command on Yambda rankings and
 prepared data, writing `yambda-diagnostics`. The plotting command exports only
 `rq1-repeat-novel.pdf` and `.png`, the figure retained in the final RQ1 section.
-Popularity and distinct-hit calculations remain in the diagnostic JSON because
-the manuscript still discusses them. No training occurs. Bootstrap intervals,
-history perturbations and the removed heatmaps are not required by this section.
+Popularity and distinct-hit statistics are included in the diagnostic JSON.
+These commands evaluate existing rankings without training.
 
 Popularity counts distinct users over **all train+validation histories**. Low,
 Mid and High minimize deviation from cumulative thirds of user–item mass without
@@ -348,7 +347,5 @@ original user's IDCG; their sum equals overall NDCG. Distinct hits use the origi
 full-window target denominator, not an ensemble score. Input/data/prediction hashes
 and reconstructed original metrics are checked before analysis.
 
-Historical orchestration, artifact downloads and history-perturbation suites in
-local work directories are not public entrypoints. These commands reproduce the
-listed item diagnostics from newly generated, verified local rankings; they do
-not retrieve the paper's private experiment archives or compute bootstrap CIs.
+These commands compute diagnostics from local rankings and prepared data.
+They do not compute bootstrap confidence intervals.

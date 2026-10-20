@@ -96,25 +96,11 @@ Use `--datasets yelp` with the suite to select a subset. Single-dataset outputs
 must also be new directories. Validation checks the saved files and manifest;
 it does not regenerate or change the prepared split.
 
-## Review status
+## Input verification
 
-The October 2026 public-release review preserves the existing filtering, timestamp
-boundaries, tie ordering and catalog mappings. Downloaded sources are checked
-before entering the cache; a failed checksum leaves no source file behind.
+Downloaded sources are checksum-verified before entering the cache. Text-feature
+preparation verifies local encoder files against the pinned Sentence-T5 inventory.
+Older version-1 feature caches remain readable with an unverified-origin warning.
 
-Two remaining issues are separate from these event-processing rules:
-
-- New `benchmark.text_features.build` runs verify all local encoder files against
-  the checked-in public Sentence-T5 revision inventory before encoding. Legacy
-  version-1 feature caches remain readable with an explicit unverified-origin warning.
-- LLaDA's optional cached timestamp split and `sentence_feature` preparation paths
-  have targeted fixes verified by full-import unit tests in the public Linux CPU
-  environment. They are not the
-  accepted sentence/leave-one-out reproduction profile.
-
-The four raw-to-Parquet integration fixtures in
-`tests/integration/test_public_preprocessing.py` passed in a clean Linux/Python
-3.11 container with public Polars 1.44.2 and PyArrow 25.0.1. They cover all four
-recipes, metadata alignment, save/reload equality and checksum rejection. These
-small fixtures do not establish full-data equality or paper-metric reproduction;
-native model integration tests are tracked separately.
+The native model guides specify their own splits and representation preparation;
+these differ from the shared temporal recipes above.

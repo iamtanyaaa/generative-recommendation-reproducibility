@@ -84,7 +84,7 @@ does not reproduce CUDA mixed-precision execution or make the full recipe cheap.
 
 The reference is the Paischer reproduction, not original T5X TIGER.
 Author preprocessing, text construction and batch-mean metrics are retained.
-The accepted profile uses three 256-entry codebooks and a one-based collision
+The measured profile uses three 256-entry codebooks and a one-based collision
 suffix. The builder rejects suffixes that would overlap EOS rather than silently
 changing tokenizer capacity. The expanded Yambda benchmark setup is a separate
 recipe, not this native Beauty reproduction.

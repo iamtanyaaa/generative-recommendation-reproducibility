@@ -86,7 +86,7 @@ One run is compared with the paper's five-run mean. This workflow reproduces
 training from the published SID mapping. It does **not** reproduce that mapping's
 encoder/quantizer fitting. The upstream release documents a Sentence-T5 +
 MultiHeadVQVAE training route, but explicitly treats a newly fitted tokenizer as
-a different representation. Our accepted native profile therefore uses its exact
+a different representation. Our native profile therefore uses its exact
 released mapping rather than claiming bitwise regeneration of those SIDs. Its 12,101 items have 12,094
 unique four-code tuples; complete collisions are retained, and ambiguous tuples
 receive no item credit. Seen items remain eligible and invalid/duplicate result

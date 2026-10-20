@@ -66,4 +66,4 @@ Large components remain explicit: LLaDA-Rec has `vq.py`, `quantizer.py` and its
 `prepare.py` separates expensive representation preparation from model training.
 Small helpers stay with their consumer; modules are not created just for symmetry.
 `defaults.yaml` and LLaDA-Rec's `tokenizer.yaml` contain native fallback settings;
-the accepted experiment configurations linked above remain the measured profiles.
+the experiment configurations linked above remain the measured profiles.
